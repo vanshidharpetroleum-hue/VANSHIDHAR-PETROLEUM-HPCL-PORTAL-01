@@ -53,15 +53,21 @@ prow=''.join(f"<tr><td>{n}</td><td>{ind(j)}</td><td>{ind(v[0]) if v else '-'}</t
 tj=sum(j for _,j,_ in rows if j); tn=sum(v[0] for _,_,v in rows if v)
 # Credit sales party-wise
 cs=collections.OrderedDict(); cnote={}
-for r in wb['Credit Sales'].iter_rows(min_row=4,max_row=61,values_only=True):
+for r in wb['Credit Sales'].iter_rows(min_row=3,values_only=True):
     r=list(r)+[None]*8
-    if not r[1]: continue
+    if str(r[1] or '').strip().upper().startswith(('KUL','ISME','UDHAR BALANCE')): break
+    if not r[1] or not isinstance(r[0],datetime.datetime): continue
     k=str(r[1]).strip(); k={'Gufran Kabra':'Gurfan Kabra'}.get(k,k)
     a=cs.setdefault(k,[0,0]); a[0]+=r[3] or 0; a[1]+=r[4] or 0
+# DSR me aaya par Register me abhi nahi, aur owner ki batayi rakam (29-Nov-2026)
+for k,amt in (('Ankit Mali',200),):
+    cs.setdefault(k,[0,0])[0]+=amt
+if 'Dooars Construction' in cs:
+    d=cs['Dooars Construction']; d[0]+=192270-(d[0]-d[1])   # owner ne bataya: Dooars baaki 1,92,270
 crow='';CT=[0,0,0]
 for k,(bk,pd) in sorted(cs.items(),key=lambda kv:-(kv[1][0]-kv[1][1])):
     f=bk-pd; CT[0]+=bk;CT[1]+=pd;CT[2]+=f
-    note='Purana (Mar-2021)' if k in ('Tutu Singh Japla','Roushan Singh Bihra') else ''
+    note='Purana (Mar-2021)' if k in ('Tutu Singh Japla','Roushan Singh Bihra') else ('29-Nov DSR' if k=='Ankit Mali' else ('Owner ke hisaab se' if k=='Dooars Construction' else ''))
     crow+=f"<tr><td>{k}</td><td>{ind(bk)}</td><td>{ind(pd) if pd else '-'}</td><td class={'red' if f>0 else ''}><b>{ind(f)}</b></td><td style='text-align:left'>{note}</td></tr>"
 # Nov udhar from DSR
 nov=[r for r in daily if r['d'].startswith(TODAY[:7])]
