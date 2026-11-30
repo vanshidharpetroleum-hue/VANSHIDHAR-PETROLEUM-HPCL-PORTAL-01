@@ -60,7 +60,7 @@ for r in wb['Credit Sales'].iter_rows(min_row=3,values_only=True):
     k=str(r[1]).strip(); k={'Gufran Kabra':'Gurfan Kabra'}.get(k,k)
     a=cs.setdefault(k,[0,0]); a[0]+=r[3] or 0; a[1]+=r[4] or 0
 # DSR me aaya par Register me abhi nahi, aur owner ki batayi rakam (29-Nov-2026)
-for k,amt in (('Ankit Mali',200),):
+for k,amt in ():  # Ankit 200 ab Register Credit Sales me (29-Nov udhar, 30-Nov wapas)
     cs.setdefault(k,[0,0])[0]+=amt
 crow='';CT=[0,0,0]
 for k,(bk,pd) in sorted(cs.items(),key=lambda kv:-(kv[1][0]-kv[1][1])):
