@@ -12,7 +12,7 @@ yrow=''.join(f"<tr><td>{FYH.get(x['fy'],x['fy'])}</td><td>{ind(x['sales'])}</td>
 MH={'Aug-26':'अगस्त','Sep-26':'सितंबर','Oct-26':'अक्टूबर','Nov-26':'नवंबर'}
 mrow=''.join(f"<tr><td>{MH.get(mn_[i],mn_[i])}</td><td>{ind(rs['vals'][i])}</td><td class={cls(rgp['vals'][i])}>{ind(rgp['vals'][i])}</td><td>{ind(re_['vals'][i]+rst['vals'][i]+ri['vals'][i])}</td><td class={cls(rop['vals'][i])}><b>{ind(rop['vals'][i])}</b></td></tr>" for i in range(len(mn_)))
 orow=''.join(f"<tr><td>{FYH.get(k,k)}</td><td>{ind(c)}</td><td>{ind(d)}</td><td class={cls(c-d)}>{ind(c-d)}</td></tr>" for k,(c,d) in own.items())
-give=[(n,v) for n,_,v in rows if v and v[0]>0]; take=[(n,v) for n,_,v in rows if v and v[0]<0]
+give=[(n,v) for n,_,v in rows if v and v[0]>0 and n!='Dooars Construction']; take=[(n,v) for n,_,v in rows if v and v[0]<0]
 prow=''.join(f"<tr><td>{n}</td><td>{ind(v[0])}</td><td>{v[1]}</td></tr>" for n,v in sorted(give,key=lambda z:-z[1][0]))
 trow=''.join(f"<tr><td>{n}</td><td>{ind(-v[0])}</td><td>{v[1]}</td></tr>" for n,v in take)
 ud=sorted(((k,v[0]-v[1]) for k,v in cs.items() if v[0]-v[1]>0),key=lambda z:-z[1])
@@ -64,7 +64,7 @@ H=f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head>
 <p>इन लोगों से पंप/मालिक के काम के लिए पैसा लिया गया था। यह रक़म <b>इनको लौटानी है</b>:</p>
 <table><tr><th>पार्टी</th><th>लौटाना बाक़ी (₹)</th><th>आख़िरी एंट्री</th></tr>{prow}
 <tr class=t><td>कुल</td><td>{ind(give_t)}</td><td></td></tr></table>
-<div class=note>छोटू सिंह, गुड्डू सिंह और मून सिंह पर 3% ब्याज की शर्त है। जिन पार्टियों का बाक़ी 0 हो गया है, वे यहाँ नहीं दिखाई गईं। Dooars Construction की यह ₹43,446 वाली एंट्री पुराने पार्टी खाते (28-10-2026) की है; उनका ताज़ा हिसाब भाग 6 में है – इसे मिलाना है।</div>
+<div class=note>छोटू सिंह, गुड्डू सिंह और मून सिंह पर 3% ब्याज की शर्त है। जिन पार्टियों का बाक़ी 0 हो गया है, वे यहाँ नहीं दिखाई गईं। Dooars Construction का पुराना पार्टी खाता (₹43,446, 28-10-2026) यहाँ नहीं गिना गया – उनका सही हिसाब ₹2,07,730 एडवांस है (भाग 6)।</div>
 <p style="margin-top:8px">उल्टा, इन लोगों से <b>पंप को पैसा लेना है</b>:</p>
 <table><tr><th>पार्टी</th><th>लेना बाक़ी (₹)</th><th>आख़िरी एंट्री</th></tr>{trow}
 <tr class=t><td>कुल</td><td>{ind(take_t)}</td><td></td></tr></table>
@@ -74,7 +74,7 @@ H=f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head>
 <table><tr><th>ग्राहक</th><th>बाक़ी (₹)</th><th style="text-align:left">नोट</th></tr>{urow}
 <tr class=t><td>कुल</td><td>{ind(UD)}</td><td></td></tr></table>
 <div class=box>कुल <b>₹{ind(UD)}</b> उधार वसूलना है। इसमें मार्च 2021 का पुराना ₹1,70,000 (टुटू सिंह + रौशन सिंह) है, जो बहुत पुराना है। इसके बिना नया उधार <b>₹{ind(UD-170000)}</b> है।</div>
-<div class=info><b>Dooars Construction:</b> उनका ₹1,92,270 उधार था। 30 नवंबर को उन्होंने <b>₹4,00,000</b> भेजे (HDFC से SBI CC खाते में)। अब उनका <b>₹{ind(ADVv)} एडवांस</b> पंप पर जमा है, यानी इतने का डीज़ल उनको देना है।</div>
+<div class=info><b>Dooars Construction:</b> उनका ₹1,92,270 उधार था। 30 नवंबर को उन्होंने <b>₹4,00,000</b> भेजे (HDFC से SBI CC खाते में)। अब उनका <b>₹{ind(ADVv)} एडवांस</b> पंप पर जमा है (मैनेजर द्वारा पक्का), यानी इतने का डीज़ल उनको देना है।</div>
 
 <h2>7. नवंबर 2026 (1 से 30 तारीख़)</h2>
 <div class=cards>
@@ -97,7 +97,6 @@ H=f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head>
 <ol><li>टैंक का असली डिप: रजिस्टर की बही (पेट्रोल 858 ली., डीज़ल 1,098 ली.) और DSR में अंतर है, डिप से मिलाना है।</li>
 <li>पुरानी फ़ाइल में पार्टियों का कुल ₹58,53,325 लिखा है, पर पार्टी-वार जोड़ ₹17,33,325 आता है। ₹41,20,000 का यह फ़र्क़ CA से मिलाना है।</li>
 <li>SBI CC: रजिस्टर और बैंक स्टेटमेंट में ₹571.62 का छोटा फ़र्क़ है। 9 बैंक स्टेटमेंट PDF दोबारा चाहिए।</li>
-<li>Dooars Construction: पार्टी खाते में ₹43,446 लौटाना और उधार खाते में ₹2,07,730 एडवांस – दोनों को एक साथ मिलाना है।</li>
 <li>रविश सिंह के 27 नवंबर वाले ₹20,000 ("खाते में किसी का डाला") की पुष्टि।</li></ol>
 
 <h2>शब्दों का मतलब</h2>
