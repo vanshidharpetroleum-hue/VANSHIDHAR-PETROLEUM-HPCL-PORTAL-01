@@ -62,12 +62,10 @@ for r in wb['Credit Sales'].iter_rows(min_row=3,values_only=True):
 # DSR me aaya par Register me abhi nahi, aur owner ki batayi rakam (29-Nov-2026)
 for k,amt in (('Ankit Mali',200),):
     cs.setdefault(k,[0,0])[0]+=amt
-if 'Dooars Construction' in cs:
-    d=cs['Dooars Construction']; d[0]+=192270-(d[0]-d[1])   # owner ne bataya: Dooars baaki 1,92,270
 crow='';CT=[0,0,0]
 for k,(bk,pd) in sorted(cs.items(),key=lambda kv:-(kv[1][0]-kv[1][1])):
-    f=bk-pd; CT[0]+=bk;CT[1]+=pd;CT[2]+=f
-    note='Purana (Mar-2021)' if k in ('Tutu Singh Japla','Roushan Singh Bihra') else ('29-Nov DSR' if k=='Ankit Mali' else ('Owner ke hisaab se' if k=='Dooars Construction' else ''))
+    f=bk-pd; CT[0]+=bk;CT[1]+=pd;CT[2]+=max(f,0); ADV=globals().get('ADV',0)+max(-f,0); globals()['ADV']=ADV
+    note='Purana (Mar-2021)' if k in ('Tutu Singh Japla','Roushan Singh Bihra') else ('29-Nov DSR' if k=='Ankit Mali' else ('Advance (pump par)' if k=='Dooars Construction' and bk-pd<0 else ''))
     crow+=f"<tr><td>{k}</td><td>{ind(bk)}</td><td>{ind(pd) if pd else '-'}</td><td class={'red' if f>0 else ''}><b>{ind(f)}</b></td><td style='text-align:left'>{note}</td></tr>"
 # Nov udhar from DSR
 nov=[r for r in daily if r['d'].startswith(TODAY[:7])]
@@ -113,7 +111,7 @@ html=f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></he
 <h2>Credit Sale (Udhar) - party-wise baaki ({TDN} tak, Register)</h2>
 <table><tr><th>Party</th><th>Udhar diya ₹</th><th>Jama ₹</th><th>Baaki ₹</th><th style="text-align:left">Note</th></tr>{crow}
 <tr class=t><td>TOTAL</td><td>{ind(CT[0])}</td><td>{ind(CT[1])}</td><td>{ind(CT[2])}</td><td></td></tr></table>
-<div class=note>Kul udhar baaki <b>₹{ind(CT[2])}</b>. Isme Mar-2021 ka purana ₹1,70,000 (Tutu + Roushan) shamil hai. Iske bina chalu udhar <b>₹{ind(CT[2]-170000)}</b> hai.</div>
+<div class=note>Kul udhar baaki <b>₹{ind(CT[2])}</b>. Isme Mar-2021 ka purana ₹1,70,000 (Tutu + Roushan) shamil hai. Iske bina chalu udhar <b>₹{ind(CT[2]-170000)}</b> hai.{(' Advance (party ka pump par): <b>₹'+ind(globals().get('ADV',0))+'</b>.') if globals().get('ADV',0) else ''}</div>
 <h2>{td.strftime('%B %Y')} (1 se {td.day})</h2>
 <div class="cards cards4" style="margin-top:6px">
 <div class=c><div class=l>BIKRI</div><div class=v>{R(sum(x['total'] for x in nov))}</div></div>
