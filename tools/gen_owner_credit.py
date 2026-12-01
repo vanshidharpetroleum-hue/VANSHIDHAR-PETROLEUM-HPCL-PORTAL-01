@@ -29,7 +29,7 @@ OLDT=sum(r[3] or 0 for r in old)
 orow=''.join(f"<tr><td style='text-align:left'>{NM(r[0])}</td><td>{ind(r[3])}</td><td style='text-align:left'>{'3% byaaj' if r[0] in ('CHOTU SINGH','GUDU SINGH','Moon Singh') else ''}</td></tr>" for r in sorted(old,key=lambda r:-(r[3] or 0)))
 pcr=[r for r in T['Party credit accounts']['rows'] if (r[3] or 0)>0 and r[0]>'2026-08-01' and 'DOOARS' not in r[1].upper()]
 pcr.sort(key=lambda r:r[0])
-cash=[r for r in pcr if 'intrest' not in str(r[2]).lower()]; byj=[r for r in pcr if 'intrest' in str(r[2]).lower()]
+cash=[r for r in pcr if 'intrest' not in str(r[2]).lower() and 'hisaab clear' not in str(r[2]).lower()]; byj=[r for r in pcr if 'intrest' in str(r[2]).lower()]
 CT=sum(r[3] for r in cash); BT=sum(r[3] for r in byj)
 crow=''.join(f"<tr><td>{i}</td><td>{datetime.date.fromisoformat(r[0]):%d-%m-%Y}</td><td style='text-align:left'>{NM(r[1])}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[3])}</td></tr>" for i,r in enumerate(cash,1))
 brow=''.join(f"<tr><td>{datetime.date.fromisoformat(r[0]):%d-%m-%Y}</td><td style='text-align:left'>{NM(r[1])}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[3])}</td></tr>" for r in byj)
