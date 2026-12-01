@@ -13,10 +13,10 @@ MH={'Aug-26':'अगस्त','Sep-26':'सितंबर','Oct-26':'अक्
 mrow=''.join(f"<tr><td>{MH.get(mn_[i],mn_[i])}</td><td>{ind(rs['vals'][i])}</td><td class={cls(rgp['vals'][i])}>{ind(rgp['vals'][i])}</td><td>{ind(re_['vals'][i]+rst['vals'][i]+ri['vals'][i])}</td><td class={cls(rop['vals'][i])}><b>{ind(rop['vals'][i])}</b></td></tr>" for i in range(len(mn_)))
 FYP={'2026-27':'2026-27 (Apr-Jul)'}
 PD={k:fy.get(FYP.get(k,k),0) for k in own}
-PD['2026-27']=0; PAN=1337427; PAN_REG=sum(d for _,_,d in pm); OAN=sum(rod['vals'])  # manager: Aug-30 Nov other party = 13,37,427
-orow=''.join(f"<tr><td>{FYH.get(k,k)}</td><td>{ind(c)}</td><td>{ind(d)}</td><td>{ind(PD[k])}</td><td>{ind(d+PD[k])}</td><td class={cls(c-d-PD[k])}>{ind(c-d-PD[k])}</td></tr>" for k,(c,d) in own.items())
-orow+=f"<tr><td>अगस्त-नवंबर 2026</td><td>-</td><td>{ind(OAN)}</td><td>{ind(PAN)}</td><td>{ind(OAN+PAN)}</td><td class=red>{ind(-OAN-PAN)}</td></tr>"
-OD=sum(d for c,d in own.values())+OAN; PT=sum(PD.values())+PAN; KL=OD+PT; FR=oc-KL
+PAN_REG=sum(d for _,_,d in pm); OAN=sum(rod['vals'])  # File 01 ke owner debit me party transfer pehle se shamil hai
+orow=''.join(f"<tr><td>{FYH.get(k,k)}</td><td>{ind(c)}</td><td>{ind(d-PD[k])}</td><td>{ind(PD[k])}</td><td>{ind(d)}</td><td class={cls(c-d)}>{ind(c-d)}</td></tr>" for k,(c,d) in own.items())
+orow+=f"<tr><td>अगस्त-नवंबर 2026</td><td>-</td><td>{ind(OAN)}</td><td>-</td><td>{ind(OAN)}</td><td class=red>{ind(-OAN)}</td></tr>"
+PT=sum(PD.values()); KL=sum(d for c,d in own.values())+OAN; OD=KL-PT; FR=oc-KL
 give=[(n,v) for n,_,v in rows if v and v[0]>0 and n!='Dooars Construction']; take=[(n,v) for n,_,v in rows if v and v[0]<0]
 prow=''.join(f"<tr><td>{n}</td><td>{ind(v[0])}</td><td>{v[1]}</td></tr>" for n,v in sorted(give,key=lambda z:-z[1][0]))
 trow=''.join(f"<tr><td>{n}</td><td>{ind(-v[0])}</td><td>{v[1]}</td></tr>" for n,v in take)
@@ -63,7 +63,7 @@ H=f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head>
 <table><tr><th>साल</th><th>मालिक ने दिया</th><th>मालिक ने ख़ुद लिया</th><th>मालिक के कहने पर दूसरी पार्टी को दिया</th><th>मालिक के खाते कुल लिया</th><th>फ़र्क़</th></tr>{orow}
 <tr class=t><td>कुल</td><td>{ind(oc)}</td><td>{ind(OD)}</td><td>{ind(PT)}</td><td>{ind(KL)}</td><td class={cls(FR)}>{ind(FR)}</td></tr></table>
 <div class=box>मालिक ने पंप में कुल <b>{L(oc)}</b> डाले। मालिक ने ख़ुद <b>{L(OD)}</b> लिए और उनके खाते से दूसरी पार्टियों को <b>{L(PT)}</b> दिए गए – यानी मालिक के खाते में कुल <b>{L(KL)}</b> गया। <b>फ़र्क़: {L(FR)}</b> (माइनस = मालिक ने डाले से ज़्यादा पंप से लिया/दिलवाया)।</div>
-<div class=note>दूसरी पार्टी: जुलाई 2020-जुलाई 2026 पुरानी HPCL Reports फ़ाइल से; अगस्त 2026 से रजिस्टर की "Party Credit Accounts" से (Dooars का डीज़ल उधार इसमें नहीं, वह भाग 6 में है)। अगस्त-30 नवंबर 2026 की दूसरी पार्टी रक़म ₹13,37,427 मैनेजर द्वारा पक्की की गई (पुरानी फ़ाइल वाली यही रक़म इसी अवधि की है)। रजिस्टर की पार्टी शीट में इस अवधि का जोड़ ₹{ind(PAN_REG)} आता है – ₹{ind(PAN_REG-PAN)} का अंतर मिलाना है।</div>
+<div class=note><b>ध्यान दें:</b> पुरानी फ़ाइल 01 में "मालिक ने लिया" की रक़म में दूसरी पार्टी को दिया पैसा पहले से शामिल है, इसलिए उसे अलग नहीं जोड़ा गया (पहले वाली रिपोर्ट में यह दो बार गिना गया था)। ₹13,37,427 (दूसरी पार्टी, मैनेजर के अनुसार अगस्त-30 नवंबर) फ़ाइल 01 में 2026-27 में दर्ज है और "कुल लिया" में एक ही बार शामिल है। रजिस्टर की पार्टी शीट में अगस्त-नवंबर का जोड़ ₹{ind(PAN_REG)} है – अंतर मिलाना है।</div>
 
 <h2>5. दूसरी पार्टियों का हिसाब (उधार लिया हुआ पैसा)</h2>
 <p>इन लोगों से पंप/मालिक के काम के लिए पैसा लिया गया था। यह रक़म <b>इनको लौटानी है</b>:</p>
