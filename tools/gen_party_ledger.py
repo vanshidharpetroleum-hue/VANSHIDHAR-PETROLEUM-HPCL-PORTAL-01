@@ -28,7 +28,7 @@ tr.t td{{font-weight:bold;background:#f2f5f9}}.red{{color:#b42318;font-weight:bo
 <table><tr><th>#</th><th>तारीख़</th><th>विवरण</th><th>Ravish से मिला (₹)</th><th>Ravish को दिया (₹)</th><th>बाक़ी</th></tr>{tr}
 <tr class=t><td></td><td></td><td style='text-align:left'>कुल</td><td>{ind(tc)}</td><td>{ind(td)}</td><td class={'red' if bal<0 else 'grn'}>{ind(bal)}</td></tr></table>
 <div class=box>कुल मिला: ₹{ind(tc)} · कुल दिया: ₹{ind(td)}<br><b>नतीजा:</b> {res}।</div>
-<div class=note>स्रोत: रजिस्टर "Party Credit Accounts" शीट। 13-Nov की ₹39,700 एंट्री = 4-Nov को रविश सिंह ने SBI CC खाते में ₹40,000 डाले (13-Nov तक बाक़ी)। 30-Nov और 1-Dec का पुराना कैश अलग लिखा है।</div>
+<div class=note>स्रोत: रजिस्टर "Party Credit Accounts" शीट। 30-Nov और 1-Dec का पुराना कैश अलग लिखा है।</div>
 <div class=ft><span>तैयार: धर्मेन्द्र कुमार सिंह (मैनेजर) · {datetime.date.today():%d-%m-%Y}</span><span>रविश सिंह हस्ताक्षर: ____________</span></div>
 </div></body></html>"""
 open('/home/claude/ravish/ledger.html','w').write(H)
