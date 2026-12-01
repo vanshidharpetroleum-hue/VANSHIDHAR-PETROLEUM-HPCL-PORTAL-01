@@ -6,6 +6,8 @@ def ind(n):
     n=round(n or 0); s='-' if n<0 else ''; n=abs(n); t=str(n)
     if len(t)>3: h=t[:-3]; t=','.join([h[max(0,i-2):i] for i in range(len(h),0,-2)][::-1])+','+t[-3:]
     return s+t
+ALIAS={'BASANT SINGH':'Gudu Singh (Basant Singh)','GUDU SINGH':'Gudu Singh (Basant Singh)'}
+NM=lambda n: ALIAS.get(str(n).strip().upper(), str(n).title() if str(n).isupper() else str(n))
 def fy(d): y,m=int(d[:4]),int(d[5:7]); return f"{y}-{str(y+1)[2:]}" if m>=4 else f"{y-1}-{str(y)[2:]}"
 F='/tmp/fnt/package/files/noto-sans-devanagari-devanagari-%s-normal.woff2'
 ff=''.join("@font-face{font-family:NSD;font-weight:%s;src:url(data:font/woff2;base64,%s)}"%(w,base64.b64encode(open(F%w,'rb').read()).decode()) for w in (400,700))
@@ -24,13 +26,13 @@ for k,v in G.items():
 T={x['title']:x for x in L}
 old=[r for r in T['Other party credit/debit (31 Jul 2026)']['rows'] if r[1] is not None]
 OLDT=sum(r[3] or 0 for r in old)
-orow=''.join(f"<tr><td style='text-align:left'>{r[0]}</td><td>{ind(r[3])}</td><td style='text-align:left'>{'3% byaaj' if r[0] in ('CHOTU SINGH','GUDU SINGH','Moon Singh') else ''}</td></tr>" for r in sorted(old,key=lambda r:-(r[3] or 0)))
+orow=''.join(f"<tr><td style='text-align:left'>{NM(r[0])}</td><td>{ind(r[3])}</td><td style='text-align:left'>{'3% byaaj' if r[0] in ('CHOTU SINGH','GUDU SINGH','Moon Singh') else ''}</td></tr>" for r in sorted(old,key=lambda r:-(r[3] or 0)))
 pcr=[r for r in T['Party credit accounts']['rows'] if (r[3] or 0)>0 and r[0]>'2026-08-01' and 'DOOARS' not in r[1].upper()]
 pcr.sort(key=lambda r:r[0])
 cash=[r for r in pcr if 'intrest' not in str(r[2]).lower()]; byj=[r for r in pcr if 'intrest' in str(r[2]).lower()]
 CT=sum(r[3] for r in cash); BT=sum(r[3] for r in byj)
-crow=''.join(f"<tr><td>{i}</td><td>{datetime.date.fromisoformat(r[0]):%d-%m-%Y}</td><td style='text-align:left'>{r[1].title()}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[3])}</td></tr>" for i,r in enumerate(cash,1))
-brow=''.join(f"<tr><td>{datetime.date.fromisoformat(r[0]):%d-%m-%Y}</td><td style='text-align:left'>{r[1].title()}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[3])}</td></tr>" for r in byj)
+crow=''.join(f"<tr><td>{i}</td><td>{datetime.date.fromisoformat(r[0]):%d-%m-%Y}</td><td style='text-align:left'>{NM(r[1])}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[3])}</td></tr>" for i,r in enumerate(cash,1))
+brow=''.join(f"<tr><td>{datetime.date.fromisoformat(r[0]):%d-%m-%Y}</td><td style='text-align:left'>{NM(r[1])}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[3])}</td></tr>" for r in byj)
 last={}
 for r in T['Party credit accounts']['rows']:
     if isinstance(r[5],(int,float)):
@@ -39,7 +41,7 @@ for r in T['Party credit accounts']['rows']:
 pos=sorted([(k,v) for k,v in last.items() if v[1]>0 and 'DOOARS' not in k],key=lambda z:-z[1][1])
 neg=sorted([(k,v) for k,v in last.items() if v[1]<0 and 'DOOARS' not in k],key=lambda z:z[1][1])
 NT=sum(v[1] for _,v in pos); LT=sum(-v[1] for _,v in neg)
-nrow=''.join(f"<tr><td style='text-align:left'>{k.title()}</td><td>{ind(v[1])}</td><td>{datetime.date.fromisoformat(v[0]):%d-%m-%Y}</td></tr>" for k,v in pos)
+nrow=''.join(f"<tr><td style='text-align:left'>{NM(k)}</td><td>{ind(v[1])}</td><td>{datetime.date.fromisoformat(v[0]):%d-%m-%Y}</td></tr>" for k,v in pos)
 lrow=''.join(f"<tr><td style='text-align:left'>{k.title()}</td><td>{ind(-v[1])}</td><td>{datetime.date.fromisoformat(v[0]):%d-%m-%Y}</td></tr>" for k,v in neg)
 od_old=T['Owner debit (nikasi)']['rows']; ob=[r for r in T['Owner personal book']['rows'] if (r[4] or 0)>0 and 'subtotal' not in str(r[2]).lower()]
 ODY=collections.OrderedDict()
@@ -48,14 +50,14 @@ ODO=sum(ODY.values()); OBT=sum(r[4] for r in ob)
 odrow=''.join(f"<tr><td>{k}{' (अप्रैल-जुलाई)' if k=='2026-27' else ''}</td><td>{ind(v)}</td></tr>" for k,v in ODY.items())
 obrow=''.join(f"<tr><td>{i}</td><td>{datetime.date.fromisoformat(r[0]):%d-%m-%Y}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[4])}</td></tr>" for i,r in enumerate(sorted(ob,key=lambda r:r[0]),1))
 pt_old=sorted(T['Owner se other party transfer']['rows'],key=lambda r:r[1]); PTO=sum(r[4] or 0 for r in pt_old)
-ptrow=''.join(f"<tr><td>{i}</td><td>{datetime.date.fromisoformat(r[1]):%d-%m-%Y}</td><td style='text-align:left'>{r[3]}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[4])}</td></tr>" for i,r in enumerate(pt_old,1))
+ptrow=''.join(f"<tr><td>{i}</td><td>{datetime.date.fromisoformat(r[1]):%d-%m-%Y}</td><td style='text-align:left'>{NM(r[3])}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[4])}</td></tr>" for i,r in enumerate(pt_old,1))
 pdb=sorted([r for r in T['Party credit accounts']['rows'] if (r[4] or 0)>0 and r[0]>='2026-08-01' and 'DOOARS' not in r[1].upper()],key=lambda r:r[0]); PDN=sum(r[4] for r in pdb)
-pdrow=''.join(f"<tr><td>{i}</td><td>{datetime.date.fromisoformat(r[0]):%d-%m-%Y}</td><td style='text-align:left'>{r[1].title()}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[4])}</td></tr>" for i,r in enumerate(pdb,1))
+pdrow=''.join(f"<tr><td>{i}</td><td>{datetime.date.fromisoformat(r[0]):%d-%m-%Y}</td><td style='text-align:left'>{NM(r[1])}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[4])}</td></tr>" for i,r in enumerate(pdb,1))
 pw={}
 for r in T['Party credit accounts']['rows']:
     if r[0]>'2026-08-01' and 'DOOARS' not in r[1].upper():
         k=r[1].strip().upper(); a=pw.setdefault(k,[0,0]); a[0]+=r[3] or 0; a[1]+=r[4] or 0
-pwrow=''.join(f"<tr><td style='text-align:left'>{k.title()}</td><td>{ind(v[0])}</td><td>{ind(v[1])}</td><td>{ind(last[k][1]) if k in last else '-'}</td></tr>" for k,v in sorted(pw.items()))
+pwrow=''.join(f"<tr><td style='text-align:left'>{NM(k)}</td><td>{ind(v[0])}</td><td>{ind(v[1])}</td><td>{ind(last[k][1]) if k in last else '-'}</td></tr>" for k,v in sorted(pw.items()))
 edfs=sum(r[4] for r in rows if 'EDFS' in str(r[3]).upper() or 'EDFS' in str(r[2]).upper())
 H=f"""<!doctype html><html><head><meta charset=utf-8><style>{ff}
 body{{font-family:NSD,Arial,sans-serif;color:#172033;font-size:12px;margin:0}}.p{{padding:20px 26px}}
