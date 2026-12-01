@@ -47,7 +47,9 @@ jul=[('CHOTU SINGH',350000),('GUDU SINGH',250000),('J P CONST',215975),('Vikash 
 now={}
 for r in wb['Party Credit Accounts'].iter_rows(min_row=3,values_only=True):
     r=list(r)+[None]*8
-    if r[1] and isinstance(r[5],(int,float)) and isinstance(r[0],datetime.datetime): now[str(r[1]).strip().upper()]=(r[5],r[0].strftime('%d-%m-%Y'))
+    if r[1] and isinstance(r[5],(int,float)) and isinstance(r[0],datetime.datetime):
+        k_=str(r[1]).strip().upper()
+        if k_ not in now or r[0]>=now[k_][2]: now[k_]=(r[5],r[0].strftime('%d-%m-%Y'),r[0])  # sabse nayi tareekh wali entry
 rows=[];seen=set()
 for n,j in jul:
     k=n.upper(); seen.add(k); rows.append((n.title() if n.isupper() else n,j,now.get(k)))
