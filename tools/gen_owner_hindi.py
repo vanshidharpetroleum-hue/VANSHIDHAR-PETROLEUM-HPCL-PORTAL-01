@@ -11,7 +11,12 @@ FYH={'2020-21':'2020-21 (जुलाई से)','2026-27':'2026-27 (अप्�
 yrow=''.join(f"<tr><td>{FYH.get(x['fy'],x['fy'])}</td><td>{ind(x['sales'])}</td><td>{ind(x['purchase'])}</td><td class={cls(x['gross'])}>{ind(x['gross'])}</td><td>{ind(x['exp']+x['staff']+x['interest'])}</td><td class={cls(x['net'])}><b>{ind(x['net'])}</b></td></tr>" for x in allr)
 MH={'Aug-26':'अगस्त','Sep-26':'सितंबर','Oct-26':'अक्टूबर','Nov-26':'नवंबर'}
 mrow=''.join(f"<tr><td>{MH.get(mn_[i],mn_[i])}</td><td>{ind(rs['vals'][i])}</td><td class={cls(rgp['vals'][i])}>{ind(rgp['vals'][i])}</td><td>{ind(re_['vals'][i]+rst['vals'][i]+ri['vals'][i])}</td><td class={cls(rop['vals'][i])}><b>{ind(rop['vals'][i])}</b></td></tr>" for i in range(len(mn_)))
-orow=''.join(f"<tr><td>{FYH.get(k,k)}</td><td>{ind(c)}</td><td>{ind(d)}</td><td class={cls(c-d)}>{ind(c-d)}</td></tr>" for k,(c,d) in own.items())
+FYP={'2026-27':'2026-27 (Apr-Jul)'}
+PD={k:fy.get(FYP.get(k,k),0) for k in own}
+PAN=sum(d for _,_,d in pm); OAN=sum(rod['vals'])
+orow=''.join(f"<tr><td>{FYH.get(k,k)}</td><td>{ind(c)}</td><td>{ind(d)}</td><td>{ind(PD[k])}</td><td>{ind(d+PD[k])}</td><td class={cls(c-d-PD[k])}>{ind(c-d-PD[k])}</td></tr>" for k,(c,d) in own.items())
+orow+=f"<tr><td>अगस्त-नवंबर 2026</td><td>-</td><td>{ind(OAN)}</td><td>{ind(PAN)}</td><td>{ind(OAN+PAN)}</td><td class=red>{ind(-OAN-PAN)}</td></tr>"
+OD=sum(d for c,d in own.values())+OAN; PT=sum(PD.values())+PAN; KL=OD+PT; FR=oc-KL
 give=[(n,v) for n,_,v in rows if v and v[0]>0 and n!='Dooars Construction']; take=[(n,v) for n,_,v in rows if v and v[0]<0]
 prow=''.join(f"<tr><td>{n}</td><td>{ind(v[0])}</td><td>{v[1]}</td></tr>" for n,v in sorted(give,key=lambda z:-z[1][0]))
 trow=''.join(f"<tr><td>{n}</td><td>{ind(-v[0])}</td><td>{v[1]}</td></tr>" for n,v in take)
@@ -55,10 +60,10 @@ H=f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head>
 
 <h2>4. मालिक का लेन-देन</h2>
 <p>"मालिक ने दिया" = मालिक ने पंप में पैसा डाला। "मालिक ने लिया" = पंप से मालिक के काम के लिए पैसा गया।</p>
-<table><tr><th>साल</th><th>मालिक ने दिया</th><th>मालिक ने लिया</th><th>फ़र्क़</th></tr>{orow}
-<tr><td>अगस्त-नवंबर 2026</td><td>-</td><td>{ind(sum(rod['vals']))}</td><td>-</td></tr>
-<tr class=t><td>कुल</td><td>{ind(oc)}</td><td>{ind(od)}</td><td class={cls(oc-od)}>{ind(oc-od)}</td></tr></table>
-<div class=box>कुल मिलाकर मालिक ने पंप में <b>{L(oc)}</b> डाले और <b>{L(od)}</b> लिए। यानी मालिक का <b>{L(oc-od)}</b> पंप में ज़्यादा लगा है। (अगस्त 2026 के बाद मालिक के पैसा डालने की कोई एंट्री नहीं है।)</div>
+<table><tr><th>साल</th><th>मालिक ने दिया</th><th>मालिक ने ख़ुद लिया</th><th>मालिक के कहने पर दूसरी पार्टी को दिया</th><th>मालिक के खाते कुल लिया</th><th>फ़र्क़</th></tr>{orow}
+<tr class=t><td>कुल</td><td>{ind(oc)}</td><td>{ind(OD)}</td><td>{ind(PT)}</td><td>{ind(KL)}</td><td class={cls(FR)}>{ind(FR)}</td></tr></table>
+<div class=box>मालिक ने पंप में कुल <b>{L(oc)}</b> डाले। मालिक ने ख़ुद <b>{L(OD)}</b> लिए और उनके खाते से दूसरी पार्टियों को <b>{L(PT)}</b> दिए गए – यानी मालिक के खाते में कुल <b>{L(KL)}</b> गया। <b>फ़र्क़: {L(FR)}</b> (माइनस = मालिक ने डाले से ज़्यादा पंप से लिया/दिलवाया)।</div>
+<div class=note>दूसरी पार्टी: जुलाई 2020-जुलाई 2026 पुरानी HPCL Reports फ़ाइल से; अगस्त 2026 से रजिस्टर की "Party Credit Accounts" से (Dooars का डीज़ल उधार इसमें नहीं, वह भाग 6 में है)। अगस्त-नवंबर में पार्टियों से ₹{ind(sum(c for _,c,_ in pm))} वापस/उधार भी आया, जो इसमें नहीं घटाया गया।</div>
 
 <h2>5. दूसरी पार्टियों का हिसाब (उधार लिया हुआ पैसा)</h2>
 <p>इन लोगों से पंप/मालिक के काम के लिए पैसा लिया गया था। यह रक़म <b>इनको लौटानी है</b>:</p>

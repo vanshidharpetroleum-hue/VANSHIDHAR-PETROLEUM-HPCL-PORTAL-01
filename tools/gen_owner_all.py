@@ -27,7 +27,7 @@ mx=max(x['sales'] for x in allr); mn=max(abs(x['net']) for x in allr)
 bars=''.join(f"<div class=br><div class=bl>{x['fy'].replace(' 2026','')}</div><div class=bt><div class=bf style='width:{x['sales']/mx*100:.1f}%'></div></div><div class=bv>{cr(x['sales'])}</div></div>" for x in allr)
 nbars=''.join(f"<div class=br><div class=bl>{x['fy'].replace(' 2026','')}</div><div class=bt2><div class=mid></div><div class='bn {'neg' if x['net']<0 else 'pos'}' style='width:{abs(x['net'])/mn*50:.1f}%;{'right:50%' if x['net']<0 else 'left:50%'}'></div></div><div class='bv {'red' if x['net']<0 else 'grn'}'>{cr(x['net'])}</div></div>" for x in allr)
 yrow=''.join(f"<tr><td>{x['fy']}{' (Apr-Jul)' if x['fy']=='2026-27' else ''}</td><td>{ind(x['hsd'])}</td><td>{ind(x['ms'])}</td><td>{ind(x['sales'])}</td><td>{ind(x['purchase'])}</td><td>{ind(x['exp']+x['staff'])}</td><td>{ind(x['interest'])}</td><td class={'red' if x['net']<0 else 'grn'}>{ind(x['net'])}</td></tr>" for x in allr)
-orow=''.join(f"<tr><td>{k}{' (Apr-Jul)' if k=='2026-27' else ''}</td><td>{ind(c)}</td><td>{ind(d)}</td><td class={'red' if c-d<0 else 'grn'}>{ind(c-d)}</td></tr>" for k,(c,d) in own.items())
+orow=None
 mn_=[datetime.date.fromisoformat(m+'-01').strftime('%b-%y') for m in D['reg']['months']]
 mrow=''.join(f"<tr><td>{mn_[i]}</td><td>{ind(rs['vals'][i])}</td><td>{ind(rp['vals'][i])}</td><td>{ind(rcg['vals'][i])}</td><td class={'red' if rgp['vals'][i]<0 else 'grn'}>{ind(rgp['vals'][i])}</td><td>{ind(re_['vals'][i]+rst['vals'][i]+ri['vals'][i])}</td><td class={'red' if rop['vals'][i]<0 else 'grn'}>{ind(rop['vals'][i])}</td><td>{ind(rod['vals'][i])}</td></tr>" for i in range(len(mn_)))
 # Register data
@@ -39,6 +39,10 @@ for r in wb['Owner & Party Monthly'].iter_rows(min_row=4,values_only=True):
 fy={'2020-21':4120000,'2021-22':2009500,'2022-23':2590946,'2023-24':2585000,'2024-25':256900,'2025-26':970000,'2026-27 (Apr-Jul)':1337427}
 frow=''.join(f"<tr><td>{k}</td><td>{ind(v)}</td><td>-</td></tr>" for k,v in fy.items())+''.join(f"<tr><td>{m} (Register)</td><td>{ind(d)}</td><td>{ind(c)}</td></tr>" for m,c,d in pm)
 tot_d=sum(fy.values())+sum(d for _,_,d in pm); tot_c=sum(c for _,c,_ in pm)
+PD={k:fy.get('2026-27 (Apr-Jul)' if k=='2026-27' else k,0) for k in own}; PAN=sum(d for _,_,d in pm); OAN=sum(rod['vals'])
+orow=''.join(f"<tr><td>{k}{' (Apr-Jul)' if k=='2026-27' else ''}</td><td>{ind(c)}</td><td>{ind(d)}</td><td>{ind(PD[k])}</td><td>{ind(d+PD[k])}</td><td class={'red' if c-d-PD[k]<0 else 'grn'}>{ind(c-d-PD[k])}</td></tr>" for k,(c,d) in own.items())
+orow+=f"<tr><td>Aug-Nov 2026</td><td>-</td><td>{ind(OAN)}</td><td>{ind(PAN)}</td><td>{ind(OAN+PAN)}</td><td class=red>{ind(-OAN-PAN)}</td></tr>"
+PT=sum(PD.values())+PAN
 jul=[('CHOTU SINGH',350000),('GUDU SINGH',250000),('J P CONST',215975),('Vikash Vishwakrma',28407),('Sonu Singh Ranideva',541290),('Chandan Kumar',698399),('SBI Loan',850000),('Upendra Kumar Singh',1950000),('Rakesh Paswan',92000),('Sharwan Singh',304000),('Rakesh Singh Bairiya',253860),('Shashi Kumar Singh',99000),('Suchun Singh',6069),('Rajan Singh',20516),('Moon Singh',253861),('Dooars Construction',337962),('Ravi Singh',38364),('Rajendra Singh Badiha',20000),('Sonu Badiha',7500),('Ranjan Prajapati',4170)]
 now={}
 for r in wb['Party Credit Accounts'].iter_rows(min_row=3,values_only=True):
@@ -96,10 +100,9 @@ html=f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></he
 <tr class=t><td>Total</td><td>{ind(sum(rs['vals']))}</td><td>{ind(sum(rp['vals']))}</td><td>{ind(sum(rcg['vals']))}</td><td>{ind(sum(rgp['vals']))}</td><td>{ind(sum(re_['vals'])+sum(rst['vals'])+sum(ri['vals']))}</td><td>{ind(sum(rop['vals']))}</td><td>{ind(sum(rod['vals']))}</td></tr></table>
 <div class=note>COGS = Opening stock + Kharid - Closing stock (book). Nov {TDN} tak.</div>
 <h2>Owner ka len-den (Credit = pump me diya, Debit = pump se liya)</h2>
-<table><tr><th>Saal (FY)</th><th>Owner Credit ₹</th><th>Owner Debit ₹</th><th>Net (Cr - Dr) ₹</th></tr>{orow}
-<tr><td>Aug-Nov 2026</td><td>-</td><td>{ind(sum(rod['vals']))}</td><td>-</td></tr>
-<tr class=t><td>TOTAL</td><td>{ind(oc)}</td><td>{ind(od)}</td><td>{ind(oc-od)}</td></tr></table>
-<div class=note>Aug-2026 ke baad Register me owner credit ki koi entry nahi hai, isliye sirf debit dikhaya hai.</div>
+<table><tr><th>Saal (FY)</th><th>Owner Credit ₹</th><th>Owner Debit (khud) ₹</th><th>Other Party ko diya ₹</th><th>Owner khata kul Debit ₹</th><th>Net ₹</th></tr>{orow}
+<tr class=t><td>TOTAL</td><td>{ind(oc)}</td><td>{ind(od)}</td><td>{ind(PT)}</td><td>{ind(od+PT)}</td><td>{ind(oc-od-PT)}</td></tr></table>
+<div class=note>Other Party ko diya paisa owner ke khate me juda hai (Dooars ka diesel udhar isme nahi). Aug-Nov me party se Rs.{ind(tot_c)} wapas/udhar aaya, wo isme nahi ghataya.</div>
 <h2>Other Party ka hisaab</h2>
 <table><tr><th>Samay</th><th>Party ko diya (Debit) ₹</th><th>Party se mila (Credit) ₹</th></tr>{frow}
 <tr class=t><td>TOTAL</td><td>{ind(tot_d)}</td><td>{ind(tot_c)}</td></tr></table>
