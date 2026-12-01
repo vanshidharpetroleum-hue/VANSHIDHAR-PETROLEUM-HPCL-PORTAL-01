@@ -45,7 +45,7 @@ own2={k:((c,d-MOVE) if k=='2026-27' else (c,d)) for k,(c,d) in own.items()}
 orow=''.join(f"<tr><td>{k}{' (Apr-Jul)' if k=='2026-27' else ''}</td><td>{ind(c)}</td><td>{ind(d-PD[k])}</td><td>{ind(PD[k])}</td><td>{ind(d)}</td><td class={'red' if c-d<0 else 'grn'}>{ind(c-d)}</td></tr>" for k,(c,d) in own2.items())
 orow+=f"<tr><td>Aug-30 Nov 2026</td><td>-</td><td>{ind(OAN)}</td><td>{ind(MOVE)}</td><td>{ind(OAN+MOVE)}</td><td class=red>{ind(-OAN-MOVE)}</td></tr>"
 PT=sum(PD.values())+MOVE
-jul=[('CHOTU SINGH',350000),('Gudu Singh (Basant Singh)',250000),('J P CONST',215975),('Vikash Vishwakrma',28407),('Sonu Singh Ranideva',541290),('Chandan Kumar',698399),('SBI Loan',850000),('Upendra Kumar Singh',1950000),('Rakesh Paswan',92000),('Sharwan Singh',304000),('Rakesh Singh Bairiya',253860),('Shashi Kumar Singh',99000),('Suchun Singh',6069),('Rajan Singh',20516),('Moon Singh',253861),('Dooars Construction',337962),('Ravi Singh',38364),('Rajendra Singh Badiha',20000),('Sonu Badiha',7500),('Ranjan Prajapati',4170)]
+jul=[('CHOTU SINGH',350000),('GUDU SINGH',250000),('J P CONST',215975),('Vikash Vishwakrma',28407),('Sonu Singh Ranideva',541290),('Chandan Kumar',698399),('SBI Loan',850000),('Upendra Kumar Singh',1950000),('Rakesh Paswan',92000),('Sharwan Singh',304000),('Rakesh Singh Bairiya',253860),('Shashi Kumar Singh',99000),('Suchun Singh',6069),('Rajan Singh',20516),('Moon Singh',253861),('Dooars Construction',337962),('Ravi Singh',38364),('Rajendra Singh Badiha',20000),('Sonu Badiha',7500),('Ranjan Prajapati',4170)]
 now={}
 for r in wb['Party Credit Accounts'].iter_rows(min_row=3,values_only=True):
     r=list(r)+[None]*8
