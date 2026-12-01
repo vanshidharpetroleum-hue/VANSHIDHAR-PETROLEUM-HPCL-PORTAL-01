@@ -39,7 +39,7 @@ for r in wb['Owner & Party Monthly'].iter_rows(min_row=4,values_only=True):
 fy={'2020-21':4120000,'2021-22':2009500,'2022-23':2590946,'2023-24':2585000,'2024-25':256900,'2025-26':970000,'2026-27 (Apr-Jul)':1337427}
 frow=''.join(f"<tr><td>{k}</td><td>{ind(v)}</td><td>-</td></tr>" for k,v in fy.items())+''.join(f"<tr><td>{m} (Register)</td><td>{ind(d)}</td><td>{ind(c)}</td></tr>" for m,c,d in pm)
 tot_d=sum(fy.values())+sum(d for _,_,d in pm); tot_c=sum(c for _,c,_ in pm)
-PD={k:fy.get('2026-27 (Apr-Jul)' if k=='2026-27' else k,0) for k in own}; PAN=sum(d for _,_,d in pm); OAN=sum(rod['vals'])
+PD={k:fy.get(k,0) for k in own}; PAN=1337427; PAN_REG=sum(d for _,_,d in pm); OAN=sum(rod['vals'])
 orow=''.join(f"<tr><td>{k}{' (Apr-Jul)' if k=='2026-27' else ''}</td><td>{ind(c)}</td><td>{ind(d)}</td><td>{ind(PD[k])}</td><td>{ind(d+PD[k])}</td><td class={'red' if c-d-PD[k]<0 else 'grn'}>{ind(c-d-PD[k])}</td></tr>" for k,(c,d) in own.items())
 orow+=f"<tr><td>Aug-Nov 2026</td><td>-</td><td>{ind(OAN)}</td><td>{ind(PAN)}</td><td>{ind(OAN+PAN)}</td><td class=red>{ind(-OAN-PAN)}</td></tr>"
 PT=sum(PD.values())+PAN
@@ -102,7 +102,7 @@ html=f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></he
 <h2>Owner ka len-den (Credit = pump me diya, Debit = pump se liya)</h2>
 <table><tr><th>Saal (FY)</th><th>Owner Credit ₹</th><th>Owner Debit (khud) ₹</th><th>Other Party ko diya ₹</th><th>Owner khata kul Debit ₹</th><th>Net ₹</th></tr>{orow}
 <tr class=t><td>TOTAL</td><td>{ind(oc)}</td><td>{ind(od)}</td><td>{ind(PT)}</td><td>{ind(od+PT)}</td><td>{ind(oc-od-PT)}</td></tr></table>
-<div class=note>Other Party ko diya paisa owner ke khate me juda hai (Dooars ka diesel udhar isme nahi). Aug-Nov me party se Rs.{ind(tot_c)} wapas/udhar aaya, wo isme nahi ghataya.</div>
+<div class=note>Other Party ko diya paisa owner ke khate me juda hai. Aug-30 Nov 2026 ka Other Party Rs.13,37,427 (manager ne pakka kiya). Register party sheet me is samay ka jod Rs.{ind(PAN_REG)} hai - Rs.{ind(PAN_REG-PAN)} ka antar milana hai.</div>
 <h2>Other Party ka hisaab</h2>
 <table><tr><th>Samay</th><th>Party ko diya (Debit) ₹</th><th>Party se mila (Credit) ₹</th></tr>{frow}
 <tr class=t><td>TOTAL</td><td>{ind(tot_d)}</td><td>{ind(tot_c)}</td></tr></table>
