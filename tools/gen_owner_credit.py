@@ -21,6 +21,26 @@ for k,v in G.items():
         n+=1; d=datetime.date.fromisoformat(r[1])
         det+=f"<tr><td>{n}</td><td>{d:%d-%m-%Y}</td><td style='text-align:left'>{r[3]}</td><td style='text-align:left'>{r[2]}</td><td style='text-align:left'>{r[5]}</td><td>{ind(r[4])}</td></tr>"
     det+=f"<tr class=t><td colspan=5 style='text-align:left'>{k} कुल</td><td>{ind(sum(r[4] or 0 for r in v))}</td></tr>"
+T={x['title']:x for x in L}
+old=[r for r in T['Other party credit/debit (31 Jul 2026)']['rows'] if r[1] is not None]
+OLDT=sum(r[3] or 0 for r in old)
+orow=''.join(f"<tr><td style='text-align:left'>{r[0]}</td><td>{ind(r[3])}</td><td style='text-align:left'>{'3% byaaj' if r[0] in ('CHOTU SINGH','GUDU SINGH','Moon Singh') else ''}</td></tr>" for r in sorted(old,key=lambda r:-(r[3] or 0)))
+pcr=[r for r in T['Party credit accounts']['rows'] if (r[3] or 0)>0 and r[0]>'2026-08-01' and 'DOOARS' not in r[1].upper()]
+pcr.sort(key=lambda r:r[0])
+cash=[r for r in pcr if 'intrest' not in str(r[2]).lower()]; byj=[r for r in pcr if 'intrest' in str(r[2]).lower()]
+CT=sum(r[3] for r in cash); BT=sum(r[3] for r in byj)
+crow=''.join(f"<tr><td>{i}</td><td>{datetime.date.fromisoformat(r[0]):%d-%m-%Y}</td><td style='text-align:left'>{r[1].title()}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[3])}</td></tr>" for i,r in enumerate(cash,1))
+brow=''.join(f"<tr><td>{datetime.date.fromisoformat(r[0]):%d-%m-%Y}</td><td style='text-align:left'>{r[1].title()}</td><td style='text-align:left'>{r[2]}</td><td>{ind(r[3])}</td></tr>" for r in byj)
+last={}
+for r in T['Party credit accounts']['rows']:
+    if isinstance(r[5],(int,float)):
+        k=r[1].strip().upper()
+        if k not in last or r[0]>=last[k][0]: last[k]=(r[0],r[5])
+pos=sorted([(k,v) for k,v in last.items() if v[1]>0 and 'DOOARS' not in k],key=lambda z:-z[1][1])
+neg=sorted([(k,v) for k,v in last.items() if v[1]<0 and 'DOOARS' not in k],key=lambda z:z[1][1])
+NT=sum(v[1] for _,v in pos); LT=sum(-v[1] for _,v in neg)
+nrow=''.join(f"<tr><td style='text-align:left'>{k.title()}</td><td>{ind(v[1])}</td><td>{datetime.date.fromisoformat(v[0]):%d-%m-%Y}</td></tr>" for k,v in pos)
+lrow=''.join(f"<tr><td style='text-align:left'>{k.title()}</td><td>{ind(-v[1])}</td><td>{datetime.date.fromisoformat(v[0]):%d-%m-%Y}</td></tr>" for k,v in neg)
 edfs=sum(r[4] for r in rows if 'EDFS' in str(r[3]).upper() or 'EDFS' in str(r[2]).upper())
 H=f"""<!doctype html><html><head><meta charset=utf-8><style>{ff}
 body{{font-family:NSD,Arial,sans-serif;color:#172033;font-size:12px;margin:0}}.p{{padding:20px 26px}}
@@ -35,11 +55,24 @@ tr{{page-break-inside:avoid}}tr.t td{{font-weight:bold;background:#f2f5f9}}tr.g 
 <div class=box>अगस्त 2026 के बाद रजिस्टर में मालिक के पैसा डालने की कोई एंट्री नहीं है। <b>ध्यान दें:</b> इसमें SBI EDFS लोन ₹{ind(edfs)} भी मालिक के नाम से गिना गया है – यह बैंक का लोन है; CA से पूछ लें कि इसे मालिक का पैसा माना जाए या अलग।</div>
 <h2>तारीख़-वार पूरी सूची</h2><table><tr><th>#</th><th>तारीख़</th><th style='text-align:left'>खाता / भेजने वाला</th><th style='text-align:left'>विवरण</th><th style='text-align:left'>किस खाते में</th><th>रक़म (₹)</th></tr>{det}
 <tr class=t><td colspan=5 style='text-align:left'>कुल योग</td><td>{ind(TOT)}</td></tr></table>
-<div style="margin-top:8px;font-size:11px;color:#4a5568">स्रोत: पुरानी फ़ाइल 01 (HPCL Reports) की Owner Credit शीट। तैयार: धर्मेन्द्र कुमार सिंह (मैनेजर) · {datetime.date.today():%d-%m-%Y}</div>
+<div style="page-break-before:always"></div>
+<div class=hd><h1>दूसरी पार्टी से आया पैसा (Other Party Credit)</h1><div>पार्टियों से पंप/मालिक के काम के लिए लिया गया पैसा – जो इनको लौटाना है</div></div>
+<h2>भाग 1: 31 जुलाई 2026 तक पार्टियों का बाक़ी (पुरानी फ़ाइल 01)</h2>
+<table><tr><th style='text-align:left'>पार्टी</th><th>31-Jul-2026 बाक़ी (₹)</th><th style='text-align:left'>शर्त</th></tr>{orow}<tr class=t><td>कुल</td><td>{ind(OLDT)}</td><td></td></tr></table>
+<div style="font-size:11px;color:#4a5568;margin-top:3px">पुरानी फ़ाइल में पार्टी की हर एंट्री तारीख़-वार नहीं है, सिर्फ़ पार्टी-वार बाक़ी है। फ़ाइल 1 के अपने TOTAL और इस जोड़ में ₹41,20,000 का फ़र्क़ CA से मिलाना है।</div>
+<h2>भाग 2: 1 अगस्त से 1 दिसंबर 2026 – पार्टियों से नया पैसा आया (तारीख़-वार)</h2>
+<table><tr><th>#</th><th>तारीख़</th><th style='text-align:left'>पार्टी</th><th style='text-align:left'>विवरण</th><th>रक़म (₹)</th></tr>{crow}<tr class=t><td colspan=4 style='text-align:left'>कुल नया पैसा आया</td><td>{ind(CT)}</td></tr></table>
+<h2>भाग 3: ब्याज जो पार्टी के खाते में जुड़ा (3%)</h2>
+<table><tr><th>तारीख़</th><th style='text-align:left'>पार्टी</th><th style='text-align:left'>विवरण</th><th>रक़म (₹)</th></tr>{brow}<tr class=t><td colspan=3 style='text-align:left'>कुल ब्याज</td><td>{ind(BT)}</td></tr></table>
+<div class=box>अगस्त-नवंबर में पार्टियों से <b>₹{ind(CT)}</b> नया पैसा आया और <b>₹{ind(BT)}</b> ब्याज जुड़ा – कुल <b>₹{ind(CT+BT)}</b>। (Dooars Construction का पैसा डीज़ल एडवांस है, वह इसमें नहीं – उनका ₹2,07,730 एडवांस अलग है।)</div>
+<h2>भाग 4: आज (1-Dec-2026) पार्टियों का बाक़ी</h2>
+<div class=two><div><b>पार्टियों को लौटाना है</b><table><tr><th style='text-align:left'>पार्टी</th><th>रक़म (₹)</th><th>आख़िरी एंट्री</th></tr>{nrow}<tr class=t><td>कुल</td><td>{ind(NT)}</td><td></td></tr></table></div>
+<div><b>पार्टियों से पंप को लेना है</b><table><tr><th style='text-align:left'>पार्टी</th><th>रक़म (₹)</th><th>आख़िरी एंट्री</th></tr>{lrow}<tr class=t><td>कुल</td><td>{ind(LT)}</td><td></td></tr></table></div></div>
+<div style="margin-top:8px;font-size:11px;color:#4a5568">स्रोत: मालिक – फ़ाइल 01 (HPCL Reports) की Owner Credit शीट; पार्टी – फ़ाइल 01 और रजिस्टर की Party Credit Accounts शीट। तैयार: धर्मेन्द्र कुमार सिंह (मैनेजर) · {datetime.date.today():%d-%m-%Y}</div>
 </div></body></html>"""
 open('/tmp/owner_credit.html','w').write(H)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(); pg.goto('file:///tmp/owner_credit.html'); pg.wait_for_timeout(600)
     pg.pdf(path=OUT,format='A4',print_background=True,margin={'top':'8mm','bottom':'8mm','left':'5mm','right':'5mm'}); b.close()
-print('ok',len(rows),TOT,edfs,[(k,sum(r[4] or 0 for r in v)) for k,v in G.items()])
+print('ok',len(rows),TOT,OLDT,CT,BT,NT,LT,[(k,sum(r[4] or 0 for r in v)) for k,v in G.items()])
