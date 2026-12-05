@@ -29,8 +29,8 @@ for _r in range(3,_P.max_row+1):
     if isinstance(_a,_dt.datetime) and _a>=_dt.datetime(2026,12,1) and _e:
         if 'upendra' in str(_P.cell(_r,2).value).lower(): DUP+=_e
         else: DPG+=_e
-DOC=DUP; DOW=0  # Dec: malik ne Upendra ko personal se diya (credit) ; malik ne khud kuch nahi liya
-orow+=f"<tr><td>1–4 दिसंबर 2026</td><td>{ind(DOC)}</td><td>{ind(DOW)}</td><td>{ind(DPG+DUP)}</td><td>{ind(DOW+DPG+DUP)}</td><td class={cls(DOC-DOW-DPG-DUP)}>{ind(DOC-DOW-DPG-DUP)}</td></tr>"
+DOC=DUP; DOW=20000  # Dec: malik ne Upendra ko personal se 2L (credit); 5-Dec Vicky Singh ki mummy ko 20,000 (malik ka kharcha)
+orow+=f"<tr><td>1–5 दिसंबर 2026</td><td>{ind(DOC)}</td><td>{ind(DOW)}</td><td>{ind(DPG+DUP)}</td><td>{ind(DOW+DPG+DUP)}</td><td class={cls(DOC-DOW-DPG-DUP)}>{ind(DOC-DOW-DPG-DUP)}</td></tr>"
 oc=oc+OCN+DOC; PT=sum(PD.values())+MOVE+PUP+DPG+DUP; KL=sum(d for c,d in own.values())+OAN+PUP+DOW+DPG+DUP; OD=KL-PT; FR=oc-KL
 give=[(n,v) for n,_,v in rows if v and v[0]>0 and n!='Dooars Construction']; take=[(n,v) for n,_,v in rows if v and v[0]<0]
 prow=''.join(f"<tr><td>{n}</td><td>{ind(v[0])}</td><td>{v[1]}</td></tr>" for n,v in sorted(give,key=lambda z:-z[1][0]))
@@ -50,7 +50,7 @@ tr.t td{font-weight:bold;background:#f2f5f9}.red{color:#b42318}.grn{color:#11793
 .note{font-size:12px;color:#4a5568;margin-top:4px}ol,ul{margin:4px 0;padding-left:22px}tr{page-break-inside:avoid}h2{page-break-after:avoid}.box,.info,.cards{page-break-inside:avoid}
 .ft{margin-top:24px;font-size:12px;color:#5a6b82;display:flex;justify-content:space-between;border-top:1px solid #dce3ec;padding-top:6px}"""
 H=f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head><body><div class=p>
-<div class=hd><h1>वंशीधर पेट्रोलियम – HPCL, पंसा</h1><div class=s>मालिक श्री अश्विनी कुमार सिंह जी के लिए पूरा हिसाब · जुलाई 2020 से 4 दिसंबर 2026 तक<br>तैयार: धर्मेन्द्र कुमार सिंह (मैनेजर) · तारीख: 04-12-2026</div></div>
+<div class=hd><h1>वंशीधर पेट्रोलियम – HPCL, पंसा</h1><div class=s>मालिक श्री अश्विनी कुमार सिंह जी के लिए पूरा हिसाब · जुलाई 2020 से 5 दिसंबर 2026 तक<br>तैयार: धर्मेन्द्र कुमार सिंह (मैनेजर) · तारीख: 05-12-2026</div></div>
 
 <h2>1. एक नज़र में (जुलाई 2020 से 4 दिसंबर 2026)</h2>
 <div class=cards>
@@ -116,7 +116,7 @@ H=f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head>
 <tr><td>3 दिसंबर</td><td>609.26</td><td>3,093.33</td><td>3,81,064</td><td>62,135</td><td>94,069</td><td>64,712</td><td>1,60,155</td><td>0</td><td class=grn>−7</td></tr>
 <tr><td>4 दिसंबर</td><td>656.97</td><td>1,544.08</td><td>2,28,340</td><td>62,238</td><td>98,816</td><td>23,001</td><td>40,651</td><td>3,340</td><td class=red>294</td></tr>
 <tr class=t><td>कुल</td><td>1,999.28</td><td>8,033.24</td><td>10,34,598</td><td>1,79,935</td><td>3,49,383</td><td>1,36,713</td><td>3,64,701</td><td>3,340</td><td class=red>526</td></tr></table>
-<div class=note>4 दिसंबर की बिक्री में ग्रीस ₹400 शामिल। स्टाफ़ एडवांस: सौरभ ₹240 + धर्मेन्द्र ₹3,100। 1–4 दिसंबर में मालिक ने पंप से कुछ नहीं लिया।</div>
+<div class=note>4 दिसंबर की बिक्री में ग्रीस ₹400 शामिल। स्टाफ़ एडवांस: सौरभ ₹240 + धर्मेन्द्र ₹3,100। 5 दिसंबर को मालिक के कहने पर विक्की सिंह की मम्मी को ₹20,000 नकद (पंप का पुराना कैश) दिया – मालिक के खाते में।</div>
 
 <h2>8. बैंक और स्टॉक (4 दिसंबर)</h2>
 <ul><li><b>SBI CC खाता:</b> 24 अगस्त 2026 को ₹30,00,000 की CC लिमिट। रजिस्टर के हिसाब से 4 दिसंबर को खाते में <b>₹4,40,998</b> (2 दिसंबर ₹2,48,113 + 3 दिसंबर UPI ₹94,069 + 4 दिसंबर UPI ₹98,816), यानी लगभग <b>₹25,59,002 CC लोन बक़ाया</b>। बैंक ब्याज/चार्ज इसमें नहीं।</li>
