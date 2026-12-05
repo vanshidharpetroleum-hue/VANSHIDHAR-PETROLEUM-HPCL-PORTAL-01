@@ -21,7 +21,7 @@ MOVE=PD.get('2026-27',0); PD['2026-27']=0  # manager: yeh 13,37,427 Aug-30 Nov 2
 own2={k:((c,d-MOVE) if k=='2026-27' else (c,d)) for k,(c,d) in own.items()}
 orow=''.join(f"<tr><td>{FYH.get(k,k)}</td><td>{ind(c)}</td><td>{ind(d-PD[k])}</td><td>{ind(PD[k])}</td><td>{ind(d)}</td><td class={cls(c-d)}>{ind(c-d)}</td></tr>" for k,(c,d) in own2.items())
 OCN=100000; PUP=100000  # 27-Nov: Ashwini ne personal se Upendra ko 1,00,000 (malik ka credit + party ko diya)
-orow+=f"<tr><td>अगस्त-30 नवंबर 2026</td><td>{ind(OCN)}</td><td>{ind(OAN)}</td><td>{ind(MOVE+PUP)}</td><td>{ind(OAN+MOVE+PUP)}</td><td class=red>{ind(OCN-OAN-MOVE-PUP)}</td></tr>"
+orow+=f"<tr><td>अगस्त-30 नवंबर 2026</td><td>{ind(OCN-PUP)}</td><td>{ind(OAN)}</td><td>{ind(MOVE)}</td><td>{ind(OAN+MOVE)}</td><td class=red>{ind(OCN-PUP-OAN-MOVE)}</td></tr>"
 import openpyxl as _ox, datetime as _dt
 _P=_ox.load_workbook(REGF,data_only=True)['Party Credit Accounts']; DPG=0; DUP=0
 for _r in range(3,_P.max_row+1):
@@ -30,8 +30,8 @@ for _r in range(3,_P.max_row+1):
         if 'upendra' in str(_P.cell(_r,2).value).lower(): DUP+=_e
         else: DPG+=_e
 DOC=DUP; DOW=20000  # Dec: malik ne Upendra ko personal se 2L (credit); 5-Dec Vicky Singh ki mummy ko 20,000 (malik ka kharcha)
-orow+=f"<tr><td>1–5 दिसंबर 2026</td><td>{ind(DOC)}</td><td>{ind(DOW)}</td><td>{ind(DPG+DUP)}</td><td>{ind(DOW+DPG+DUP)}</td><td class={cls(DOC-DOW-DPG-DUP)}>{ind(DOC-DOW-DPG-DUP)}</td></tr>"
-oc=oc+OCN+DOC; PT=sum(PD.values())+MOVE+PUP+DPG+DUP; KL=sum(d for c,d in own.values())+OAN+PUP+DOW+DPG+DUP; OD=KL-PT; FR=oc-KL
+orow+=f"<tr><td>1–5 दिसंबर 2026</td><td>0</td><td>{ind(DOW)}</td><td>{ind(DPG)}</td><td>{ind(DOW+DPG)}</td><td class={cls(-DOW-DPG)}>{ind(-DOW-DPG)}</td></tr>"
+oc=oc+OCN-PUP; PT=sum(PD.values())+MOVE+DPG; KL=sum(d for c,d in own.values())+OAN+DOW+DPG; OD=KL-PT; FR=oc-KL
 give=[(n,v) for n,_,v in rows if v and v[0]>0 and n!='Dooars Construction']; take=[(n,v) for n,_,v in rows if v and v[0]<0]
 prow=''.join(f"<tr><td>{n}</td><td>{ind(v[0])}</td><td>{v[1]}</td></tr>" for n,v in sorted(give,key=lambda z:-z[1][0]))
 trow=''.join(f"<tr><td>{n}</td><td>{ind(-v[0])}</td><td>{v[1]}</td></tr>" for n,v in take)
@@ -78,7 +78,7 @@ H=f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}</style></head>
 <table><tr><th>साल</th><th>मालिक ने दिया</th><th>मालिक ने ख़ुद लिया</th><th>मालिक के कहने पर दूसरी पार्टी को दिया</th><th>मालिक के खाते कुल लिया</th><th>फ़र्क़</th></tr>{orow}
 <tr class=t><td>कुल</td><td>{ind(oc)}</td><td>{ind(OD)}</td><td>{ind(PT)}</td><td>{ind(KL)}</td><td class={cls(FR)}>{ind(FR)}</td></tr></table>
 <div class=box>मालिक ने पंप में कुल <b>{L(oc)}</b> डाले। मालिक ने ख़ुद <b>{L(OD)}</b> लिए और उनके खाते से दूसरी पार्टियों को <b>{L(PT)}</b> दिए गए – यानी मालिक के खाते में कुल <b>{L(KL)}</b> गया। <b>फ़र्क़: {L(FR)}</b> (माइनस = मालिक ने डाले से ज़्यादा पंप से लिया/दिलवाया)।</div>
-<div class=note><b>ध्यान दें:</b> पुरानी फ़ाइल 01 में "मालिक ने लिया" की रक़म में दूसरी पार्टी को दिया पैसा पहले से शामिल है, इसलिए उसे अलग नहीं जोड़ा गया (पहले वाली रिपोर्ट में यह दो बार गिना गया था)। 27-Nov (₹1,00,000) और 2-Dec (₹2,00,000) को मालिक ने अपने निजी खाते से उपेन्द्र कुमार सिंह को पैसा लौटाया (पंप से नहीं) – यह मालिक का डाला और पार्टी को दिया दोनों में जुड़ा है। 1–4 दिसंबर में पंप से पार्टियों को ₹{ind(DPG)} दिया/घटाया गया (रविश, जयकुश, गुड्डू ब्याज, मून सिंह, सोनू सिंह, गोलू सिंह)। ₹13,37,427 (दूसरी पार्टी) मैनेजर के अनुसार अगस्त-30 नवंबर 2026 का है – फ़ाइल 01 में यह 2026-27 में दर्ज था, इसलिए वहाँ से हटाकर अगस्त-नवंबर में दिखाया है (एक ही बार गिना)। रजिस्टर की पार्टी शीट में अगस्त-नवंबर का जोड़ ₹{ind(PAN_REG)} है – अंतर मिलाना है।</div>
+<div class=note><b>ध्यान दें:</b> पुरानी फ़ाइल 01 में "मालिक ने लिया" की रक़म में दूसरी पार्टी को दिया पैसा पहले से शामिल है, इसलिए उसे अलग नहीं जोड़ा गया (पहले वाली रिपोर्ट में यह दो बार गिना गया था)। <b>मालिक ने अपने पैसे से उपेन्द्र कुमार सिंह को ₹3,00,000 लौटाए</b> (27-Nov ₹1,00,000 + 2-Dec ₹2,00,000) – यह पंप से नहीं गया, इसलिए ऊपर की तालिका में न 'मालिक ने दिया' में है न 'पार्टी को दिया' में; फ़र्क़ पर कोई असर नहीं। 1–4 दिसंबर में पंप से पार्टियों को ₹{ind(DPG)} दिया/घटाया गया (रविश, जयकुश, गुड्डू ब्याज, मून सिंह, सोनू सिंह, गोलू सिंह)। ₹13,37,427 (दूसरी पार्टी) मैनेजर के अनुसार अगस्त-30 नवंबर 2026 का है – फ़ाइल 01 में यह 2026-27 में दर्ज था, इसलिए वहाँ से हटाकर अगस्त-नवंबर में दिखाया है (एक ही बार गिना)। रजिस्टर की पार्टी शीट में अगस्त-नवंबर का जोड़ ₹{ind(PAN_REG)} है – अंतर मिलाना है।</div>
 
 <h2>5. दूसरी पार्टियों का हिसाब (उधार लिया हुआ पैसा)</h2>
 <p>इन लोगों से पंप/मालिक के काम के लिए पैसा लिया गया था। यह रक़म <b>इनको लौटानी है</b>:</p>
