@@ -19,14 +19,19 @@ def grab(sn):
     rows=[r for r in rows if any(x!='' for x in r)]
     w=max((max([i+1 for i,x in enumerate(r) if x!=''] or [0]) for r in rows),default=0)
     return [ (r+['']*w)[:w] for r in rows]
-SHEETS=[('Deshbord','Deshbord'),('Monthly Summery','Monthly Summary'),('Yearly Report','Yearly'),('Daily Report','Daily Report'),('Fuel Stock Ledger','Fuel Stock Ledger'),
+SHEETS=[('Deshbord','Deshbord'),('Dashboard','Dashboard'),('Monthly Summery','Monthly Summary'),('Yearly Report','Yearly'),('Daily Report','Daily Report'),('Fuel Stock Ledger','Fuel Stock Ledger'),
  ('Nozzle Sales Logs','Nozzle Sales Logs'),('Oil Purchage','Oil Purchage'),('SBI CC Bank Ledger','SBI CC Bank Ledger'),('Pump Miscellaneous Costs','Pump Miscellaneous Costs'),
  ('Staff Wages Ledger','Staff Wages Ledger'),('Debit Interest Book','Debit Interest Book'),('Owner Personal Book','Owner Personal Book'),('Owner & Party Monthly','Owner & Party Monthly'),
  ('Party Credit Accounts','Party Credit Accounts'),('Credit Sales','Credit Sales (Udhar)'),('HPCL ','HPCL'),('Mobil Lubes Log','Mobil Lubes Log'),('P&L Statement','P&L Statement')]
 sheets={label:grab(sn) for sn,label in SHEETS if sn in wb.sheetnames}
 metrics={}
-for r in wb['Deshbord'].iter_rows(min_row=3,values_only=True):
-    if r and isinstance(r[0],str) and isinstance(r[1],(int,float)): metrics[r[0].strip()]=round(r[1],2)
+if 'Deshbord' in wb.sheetnames:
+    for r in wb['Deshbord'].iter_rows(min_row=3,values_only=True):
+        if r and isinstance(r[0],str) and isinstance(r[1],(int,float)): metrics[r[0].strip()]=round(r[1],2)
+else:
+    for r in wb['Dashboard'].iter_rows(min_row=4,max_row=16,values_only=True):
+        for a,b in ((0,1),(3,4)):
+            if len(r)>b and isinstance(r[a],str) and isinstance(r[b],(int,float)): metrics[r[a].strip()]=round(r[b],2)
 # last data date from Fuel Stock Ledger
 last=None
 for r in wb['Fuel Stock Ledger'].iter_rows(values_only=True):

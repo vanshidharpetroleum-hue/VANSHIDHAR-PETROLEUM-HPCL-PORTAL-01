@@ -69,8 +69,19 @@ reg['months'] = [hdr[i].strftime('%Y-%m') for i in months_used]
 for row in reg['rows']: row['vals'] = [row['vals'][k] for k in keep]
 
 desh = {}
-for r in wb('Vanshidhar Register_Aug-2026 to _Complete.xlsx')['Deshbord'].iter_rows(min_row=3, values_only=True):
-    if r and isinstance(r[0], str) and isinstance(r[1], (int, float)): desh[r[0].strip()] = round(r[1], 2)
+_rw = wb('Vanshidhar Register_Aug-2026 to _Complete.xlsx')
+if 'Deshbord' in _rw.sheetnames:
+    for r in _rw['Deshbord'].iter_rows(min_row=3, values_only=True):
+        if r and isinstance(r[0], str) and isinstance(r[1], (int, float)): desh[r[0].strip()] = round(r[1], 2)
+else:  # Dec-2026: Deshbord hata kar naya 'Dashboard' sheet bana
+    _m = {'Kul bikri (Sales)': 'Total Sales (Revenue)', 'Tel kharid (Purchase)': 'Total Fuel Purchase', 'Ant ka stock (value)': 'Ending Oil Stock Value',
+          'Gross munafa': 'Gross Profit', 'Pump kharcha': 'Total General Expence', 'Staff payment': 'Total Staff Payment', 'Debit interest': 'Total Debit Interest',
+          'Operating munafa / (ghata)': 'Operating Profit (EBIT)', 'Malik ne liya (Owner debit)': 'Owner Debit (Ashwini Kumar Singh)', 'Other party ko diya': 'Other Party Debit Summary',
+          'SBI CC balance': 'CC Account Balance', 'HPCL ke paas jama': 'HPCL Credit Balance', 'Udhar lena (Credit Sales)': 'Credit Sale Udhar'}
+    for r in _rw['Dashboard'].iter_rows(min_row=4, max_row=16, values_only=True):
+        for a, b in ((0, 1), (3, 4)):
+            if len(r) > b and isinstance(r[a], str) and isinstance(r[b], (int, float)):
+                desh[_m.get(r[a].strip(), r[a].strip())] = round(r[b], 2)
 data = dict(desh=desh, built=datetime.datetime.now().strftime('%d-%m-%Y %H:%M'), daily=daily, monthly=monthly, yearly=yearly, reg=reg)
 tpl = open(p('tools/dashboard_template.html'), encoding='utf-8').read()
 open(p('dashboard.html'), 'w', encoding='utf-8').write(tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False)))
