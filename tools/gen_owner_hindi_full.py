@@ -48,7 +48,7 @@ for x in op.iter_rows(min_row=3, values_only=True):
     dt, n, c, cr, de = x[:5]
     if n and isinstance(dt, datetime.datetime):
         k = str(n).strip().upper()
-        if 'DOOARS' in k or k in ('VIVEK VERMA', 'RAVISH SINGH', 'GOLU SINGH', 'SURAJ MEHTA'): continue
+        if 'DOOARS' in k or k in {"VIVEK VERMA", "RAVISH SINGH", "GOLU SINGH", "SURAJ MEHTA", "SUCHUN SINGH", "RAVI SINGH", "RAJENDRA SINGH BADIHA", "RANJAN PRAJAPATI", "CHOTU SINGH PANSA (DUSRA)", "NIRANJAN PRAJAPATI", "GULAM SAREVER", "JAIKUSH SINGH", "SONU SINGH BADIHA", "RAJAN SINGH"}: continue
         e = bal.setdefault(k, [0, 0]); e[0] += cr or 0; e[1] += de or 0; nm[k] = str(n).strip()
 pay = sorted([(nm[k], v[0], v[1], v[0] - v[1]) for k, v in bal.items() if v[0] - v[1] >= 1], key=lambda z: -z[3])
 rec = sorted([(nm[k], v[0], v[1], v[0] - v[1]) for k, v in bal.items() if v[0] - v[1] <= -1], key=lambda z: z[3])
@@ -131,7 +131,7 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <tr><td class=l>Dooars Construction</td><td>{ind(DOOW)}</td><td>{ind(DOOD)}</td><td class=red>{ind(DOO)}</td><td class=l>अलग एडवांस खाता</td></tr>
 <tr><td class=l>पुराना (मार्च 2021)</td><td>0</td><td>{ind(OLDU)}</td><td class=red>{ind(OLDU)}</td><td class=l>टुटू सिंह + रौशन सिंह</td></tr>
 <tr class=tot><td class=l>कुल</td><td>{ind(CSW+DOOW)}</td><td>{ind(CSD+DOOD+OLDU)}</td><td>{ind(CUR+DOO+OLDU)}</td><td class=l>कुल उधार लेना</td></tr></table>
-<div class=box>उधार बिक्री में "डेबिट" = ग्राहक को उधार तेल दिया, "क्रेडिट" = ग्राहक ने पैसा लौटाया। दूसरी पार्टी में "क्रेडिट" = पार्टी से पैसा मिला, "डेबिट" = पार्टी को दिया। विवेक वर्मा, रवीश सिंह, गोलू सिंह और सूरज मेहता सिर्फ़ रिकॉर्ड में।</div>
+<div class=box>उधार बिक्री में "डेबिट" = ग्राहक को उधार तेल दिया, "क्रेडिट" = ग्राहक ने पैसा लौटाया। दूसरी पार्टी में "क्रेडिट" = पार्टी से पैसा मिला, "डेबिट" = पार्टी को दिया। विवेक वर्मा, रवीश सिंह, गोलू सिंह, सूरज मेहता, जैकुश सिंह, सोनू सिंह बढ़िहा, राजन सिंह और 7 और छोटे (बराबर) खाते सिर्फ़ रिकॉर्ड में।</div>
 
 <h2>2. आज की हालत ({UPTO} शाम / 7-12-2026)</h2>
 <table><tr><th class=l>चीज़</th><th>रक़म / मात्रा</th><th class=l>मतलब</th></tr>
@@ -171,7 +171,7 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <div class=two><div><b>पंप को इन्हें लौटाना है</b><table class=sm><tr><th>#</th><th class=l>पार्टी</th><th>पार्टी से मिला</th><th>पार्टी को दिया</th><th>लौटाना</th></tr>{prow}
 <tr class=tot><td></td><td class=l>कुल</td><td></td><td></td><td>{ind(PAY)}</td></tr></table></div></div>
 <div class=two style="margin-top:6px"><div><b>इनसे लेना है</b><table class=sm><tr><th class=l>पार्टी</th><th>लेना</th></tr>{rrow or '<tr><td class=l>कोई नहीं</td><td>0</td></tr>'}</table></div>
-<div class="box" style="margin-top:18px">अगस्त से अब तक दूसरी पार्टी को कुल <b>₹{ind(NPD)}</b> दिए गए। विवेक वर्मा, रवीश सिंह, गोलू सिंह और सूरज मेहता का खाता सिर्फ़ रिकॉर्ड के लिए है – जोड़ में नहीं। Dooars Construction का अलग एडवांस खाता है।</div></div>
+<div class="box" style="margin-top:18px">अगस्त से अब तक दूसरी पार्टी को कुल <b>₹{ind(NPD)}</b> दिए गए। विवेक वर्मा, रवीश सिंह, गोलू सिंह, सूरज मेहता, सुचुन सिंह, रवि सिंह, राजेन्द्र सिंह बढ़िहा, रंजन प्रजापति, छोटू सिंह पंसा (दूसरा), निरंजन प्रजापति, गुलाम सरवर, जैकुश सिंह, सोनू सिंह बढ़िहा और राजन सिंह का खाता सिर्फ़ रिकॉर्ड के लिए है – जोड़ में नहीं। Dooars Construction का अलग एडवांस खाता है।</div></div>
 <div class="box warn">पुरानी फ़ाइल (31-07-2026) के हिसाब से दूसरी पार्टियों का बाक़ी ₹{ind(OLDOP)} था। रजिस्टर (1 अगस्त से) में इनमें से कुछ खाते ही आगे लाए गए हैं – दोनों का मिलान अभी बाक़ी है।</div>
 
 <h2>7. उधार बिक्री – ग्राहकों से लेना है</h2>
