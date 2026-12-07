@@ -48,7 +48,7 @@ for x in op.iter_rows(min_row=3, values_only=True):
     dt, n, c, cr, de = x[:5]
     if n and isinstance(dt, datetime.datetime):
         k = str(n).strip().upper()
-        if 'DOOARS' in k or k in ('VIVEK VERMA', 'RAVISH SINGH'): continue
+        if 'DOOARS' in k or k in ('VIVEK VERMA', 'RAVISH SINGH', 'GOLU SINGH', 'SURAJ MEHTA'): continue
         e = bal.setdefault(k, [0, 0]); e[0] += cr or 0; e[1] += de or 0; nm[k] = str(n).strip()
 pay = sorted([(nm[k], v[0], v[1], v[0] - v[1]) for k, v in bal.items() if v[0] - v[1] >= 1], key=lambda z: -z[3])
 rec = sorted([(nm[k], v[0], v[1], v[0] - v[1]) for k, v in bal.items() if v[0] - v[1] <= -1], key=lambda z: z[3])
@@ -154,7 +154,7 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <div class=two><div><b>पंप को इन्हें लौटाना है</b><table class=sm><tr><th>#</th><th class=l>पार्टी</th><th>पार्टी से मिला</th><th>पार्टी को दिया</th><th>लौटाना</th></tr>{prow}
 <tr class=tot><td></td><td class=l>कुल</td><td></td><td></td><td>{ind(PAY)}</td></tr></table></div></div>
 <div class=two style="margin-top:6px"><div><b>इनसे लेना है</b><table class=sm><tr><th class=l>पार्टी</th><th>लेना</th></tr>{rrow or '<tr><td class=l>कोई नहीं</td><td>0</td></tr>'}</table></div>
-<div class="box" style="margin-top:18px">अगस्त से अब तक दूसरी पार्टी को कुल <b>₹{ind(NPD)}</b> दिए गए। विवेक वर्मा और रवीश सिंह का खाता सिर्फ़ रिकॉर्ड के लिए है – जोड़ में नहीं। Dooars Construction का अलग एडवांस खाता है।</div></div>
+<div class="box" style="margin-top:18px">अगस्त से अब तक दूसरी पार्टी को कुल <b>₹{ind(NPD)}</b> दिए गए। विवेक वर्मा, रवीश सिंह, गोलू सिंह और सूरज मेहता का खाता सिर्फ़ रिकॉर्ड के लिए है – जोड़ में नहीं। Dooars Construction का अलग एडवांस खाता है।</div></div>
 <div class="box warn">पुरानी फ़ाइल (31-07-2026) के हिसाब से दूसरी पार्टियों का बाक़ी ₹{ind(OLDOP)} था। रजिस्टर (1 अगस्त से) में इनमें से कुछ खाते ही आगे लाए गए हैं – दोनों का मिलान अभी बाक़ी है।</div>
 
 <h2>7. उधार बिक्री – ग्राहकों से लेना है</h2>
