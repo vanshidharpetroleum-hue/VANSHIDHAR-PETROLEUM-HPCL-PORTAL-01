@@ -70,7 +70,7 @@ DOO = sum(v[0] - v[1] for k, v in cb.items() if 'DOOARS' in k)
 OLDU = sum(v[0] - v[1] for k, v in cb.items() if v[2].year <= 2021)
 CUR = sum(z[1] for z in cur)
 SBI, HPCL = dv['SBI CC balance'], dv['HPCL ke paas jama']
-MSL, HSL = 1731.20, 922.71
+MSL, HSL = dv['Petrol stock (kitaab, L)'], dv['Diesel stock (kitaab, L)']
 
 yrows = ''.join(f"<tr><td class=l>{y[0]}{' (जुलाई से)' if y[0]=='2020-21' else (' (अप्रैल–जुलाई)' if y[0]=='2026-27' else '')}</td><td>{L(y[3])}</td><td>{L(y[4])}</td><td class={cl(y[5])}>{L(y[5])}</td><td>{L(y[6]+y[7])}</td><td>{L(y[8])}</td><td class={cl(y[9])}><b>{L(y[9])}</b></td></tr>" for y in oyrs)
 yrows += f"<tr><td class=l>2026-27 (अगस्त–{UPTO[:2]} दिसंबर)</td><td>{L(NS)}</td><td>{L(NP)}</td><td class={cl(NG)}>{L(NG)}</td><td>{L(NE+NSF)}</td><td>{L(NI)}</td><td class={cl(NOP)}><b>{L(NOP)}</b></td></tr>"
@@ -125,15 +125,14 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <tr><td class=l rowspan=3><b>मालिक</b></td><td class=l>जुलाई 2020 – जुलाई 2026</td><td>{ind(OT[10])}</td><td>{ind(OT[11])}</td><td>{ind(OT[10]-OT[11])}</td><td class=l>मालिक का पंप में लगा</td></tr>
 <tr><td class=l>अगस्त – {UPTO}</td><td>0</td><td>{ind(NOD)}</td><td class=red>{ind(-NOD)}</td><td class=l>मालिक ने लिया (₹3 लाख उपेन्द्र वाला सिर्फ़ रिकॉर्ड)</td></tr>
 <tr class=tot><td class=l>कुल</td><td>{ind(OWN_CR)}</td><td>{ind(OWN_DR)}</td><td>{ind(OWN_NET)}</td><td class=l>पंप में मालिक का शुद्ध पैसा</td></tr>
-<tr><td class=l rowspan=2><b>दूसरी पार्टी</b></td><td class=l>31-07-2026 तक (पुरानी फ़ाइल)</td><td>{ind(OOM)}</td><td>{ind(OOD)}</td><td>{ind(OLDOP)}</td><td class=l>पुरानी फ़ाइल का क्लोज़िंग (मिलान बाक़ी)</td></tr>
-<tr class=tot><td class=l>आज (रजिस्टर, 1 अगस्त से)</td><td>{ind(OPC)}</td><td>{ind(OPD)}</td><td>{ind(PAY-REC)}</td><td class=l>पंप को लौटाना ₹{ind(PAY)} − लेना ₹{ind(REC)}</td></tr>
+<tr class=tot><td class=l><b>दूसरी पार्टी</b></td><td class=l>आज (रजिस्टर, 1 अगस्त से)</td><td>{ind(OPC)}</td><td>{ind(OPD)}</td><td>{ind(PAY-REC)}</td><td class=l>पंप को लौटाना ₹{ind(PAY)} − लेना ₹{ind(REC)}</td></tr>
 <tr><td class=l rowspan=4><b>उधार बिक्री</b></td><td class=l>चालू (अगस्त से)</td><td>{ind(CSW)}</td><td>{ind(CSD)}</td><td class=red>{ind(CUR)}</td><td class=l>ग्राहकों से लेना</td></tr>
 <tr><td class=l>Dooars Construction</td><td>{ind(DOOW)}</td><td>{ind(DOOD)}</td><td class=red>{ind(DOO)}</td><td class=l>अलग एडवांस खाता</td></tr>
 <tr><td class=l>पुराना (मार्च 2021)</td><td>0</td><td>{ind(OLDU)}</td><td class=red>{ind(OLDU)}</td><td class=l>टुटू सिंह + रौशन सिंह</td></tr>
 <tr class=tot><td class=l>कुल</td><td>{ind(CSW+DOOW)}</td><td>{ind(CSD+DOOD+OLDU)}</td><td>{ind(CUR+DOO+OLDU)}</td><td class=l>कुल उधार लेना</td></tr></table>
-<div class=box>उधार बिक्री में "डेबिट" = ग्राहक को उधार तेल दिया, "क्रेडिट" = ग्राहक ने पैसा लौटाया। दूसरी पार्टी में "क्रेडिट" = पार्टी से पैसा मिला, "डेबिट" = पार्टी को दिया। विवेक वर्मा, रवीश सिंह, गोलू सिंह, सूरज मेहता, जैकुश सिंह, सोनू सिंह बढ़िहा, राजन सिंह और 7 और छोटे (बराबर) खाते सिर्फ़ रिकॉर्ड में।</div>
+<div class=box>उधार बिक्री में "डेबिट" = ग्राहक को उधार तेल दिया, "क्रेडिट" = ग्राहक ने पैसा लौटाया। दूसरी पार्टी में "क्रेडिट" = पार्टी से पैसा मिला, "डेबिट" = पार्टी को दिया। विवेक वर्मा, रवीश सिंह, गोलू सिंह, सूरज मेहता, जैकुश सिंह, सोनू सिंह बढ़िहा, राजन सिंह और 7 और छोटे (बराबर) खाते सिर्फ़ रिकॉर्ड में।<br><b>जुलाई 2020 – जुलाई 2026 में दूसरी पार्टी से मिला ₹{ind(OOM)} पहले से मालिक के क्रेडिट में जुड़ा है, इसलिए यहाँ अलग से नहीं दिखाया।</b></div>
 
-<h2>2. आज की हालत ({UPTO} शाम / 7-12-2026)</h2>
+<h2>2. आज की हालत ({UPTO} शाम, किताब के हिसाब से)</h2>
 <table><tr><th class=l>चीज़</th><th>रक़म / मात्रा</th><th class=l>मतलब</th></tr>
 <tr><td class=l>टंकी में पेट्रोल (MS)</td><td>{MSL:,.2f} L</td><td class=l>न्यूनतम 1,150 L छोड़कर बेचने लायक़ सिर्फ़ ~{ind(MSL-1150)} L — <b class=red>टैंकर तुरंत चाहिए</b></td></tr>
 <tr><td class=l>टंकी में डीज़ल (HSD)</td><td>{HSL:,.2f} L</td><td class=l>न्यूनतम 1,200 L से भी कम — डीज़ल बिक नहीं रहा, <b class=red>टैंकर चाहिए</b></td></tr>
@@ -172,7 +171,7 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <tr class=tot><td></td><td class=l>कुल</td><td></td><td></td><td>{ind(PAY)}</td></tr></table></div></div>
 <div class=two style="margin-top:6px"><div><b>इनसे लेना है</b><table class=sm><tr><th class=l>पार्टी</th><th>लेना</th></tr>{rrow or '<tr><td class=l>कोई नहीं</td><td>0</td></tr>'}</table></div>
 <div class="box" style="margin-top:18px">अगस्त से अब तक दूसरी पार्टी को कुल <b>₹{ind(NPD)}</b> दिए गए। विवेक वर्मा, रवीश सिंह, गोलू सिंह, सूरज मेहता, सुचुन सिंह, रवि सिंह, राजेन्द्र सिंह बढ़िहा, रंजन प्रजापति, छोटू सिंह पंसा (दूसरा), निरंजन प्रजापति, गुलाम सरवर, जैकुश सिंह, सोनू सिंह बढ़िहा और राजन सिंह का खाता सिर्फ़ रिकॉर्ड के लिए है – जोड़ में नहीं। Dooars Construction का अलग एडवांस खाता है।</div></div>
-<div class="box warn">पुरानी फ़ाइल (31-07-2026) के हिसाब से दूसरी पार्टियों का बाक़ी ₹{ind(OLDOP)} था। रजिस्टर (1 अगस्त से) में इनमें से कुछ खाते ही आगे लाए गए हैं – दोनों का मिलान अभी बाक़ी है।</div>
+<div class="box">जुलाई 2020 – जुलाई 2026 की दूसरी पार्टी का क्रेडिट (₹{ind(OOM)}) मालिक के क्रेडिट में शामिल है, इसलिए पुरानी पार्टी लिस्ट इस रिपोर्ट में अलग से नहीं जोड़ी गई।</div>
 
 <h2>7. उधार बिक्री – ग्राहकों से लेना है</h2>
 <table class=sm><tr><th>#</th><th class=l>ग्राहक</th><th>आख़िरी लेन-देन</th><th>उधार दिया</th><th>वापस मिला</th><th>बाक़ी उधार</th></tr>{crow}
@@ -185,7 +184,7 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <div class="box bad"><b>1. टैंकर:</b> पेट्रोल एक दिन का और डीज़ल न्यूनतम से नीचे है – दोनों का टैंकर तुरंत मँगाना ज़रूरी, नहीं तो बिक्री रुकेगी।</div>
 <div class="box warn"><b>2. ब्याज सबसे बड़ा नुक़सान:</b> शुरू से अब तक {L(TI)} सिर्फ़ ब्याज में गया। HPCL का उधार और CC का इस्तेमाल कम करने से सीधा फ़ायदा होगा।</div>
 <div class="box warn"><b>3. उधार वसूली:</b> ग्राहकों से {L(CUR+DOO+OLDU)} लेना है, जिसमें ₹1.70 लाख 2021 से पड़ा है।</div>
-<div class="box warn"><b>4. मिलान बाक़ी:</b> नवंबर का CC ब्याज (~₹20,907), डीज़ल खरीद में ₹23.25 लाख का पुराना फ़र्क़, ब्याज में ₹16.74 लाख का फ़र्क़, और पुरानी व नई पार्टी लिस्ट – इनका बैंक/HPCL स्टेटमेंट से मिलान करना है।</div>
+<div class="box warn"><b>4. मिलान बाक़ी:</b> नवंबर का CC ब्याज (~₹20,907), डीज़ल खरीद में ₹23.25 लाख का पुराना फ़र्क़, ब्याज में ₹16.74 लाख का फ़र्क़ – इनका बैंक/HPCL स्टेटमेंट से मिलान करना है।</div>
 <div class=ft><span>स्रोत: HPCL Reports (जुलाई 2020–जुलाई 2026) + Register (अगस्त 2026 से) · बनाया: 07-12-2026</span><span>मैनेजर: __________ &nbsp; मालिक: __________</span></div>"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
