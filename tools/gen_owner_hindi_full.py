@@ -61,7 +61,11 @@ for x in cs.iter_rows(min_row=3, values_only=True):
     dt, n = x[0], x[1]
     if n and isinstance(dt, datetime.datetime):
         k = str(n).strip().upper(); e = cb.setdefault(k, [0, 0, dt]); e[0] += x[3] or 0; e[1] += x[4] or 0; e[2] = dt; cn[k] = str(n).strip()
-cur = sorted([(cn[k], v[0] - v[1], v[2]) for k, v in cb.items() if abs(v[0] - v[1]) >= 1 and v[2].year >= 2026 and 'DOOARS' not in k], key=lambda z: -z[1])
+cur = sorted([(cn[k], v[0] - v[1], v[2], v[0], v[1]) for k, v in cb.items() if abs(v[0] - v[1]) >= 1 and v[2].year >= 2026 and 'DOOARS' not in k], key=lambda z: -z[1])
+CSD = sum(v[0] for k, v in cb.items() if v[2].year >= 2026 and 'DOOARS' not in k); CSW = sum(v[1] for k, v in cb.items() if v[2].year >= 2026 and 'DOOARS' not in k)
+DOOD = sum(v[0] for k, v in cb.items() if 'DOOARS' in k); DOOW = sum(v[1] for k, v in cb.items() if 'DOOARS' in k)
+OPC = sum(v[0] for v in bal.values()); OPD = sum(v[1] for v in bal.values())
+OOD = sum(x[1] or 0 for x in oldop); OOM = sum(x[2] or 0 for x in oldop)
 DOO = sum(v[0] - v[1] for k, v in cb.items() if 'DOOARS' in k)
 OLDU = sum(v[0] - v[1] for k, v in cb.items() if v[2].year <= 2021)
 CUR = sum(z[1] for z in cur)
@@ -77,7 +81,7 @@ orow += f"<tr><td class=l>2026-27 (अगस्त–{UPTO[:2]} दिसंब�
 orow += f"<tr class=tot><td class=l>कुल</td><td>{ind(OWN_CR)}</td><td>{ind(OWN_DR)}</td><td>{ind(OWN_NET)}</td></tr>"
 prow = ''.join(f"<tr><td>{i}</td><td class=l>{z[0]}</td><td>{ind(z[1])}</td><td>{ind(z[2])}</td><td class=grn><b>{ind(z[3])}</b></td></tr>" for i, z in enumerate(pay, 1))
 rrow = ''.join(f"<tr><td class=l>{z[0]}</td><td class=red><b>{ind(-z[3])}</b></td></tr>" for z in rec)
-crow = ''.join(f"<tr><td>{i}</td><td class=l>{z[0]}</td><td>{z[2]:%d-%m-%Y}</td><td class=red><b>{ind(z[1])}</b></td></tr>" for i, z in enumerate(cur, 1))
+crow = ''.join(f"<tr><td>{i}</td><td class=l>{z[0]}</td><td>{z[2]:%d-%m-%Y}</td><td>{ind(z[3])}</td><td>{ind(z[4])}</td><td class=red><b>{ind(z[1])}</b></td></tr>" for i, z in enumerate(cur, 1))
 
 F = "/tmp/fnt/package/files/noto-sans-devanagari-devanagari-%s-normal.woff2"
 CSS = f"""@font-face{{font-family:D;src:url(file://{F % 400})}}@font-face{{font-family:D;font-weight:700;src:url(file://{F % 700})}}
@@ -115,6 +119,19 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <tr><td class=l>स्टाफ़ पेमेंट (₹)</td><td>{ind(OT[7])}</td><td>{ind(NSF)}</td><td>{ind(TSF)}</td></tr>
 <tr><td class=l>ब्याज (₹)</td><td>{ind(OT[8])}</td><td>{ind(NI)}</td><td>{ind(TI)}</td></tr>
 <tr class=tot><td class=l>शुद्ध मुनाफ़ा / (घाटा)</td><td class=red>{ind(OT[9])}</td><td class=red>{ind(NOP)}</td><td class=red>{ind(TN)}</td></tr></table>
+
+<h2 class=pb>1-ख. जमा-नाम (क्रेडिट-डेबिट) और बाक़ी – एक तालिका में</h2>
+<table><tr><th class=l>खाता</th><th class=l>समय</th><th>क्रेडिट (पंप में आया)</th><th>डेबिट (पंप से गया)</th><th>बाक़ी</th><th class=l>मतलब</th></tr>
+<tr><td class=l rowspan=3><b>मालिक</b></td><td class=l>जुलाई 2020 – जुलाई 2026</td><td>{ind(OT[10])}</td><td>{ind(OT[11])}</td><td>{ind(OT[10]-OT[11])}</td><td class=l>मालिक का पंप में लगा</td></tr>
+<tr><td class=l>अगस्त – {UPTO}</td><td>0</td><td>{ind(NOD)}</td><td class=red>{ind(-NOD)}</td><td class=l>मालिक ने लिया (₹3 लाख उपेन्द्र वाला सिर्फ़ रिकॉर्ड)</td></tr>
+<tr class=tot><td class=l>कुल</td><td>{ind(OWN_CR)}</td><td>{ind(OWN_DR)}</td><td>{ind(OWN_NET)}</td><td class=l>पंप में मालिक का शुद्ध पैसा</td></tr>
+<tr><td class=l rowspan=2><b>दूसरी पार्टी</b></td><td class=l>31-07-2026 तक (पुरानी फ़ाइल)</td><td>{ind(OOM)}</td><td>{ind(OOD)}</td><td>{ind(OLDOP)}</td><td class=l>पुरानी फ़ाइल का क्लोज़िंग (मिलान बाक़ी)</td></tr>
+<tr class=tot><td class=l>आज (रजिस्टर, 1 अगस्त से)</td><td>{ind(OPC)}</td><td>{ind(OPD)}</td><td>{ind(PAY-REC)}</td><td class=l>पंप को लौटाना ₹{ind(PAY)} − लेना ₹{ind(REC)}</td></tr>
+<tr><td class=l rowspan=4><b>उधार बिक्री</b></td><td class=l>चालू (अगस्त से)</td><td>{ind(CSW)}</td><td>{ind(CSD)}</td><td class=red>{ind(CUR)}</td><td class=l>ग्राहकों से लेना</td></tr>
+<tr><td class=l>Dooars Construction</td><td>{ind(DOOW)}</td><td>{ind(DOOD)}</td><td class=red>{ind(DOO)}</td><td class=l>अलग एडवांस खाता</td></tr>
+<tr><td class=l>पुराना (मार्च 2021)</td><td>0</td><td>{ind(OLDU)}</td><td class=red>{ind(OLDU)}</td><td class=l>टुटू सिंह + रौशन सिंह</td></tr>
+<tr class=tot><td class=l>कुल</td><td>{ind(CSW+DOOW)}</td><td>{ind(CSD+DOOD+OLDU)}</td><td>{ind(CUR+DOO+OLDU)}</td><td class=l>कुल उधार लेना</td></tr></table>
+<div class=box>उधार बिक्री में "डेबिट" = ग्राहक को उधार तेल दिया, "क्रेडिट" = ग्राहक ने पैसा लौटाया। दूसरी पार्टी में "क्रेडिट" = पार्टी से पैसा मिला, "डेबिट" = पार्टी को दिया। विवेक वर्मा, रवीश सिंह, गोलू सिंह और सूरज मेहता सिर्फ़ रिकॉर्ड में।</div>
 
 <h2>2. आज की हालत ({UPTO} शाम / 7-12-2026)</h2>
 <table><tr><th class=l>चीज़</th><th>रक़म / मात्रा</th><th class=l>मतलब</th></tr>
@@ -158,11 +175,11 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <div class="box warn">पुरानी फ़ाइल (31-07-2026) के हिसाब से दूसरी पार्टियों का बाक़ी ₹{ind(OLDOP)} था। रजिस्टर (1 अगस्त से) में इनमें से कुछ खाते ही आगे लाए गए हैं – दोनों का मिलान अभी बाक़ी है।</div>
 
 <h2>7. उधार बिक्री – ग्राहकों से लेना है</h2>
-<table class=sm><tr><th>#</th><th class=l>ग्राहक</th><th>आख़िरी लेन-देन</th><th>बाक़ी उधार</th></tr>{crow}
-<tr class=tot><td></td><td class=l>चालू उधार कुल</td><td></td><td>{ind(CUR)}</td></tr>
-<tr><td></td><td class=l>Dooars Construction (अलग एडवांस खाता)</td><td></td><td>{ind(DOO)}</td></tr>
-<tr><td></td><td class=l>पुराना उधार – टुटू सिंह जपला ₹1,50,000 + रौशन सिंह बिहरा ₹20,000 (मार्च 2021)</td><td></td><td>{ind(OLDU)}</td></tr>
-<tr class=tot><td></td><td class=l>सब मिलाकर लेना</td><td></td><td>{ind(CUR+DOO+OLDU)}</td></tr></table>
+<table class=sm><tr><th>#</th><th class=l>ग्राहक</th><th>आख़िरी लेन-देन</th><th>उधार दिया</th><th>वापस मिला</th><th>बाक़ी उधार</th></tr>{crow}
+<tr class=tot><td></td><td class=l>चालू उधार कुल (अगस्त से, सब ग्राहक)</td><td></td><td>{ind(CSD)}</td><td>{ind(CSW)}</td><td>{ind(CUR)}</td></tr>
+<tr><td></td><td class=l>Dooars Construction (अलग एडवांस खाता)</td><td></td><td>{ind(DOOD)}</td><td>{ind(DOOW)}</td><td>{ind(DOO)}</td></tr>
+<tr><td></td><td class=l>पुराना उधार – टुटू सिंह जपला + रौशन सिंह बिहरा (मार्च 2021)</td><td></td><td>{ind(OLDU)}</td><td>0</td><td>{ind(OLDU)}</td></tr>
+<tr class=tot><td></td><td class=l>सब मिलाकर लेना</td><td></td><td></td><td></td><td>{ind(CUR+DOO+OLDU)}</td></tr></table>
 
 <h2>8. ज़रूरी बातें और सुझाव</h2>
 <div class="box bad"><b>1. टैंकर:</b> पेट्रोल एक दिन का और डीज़ल न्यूनतम से नीचे है – दोनों का टैंकर तुरंत मँगाना ज़रूरी, नहीं तो बिक्री रुकेगी।</div>
