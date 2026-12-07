@@ -141,7 +141,7 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <tr><td class=l>HPCL के पास जमा</td><td>₹{ind(HPCL)}</td><td class=l>अगला टैंकर लेने के लिए HPCL में बचा पैसा</td></tr>
 <tr><td class=l>उधार लेना है (ग्राहक)</td><td>₹{ind(CUR+DOO)}</td><td class=l>चालू उधार ₹{ind(CUR)} + Dooars ₹{ind(DOO)}; पुराना (2021) ₹{ind(OLDU)} अलग</td></tr>
 <tr><td class=l>दूसरी पार्टी को लौटाना है</td><td>₹{ind(PAY)}</td><td class=l>{len(pay)} पार्टी से पैसा लिया हुआ है</td></tr>
-<tr><td class=l>बैंक के दूसरे खाते</td><td>₹{ind(191091+46943.45)}</td><td class=l>डिपॉज़िट 39919490448 में ₹1,91,091 + EDFS 39935706174 में ₹46,943 (रजिस्टर में अभी नहीं गिना)</td></tr></table>
+</table>
 
 <h2>2-क. बैंक लोन – SBI CC (कैश क्रेडिट) ₹30 लाख</h2>
 <table><tr><th class=l>बात</th><th>रक़म</th><th class=l>मतलब</th></tr>
