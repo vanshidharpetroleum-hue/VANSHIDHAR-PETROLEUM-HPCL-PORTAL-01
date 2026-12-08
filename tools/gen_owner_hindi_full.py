@@ -95,6 +95,11 @@ th{{background:#eef3fa;font-size:9pt;padding:5px;border:1px solid #d5dde8;text-a
 .pb{{page-break-before:always}}.two{{display:flex;gap:12px}}.two>div{{flex:1}}.sm td,.sm th{{font-size:9pt;padding:3px 5px}}
 .ft{{margin-top:16px;font-size:9pt;display:flex;justify-content:space-between;color:#444}}"""
 
+sys.argv_bak=sys.argv; sys.argv=['x',OLD,REG]
+import importlib.util; _sp=importlib.util.spec_from_file_location('j31','/home/claude/scripts/jul31_paid.py'); _m=importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_m)
+J=[z for z in _m.jul31_rows() if not z[5]]; J.sort(key=lambda z:-z[2]); sys.argv=sys.argv_bak
+jrow=''.join(f"<tr><td class=l>{z[0]}</td><td>{ind(z[1])}</td><td><b>{ind(z[2])}</b></td><td class={'red' if z[3]>0 else 'grn'}>{ind(z[3])}</td></tr>" for z in J)
+J1,J2,J3=sum(z[1] for z in J),sum(z[2] for z in J),sum(z[3] for z in J)
 H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – मालिक रिपोर्ट</h1>
 <div>HPCL पेट्रोल पंप, पंसा · शुरू (जुलाई 2020) से {UPTO} तक का पूरा हिसाब · श्री अश्विनी कुमार सिंह जी के लिए · तैयार: धर्मेन्द्र कुमार सिंह (मैनेजर)</div></div>
 
@@ -173,7 +178,12 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <div class="box" style="margin-top:18px">अगस्त से अब तक दूसरी पार्टी को कुल <b>₹{ind(NPD)}</b> दिए गए। विवेक वर्मा, रवीश सिंह, गोलू सिंह, सूरज मेहता, सुचुन सिंह, रवि सिंह, राजेन्द्र सिंह बढ़िहा, रंजन प्रजापति, छोटू सिंह पंसा (दूसरा), निरंजन प्रजापति, गुलाम सरवर, जैकुश सिंह, सोनू सिंह बढ़िहा और राजन सिंह का खाता सिर्फ़ रिकॉर्ड के लिए है – जोड़ में नहीं। Dooars Construction का अलग एडवांस खाता है।</div></div>
 <div class="box">जुलाई 2020 – जुलाई 2026 की दूसरी पार्टी का क्रेडिट (₹{ind(OOM)}) मालिक के क्रेडिट में शामिल है, इसलिए पुरानी पार्टी लिस्ट इस रिपोर्ट में अलग से नहीं जोड़ी गई।</div>
 
-<h2>7. उधार बिक्री – ग्राहकों से लेना है</h2>
+<h2>6-क. 31 जुलाई 2026 की पार्टी – अगस्त से कितना दिया</h2>
+<table class=sm><tr><th class=l>पार्टी</th><th>31-07-2026 बाक़ी</th><th>अगस्त से दिया</th><th>पुराने में से बचा</th></tr>{jrow}
+<tr class=tot><td class=l>कुल</td><td>{ind(J1)}</td><td>{ind(J2)}</td><td>{ind(J3)}</td></tr></table>
+<div class=box>31 जुलाई को इन 12 पार्टियों का बाक़ी {L(J1)} था, अगस्त से {L(J2)} लौटाए, पुराने में से {L(J3)} अभी बाक़ी। (रिकॉर्ड वाली पार्टियाँ, SBI Loan और Dooars इसमें नहीं।)</div>
+
+<h2 class=pb>7. उधार बिक्री – ग्राहकों से लेना है</h2>
 <table class=sm><tr><th>#</th><th class=l>ग्राहक</th><th>आख़िरी लेन-देन</th><th>उधार दिया</th><th>वापस मिला</th><th>बाक़ी उधार</th></tr>{crow}
 <tr class=tot><td></td><td class=l>चालू उधार कुल (अगस्त से, सब ग्राहक)</td><td></td><td>{ind(CSD)}</td><td>{ind(CSW)}</td><td>{ind(CUR)}</td></tr>
 <tr><td></td><td class=l>Dooars Construction (अलग एडवांस खाता)</td><td></td><td>{ind(DOOD)}</td><td>{ind(DOOW)}</td><td>{ind(DOO)}</td></tr>
