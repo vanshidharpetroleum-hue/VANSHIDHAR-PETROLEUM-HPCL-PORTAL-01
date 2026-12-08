@@ -13,7 +13,9 @@ def jul31_rows():
         n=x[0]
         if not n or n=='TOTAL' or str(n).startswith('Dhyan') or n in ('SBI Loan','Dooars Construction'): continue
         k=ALIAS.get(str(n).strip().upper(),str(n).strip().upper())
-        p=paid.get(k,0); out.append((str(n).strip(),x[3] or 0,p,(x[3] or 0)-p,last.get(k),k in REC))
+        p=paid.get(k,0); b=x[3] or 0
+        if k in ('RAJAN SINGH','SUCHUN SINGH'): b=p   # jitna liya utna diya (user, 8-Dec)
+        out.append((str(n).strip(),b,p,b-p,last.get(k),k in REC))
     return out
 if __name__=='__main__':
     from playwright.sync_api import sync_playwright
