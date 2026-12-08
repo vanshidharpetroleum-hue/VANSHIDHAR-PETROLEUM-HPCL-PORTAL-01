@@ -97,7 +97,7 @@ th{{background:#eef3fa;font-size:9pt;padding:5px;border:1px solid #d5dde8;text-a
 
 sys.argv_bak=sys.argv; sys.argv=['x',OLD,REG]
 import importlib.util; _sp=importlib.util.spec_from_file_location('j31','/home/claude/scripts/jul31_paid.py'); _m=importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_m)
-J=list(_m.jul31_rows()); J.sort(key=lambda z:-z[2]); sys.argv=sys.argv_bak
+J=list(_m.main_rows()); J.sort(key=lambda z:-z[2]); sys.argv=sys.argv_bak
 jrow=''.join(f"<tr><td class=l>{z[0]}{' (रिकॉर्ड)' if z[5] else ''}</td><td>{ind(z[1])}</td><td><b>{ind(z[2])}</b></td><td class={'red' if z[3]>0 else 'grn'}>{ind(z[3])}</td></tr>" for z in J)
 J1,J2,J3=sum(z[1] for z in J),sum(z[2] for z in J),sum(z[3] for z in J)
 H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – मालिक रिपोर्ट</h1>
