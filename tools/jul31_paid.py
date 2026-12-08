@@ -1,5 +1,5 @@
 import openpyxl,datetime,sys
-OLD,REG=sys.argv[1],sys.argv[2]
+OLD,REG=(sys.argv[1],sys.argv[2]) if len(sys.argv)>2 and sys.argv[1].endswith('.xlsx') else (None,None)
 REC={"VIVEK VERMA","RAVISH SINGH","GOLU SINGH","SURAJ MEHTA","SUCHUN SINGH","RAVI SINGH","RAJENDRA SINGH BADIHA","RANJAN PRAJAPATI","CHOTU SINGH PANSA (DUSRA)","NIRANJAN PRAJAPATI","GULAM SAREVER","JAIKUSH SINGH","SONU SINGH BADIHA","RAJAN SINGH"}
 ALIAS={'SONU BADIHA':'SONU SINGH BADIHA'}
 def jul31_rows():
