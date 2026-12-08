@@ -15,6 +15,7 @@ def jul31_rows():
         k=ALIAS.get(str(n).strip().upper(),str(n).strip().upper())
         p=paid.get(k,0); b=x[3] or 0
         if k in ('RAJAN SINGH','SUCHUN SINGH'): b=p   # jitna liya utna diya (user, 8-Dec)
+        if k=='SONU SINGH RANIDEVA': b=409318   # Register 1-Aug opening maana (user, 8-Dec)
         out.append((str(n).strip(),b,p,b-p,last.get(k),k in REC))
     return out
 if __name__=='__main__':
