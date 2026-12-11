@@ -1,0 +1,1272 @@
+
+
+
+
+
+<html>
+<head>
+
+<style>
+   BODY {background-color: white;
+	font-size: 8pt; 
+       font-family: verdana,helvetica; 
+	   text-decoration: none;}
+   TABLE {border-color: black;}
+   TD {font-size: 8pt; 
+       font-family: verdana,helvetica; 
+	   text-decoration: none;
+	   white-space:nowrap;}
+    A  {text-decoration: none;
+       color: black}
+    </style>
+<style type="text/css">
+A:link {text-decoration: none;color:#136a8e}
+A:visited {text-decoration: none;color:#136a8e}
+A:active {text-decoration: none;color:#136a8e}
+A:hover {text-decoration:underline;color:#333300}
+
+</style>
+
+
+
+		<title>
+			A/P DISPLAY
+		</title>
+
+
+
+
+
+
+	<table width=90% align=center bgcolor=#e6e6e6 cellpadding=4 cellspacing=1 border=0 bordercolor=black>
+<tr bgcolor=#CB0A21><td ALIGN=CENTER colspan=3><font color=white><B>41006303 - VANSHIDHAR PETROLEUM</B></font></b></tr>
+
+<!--<tr bgcolor=#e6e6e6><td align=center WIDTH=30% >618</td><td align=center WIDTH=30% >R016</b></td><td align=center WIDTH=30% >PAT</b></tr>
+-->
+</table>
+<!--
+<TABLE width=100% >
+<TR><TD ALIGN=LEFT><img src=../pic/inv.gif>Transactions<td align=center>10-04-2026&nbsp; to &nbsp; 10-12-2026
+</td><TD ALIGN=RIGHT><A HREF="javascript:history.back()"><img img src='../pic/back.jpg' border=0></a><TD ALIGN=RIGHT><A HREF="ret_select.jsp" target=_top>&nbsp;&nbsp;<img src='../pic/home1.gif' border=0></a></TR>
+</TABLE>
+-->
+
+<table border=0 width=90%  align=center cellpadding=3  >
+
+        <tr>
+        <td ALIGN=left width=30% ><U><b>TRANSACTION DETAILS</b></td>
+	  <td align=center width=30%>10-04-2026&nbsp; to &nbsp; 10-12-2026
+</td>	
+	
+	  <TD ALIGN=RIGHT width=30%></TD>
+	  </TR>	
+	  <tr>
+        <td ALIGN=left width=30% ><U><b>Opening Balance (Provisional)</b></td>
+		
+	  <td align=center width=30%><b>48,674.72
+</b></td>	
+	
+	  </TR>
+	  
+</table>
+ <center><TABLE BORDER =0 STYLE= 'table-layout:fixed;width:90%;' ID=Headings  cellpadding=3>
+
+<col width= 35>
+<col width= 100>
+
+<col width= 100> 
+<col width= 150>
+<col width= 300>
+<col width= 100>
+<col width= 100>
+<col width= 160>
+<col width= 160>
+
+
+	<tr bgcolor="#CB0A21">
+	<td ALIGN=LEFT><FONT COLOR=WHITE>Sl.No</td>
+	<td ALIGN=LEFT><FONT COLOR=WHITE>C.R / Invoice<BR>Reference</td>	
+	
+	<td ALIGN=LEFT><FONT COLOR=WHITE>C.R/Invoice<br>Date</td>
+        <td ALIGN=LEFT><FONT COLOR=WHITE>Invoice Type</td>
+	<td ALIGN=LEFT><FONT COLOR=WHITE>Cheque No./<br>DD No.</td>
+	<td><FONT COLOR=WHITE>Segment</td>
+	<td><FONT COLOR=WHITE>Due Date</td>
+	<td ALIGN=RIGHT><FONT COLOR=WHITE>Dr Amount </td>
+	<td ALIGN=RIGHT><FONT COLOR=WHITE>Cr Amount </td>
+	<!--<td><FONT COLOR=WHITE>Payer Details</td>
+	<td><FONT COLOR=WHITE>Parent Details</td>-->
+	</tr>
+	<tr bgcolor=#e6e6e6><td>1</td>
+<td>1500264580</td>
+<td>17/04/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>CM95794642</td>
+<td>MSHS</td>
+<td>17/04/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-1,196,800</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-1,148,125.28</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>2</td>
+<td>1100296850</td>
+<td>18/04/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9021934666</td>
+<td>MSHS</td>
+<td>18/04/2026</td>
+<td style='text-align: right;'>1,118,841.03</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-29,284.25</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>3</td>
+<td>1500407681</td>
+<td>25/04/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>CM95924700</td>
+<td>MSHS</td>
+<td>25/04/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-879,443</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-908,727.25</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>4</td>
+<td><a href='interest_details.jsp?docno=1400028295&fiscYear=2026'>1400028295</a></td>
+<td>29/04/2026</td>
+<td>Non tax Cust Interst(ZZ)</td>
+<td style='white-space: normal;'>MSHS-Int.Dr.20260301-20260331</td>
+<td>MSHS</td>
+<td>29/04/2026</td>
+<td style='text-align: right;'>5,625.06</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>5</td>
+<td><a href='interest_details.jsp?docno=1400028294&fiscYear=2026'>1400028294</a></td>
+<td>29/04/2026</td>
+<td>Customer Interest(ZI)</td>
+<td style='white-space: normal;'>LUB-Int.Dr.20260301-20260331</td>
+<td>LUB</td>
+<td>29/04/2026</td>
+<td style='text-align: right;'>865.18</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-902,237.01</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>6</td>
+<td>1300022672</td>
+<td>30/04/2026</td>
+<td>Non-Tax CN Customer(Y9)</td>
+<td style='white-space: normal;'>SSLF CREDIT-04-2026</td>
+<td>MSHS</td>
+<td>30/04/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-6,233.21</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>7</td>
+<td>1100637454</td>
+<td>30/04/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9022299403</td>
+<td>MSHS</td>
+<td>30/04/2026</td>
+<td style='text-align: right;'>369.39</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>8</td>
+<td>1100589027</td>
+<td>30/04/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>SSLF DEBIT-04-2026</td>
+<td>MSHS</td>
+<td>30/04/2026</td>
+<td style='text-align: right;'>6,233.19</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>9</td>
+<td>1100558725</td>
+<td>30/04/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9022218244</td>
+<td>MSHS</td>
+<td>30/04/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-33,202.78</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-935,070.42</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>10</td>
+<td>1300038571</td>
+<td>04/05/2026</td>
+<td>Non-Tax CN Customer(Y9)</td>
+<td style='white-space: normal;'>LUBES TO MSHS</td>
+<td>LUB</td>
+<td>04/05/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-865.18</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>11</td>
+<td>1200888007</td>
+<td>04/05/2026</td>
+<td>Non-Tax DN Customer(Y8)</td>
+<td style='white-space: normal;'>LUBES TO MSHS</td>
+<td>MSHS</td>
+<td>04/05/2026</td>
+<td style='text-align: right;'>865.18</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-935,070.42</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>12</td>
+<td>1500578635</td>
+<td>05/05/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>CM96089386</td>
+<td>MSHS</td>
+<td>05/05/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-217,000</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>13</td>
+<td>1100670639</td>
+<td>05/05/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9022333597</td>
+<td>MSHS</td>
+<td>05/05/2026</td>
+<td style='text-align: right;'>1,118,841.03</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-33,229.39</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>14</td>
+<td><a href='interest_details.jsp?docno=1400039221&fiscYear=2026'>1400039221</a></td>
+<td>11/05/2026</td>
+<td>Non tax Cust Interst(ZZ)</td>
+<td style='white-space: normal;'>MSHS-Int.Dr.20260401-20260430</td>
+<td>MSHS</td>
+<td>11/05/2026</td>
+<td style='text-align: right;'>264</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>15</td>
+<td><a href='interest_details.jsp?docno=1400039220&fiscYear=2026'>1400039220</a></td>
+<td>11/05/2026</td>
+<td>Customer Interest(ZI)</td>
+<td style='white-space: normal;'>LUB-Int.Dr.20260401-20260430</td>
+<td>LUB</td>
+<td>11/05/2026</td>
+<td style='text-align: right;'>1.02</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-32,964.37</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>16</td>
+<td>1500698428</td>
+<td>12/05/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>CM96199099</td>
+<td>MSHS</td>
+<td>12/05/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-922,200</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-955,164.37</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>17</td>
+<td>1500759636</td>
+<td>15/05/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>CM96258965</td>
+<td>MSHS</td>
+<td>15/05/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-199,185</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-1,154,349.37</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>18</td>
+<td>1500885121</td>
+<td>22/05/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>CM96380268</td>
+<td>MSHS</td>
+<td>22/05/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-13,000</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>19</td>
+<td>1100970344</td>
+<td>22/05/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9022659191</td>
+<td>MSHS</td>
+<td>22/05/2026</td>
+<td style='text-align: right;'>1,167,018.35</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-331.02</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>20</td>
+<td>1300069054</td>
+<td>31/05/2026</td>
+<td>Non-Tax CN Customer(Y9)</td>
+<td style='white-space: normal;'>SSLF CREDIT-05-2026</td>
+<td>MSHS</td>
+<td>31/05/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-5,033.76</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>21</td>
+<td>1101240017</td>
+<td>31/05/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9022948159</td>
+<td>MSHS</td>
+<td>31/05/2026</td>
+<td style='text-align: right;'>5,033.72</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>22</td>
+<td>1101198599</td>
+<td>31/05/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9022904797</td>
+<td>MSHS</td>
+<td>31/05/2026</td>
+<td style='text-align: right;'>422.44</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>23</td>
+<td>1101176391</td>
+<td>31/05/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9022882580</td>
+<td>MSHS</td>
+<td>31/05/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-21,114.72</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-21,023.34</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>24</td>
+<td>1300092531</td>
+<td>09/06/2026</td>
+<td>Non-Tax CN Customer(Y9)</td>
+<td style='white-space: normal;'>LUBE TO MSHS</td>
+<td>LUB</td>
+<td>09/06/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-1.02</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>25</td>
+<td>1201865351</td>
+<td>09/06/2026</td>
+<td>Non-Tax DN Customer(Y8)</td>
+<td style='white-space: normal;'>LUBE TO MSHS</td>
+<td>MSHS</td>
+<td>09/06/2026</td>
+<td style='text-align: right;'>1.02</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-21,023.34</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>26</td>
+<td><a href='interest_details.jsp?docno=1400065319&fiscYear=2026'>1400065319</a></td>
+<td>15/06/2026</td>
+<td>Customer Interest(ZI)</td>
+<td style='white-space: normal;'>LUB-Int.Dr.20260501-20260531</td>
+<td>LUB</td>
+<td>15/06/2026</td>
+<td style='text-align: right;'>1.53</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-21,021.81</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>27</td>
+<td>1202057205</td>
+<td>16/06/2026</td>
+<td>Cust Inv with Tax(DR)</td>
+<td style='white-space: normal;'>VSAT RECOVERY FOR Jul 23-Dec 25</td>
+<td>MSHS</td>
+<td>16/06/2026</td>
+<td style='text-align: right;'>36,381.76</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>15,359.95</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>28</td>
+<td>1501388040</td>
+<td>20/06/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>CM96865758</td>
+<td>MSHS</td>
+<td>20/06/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-245,000</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>29</td>
+<td>1501380811</td>
+<td>20/06/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>CM96856336</td>
+<td>MSHS</td>
+<td>20/06/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-1,327,100</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-1,556,740.05</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>30</td>
+<td>1501406824</td>
+<td>22/06/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>CM96883501</td>
+<td>MSHS</td>
+<td>22/06/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-59,440</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-1,616,180.05</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>31</td>
+<td>1101639055</td>
+<td>25/06/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9023380014</td>
+<td>MSHS</td>
+<td>25/06/2026</td>
+<td style='text-align: right;'>1,410,874.32</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-205,305.73</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>32</td>
+<td>1300129368</td>
+<td>30/06/2026</td>
+<td>Non-Tax CN Customer(Y9)</td>
+<td style='white-space: normal;'>SSLF CREDIT-06-2026</td>
+<td>MSHS</td>
+<td>30/06/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-2,910.14</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>33</td>
+<td>1101879939</td>
+<td>30/06/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9023633224</td>
+<td>MSHS</td>
+<td>30/06/2026</td>
+<td style='text-align: right;'>219.27</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>34</td>
+<td>1101846228</td>
+<td>30/06/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>SSLF DEBIT-06-2026</td>
+<td>MSHS</td>
+<td>30/06/2026</td>
+<td style='text-align: right;'>2,910.14</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>35</td>
+<td>1101787465</td>
+<td>30/06/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9023538455</td>
+<td>MSHS</td>
+<td>30/06/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-19,109.98</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-224,196.44</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>36</td>
+<td>1501623951</td>
+<td>05/07/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>CM97107320</td>
+<td>MSHS</td>
+<td>05/07/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-951,300</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-1,175,496.44</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>37</td>
+<td>1501636048</td>
+<td>06/07/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>CM97117500</td>
+<td>MSHS</td>
+<td>06/07/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-41,000</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-1,216,496.44</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>38</td>
+<td>1101964947</td>
+<td>08/07/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9023711713</td>
+<td>MSHS</td>
+<td>08/07/2026</td>
+<td style='text-align: right;'>1,211,335.78</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-5,160.66</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>39</td>
+<td><a href='interest_details.jsp?docno=1400082084&fiscYear=2026'>1400082084</a></td>
+<td>16/07/2026</td>
+<td>Non tax Cust Interst(ZZ)</td>
+<td style='white-space: normal;'>MSHS-Int.Dr.20260601-20260630</td>
+<td>MSHS</td>
+<td>16/07/2026</td>
+<td style='text-align: right;'>30.28</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>40</td>
+<td>1300155804</td>
+<td>16/07/2026</td>
+<td>Non-Tax CN Customer(Y9)</td>
+<td style='white-space: normal;'>LUBE TO MSHS</td>
+<td>LUB</td>
+<td>16/07/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-1.53</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>41</td>
+<td>1202950963</td>
+<td>16/07/2026</td>
+<td>Non-Tax DN Customer(Y8)</td>
+<td style='white-space: normal;'>LUBE TO MSHS</td>
+<td>MSHS</td>
+<td>16/07/2026</td>
+<td style='text-align: right;'>1.53</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-5,130.38</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>42</td>
+<td>1102319043</td>
+<td>27/07/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9024095272</td>
+<td>MSHS</td>
+<td>27/07/2026</td>
+<td style='text-align: right;'>3,653.28</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-1,477.1</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>43</td>
+<td>1300172772</td>
+<td>31/07/2026</td>
+<td>Non-Tax CN Customer(Y9)</td>
+<td style='white-space: normal;'>SSLF CREDIT-07-2026</td>
+<td>MSHS</td>
+<td>31/07/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-2,516.88</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>44</td>
+<td>1102483457</td>
+<td>31/07/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9024268632</td>
+<td>MSHS</td>
+<td>31/07/2026</td>
+<td style='text-align: right;'>216.6</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>45</td>
+<td>1102465950</td>
+<td>31/07/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>SSLF DEBIT-07-2026</td>
+<td>MSHS</td>
+<td>31/07/2026</td>
+<td style='text-align: right;'>2,516.88</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>46</td>
+<td>1102414907</td>
+<td>31/07/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9024198557</td>
+<td>MSHS</td>
+<td>31/07/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-5,096.32</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-6,356.82</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>47</td>
+<td>1502081582</td>
+<td>01/08/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>CM97545468</td>
+<td>MSHS</td>
+<td>01/08/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-918,254</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-924,610.82</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>48</td>
+<td>1502438308</td>
+<td>24/08/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBINR12026082440025102</td>
+<td>MSHS</td>
+<td>24/08/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-900,000</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-1,824,610.82</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>49</td>
+<td>1102868078</td>
+<td>25/08/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9024681788</td>
+<td>MSHS</td>
+<td>25/08/2026</td>
+<td style='text-align: right;'>1,414,400.45</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-410,210.37</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>50</td>
+<td>1300213965</td>
+<td>31/08/2026</td>
+<td>Non-Tax CN Customer(Y9)</td>
+<td style='white-space: normal;'>SSLF CREDIT-08-2026</td>
+<td>MSHS</td>
+<td>31/08/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-2,949.47</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>51</td>
+<td>1103108807</td>
+<td>31/08/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9024937978</td>
+<td>MSHS</td>
+<td>31/08/2026</td>
+<td style='text-align: right;'>233</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>52</td>
+<td>1103067661</td>
+<td>31/08/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>SSLF DEBIT-08-2026</td>
+<td>MSHS</td>
+<td>31/08/2026</td>
+<td style='text-align: right;'>2,949.45</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>53</td>
+<td>1103026492</td>
+<td>31/08/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9024853403</td>
+<td>MSHS</td>
+<td>31/08/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-19,170.39</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-429,147.78</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>54</td>
+<td>1502671120</td>
+<td>08/09/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBINR12026090841752196</td>
+<td>MSHS</td>
+<td>08/09/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-820,000</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>55</td>
+<td>1103178524</td>
+<td>08/09/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9025011982</td>
+<td>MSHS</td>
+<td>08/09/2026</td>
+<td style='text-align: right;'>1,223,852.77</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-25,295.01</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>56</td>
+<td>1503049270</td>
+<td>30/09/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBIN326273566469</td>
+<td>MSHS</td>
+<td>30/09/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-1,000,000</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>57</td>
+<td>1503048854</td>
+<td>30/09/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBINR12026093044404260</td>
+<td>MSHS</td>
+<td>30/09/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-250,000</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>58</td>
+<td>1300261220</td>
+<td>30/09/2026</td>
+<td>Non-Tax CN Customer(Y9)</td>
+<td style='white-space: normal;'>SSLF CREDIT-09-2026</td>
+<td>MSHS</td>
+<td>30/09/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-5,348.4</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>59</td>
+<td>1103715337</td>
+<td>30/09/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9025584775</td>
+<td>MSHS</td>
+<td>30/09/2026</td>
+<td style='text-align: right;'>257.06</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>60</td>
+<td>1103678744</td>
+<td>30/09/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>SSLF DEBIT-09-2026</td>
+<td>MSHS</td>
+<td>30/09/2026</td>
+<td style='text-align: right;'>5,348.4</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>61</td>
+<td>1103633014</td>
+<td>30/09/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9025501570</td>
+<td>MSHS</td>
+<td>30/09/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-21,589.71</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>62</td>
+<td>1103586954</td>
+<td>30/09/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9025452079</td>
+<td>MSHS</td>
+<td>30/09/2026</td>
+<td style='text-align: right;'>1,223,852.77</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-72,774.89</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>63</td>
+<td>1103664279</td>
+<td>03/10/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9025532849</td>
+<td>MSHS</td>
+<td>03/10/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-3,600.8</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-76,375.69</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>64</td>
+<td>1103770403</td>
+<td>04/10/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9025640519</td>
+<td>MSHS</td>
+<td>04/10/2026</td>
+<td style='text-align: right;'>3,653.28</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-72,722.41</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>65</td>
+<td>1503279826</td>
+<td>13/10/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBIN226286972950</td>
+<td>MSHS</td>
+<td>13/10/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-1,000,000</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-1,072,722.41</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>66</td>
+<td>1503301106</td>
+<td>14/10/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBIN426287041613</td>
+<td>MSHS</td>
+<td>14/10/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-153,700</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>67</td>
+<td>1103946368</td>
+<td>14/10/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9025829174</td>
+<td>MSHS</td>
+<td>14/10/2026</td>
+<td style='text-align: right;'>1,210,302.58</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-16,119.83</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>68</td>
+<td>1503487426</td>
+<td>24/10/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBIN226297479770</td>
+<td>MSHS</td>
+<td>24/10/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-213,833</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>69</td>
+<td>1503487422</td>
+<td>24/10/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBIN226297479570</td>
+<td>MSHS</td>
+<td>24/10/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-1,000,000</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>70</td>
+<td>1104123225</td>
+<td>24/10/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9026020015</td>
+<td>MSHS</td>
+<td>24/10/2026</td>
+<td style='text-align: right;'>1,210,302.58</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-19,650.25</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>71</td>
+<td>1300317398</td>
+<td>31/10/2026</td>
+<td>Non-Tax CN Customer(Y9)</td>
+<td style='white-space: normal;'>SSLF CREDIT-10-2026</td>
+<td>MSHS</td>
+<td>31/10/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-5,033.76</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>72</td>
+<td>1104368257</td>
+<td>31/10/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9026278361</td>
+<td>MSHS</td>
+<td>31/10/2026</td>
+<td style='text-align: right;'>5,033.72</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>73</td>
+<td>1104361062</td>
+<td>31/10/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9026271062</td>
+<td>MSHS</td>
+<td>31/10/2026</td>
+<td style='text-align: right;'>580.56</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>74</td>
+<td>1104302234</td>
+<td>31/10/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9026210795</td>
+<td>MSHS</td>
+<td>31/10/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-21,109.61</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-40,179.34</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>75</td>
+<td>1104286438</td>
+<td>02/11/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9026194357</td>
+<td>MSHS</td>
+<td>02/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-2,886.37</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-43,065.71</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>76</td>
+<td>1503699109</td>
+<td>04/11/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBIN126308539312</td>
+<td>MSHS</td>
+<td>04/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-1,000,000</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>77</td>
+<td>1503698987</td>
+<td>04/11/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBIN126308543745</td>
+<td>MSHS</td>
+<td>04/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-216,000</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-1,259,065.71</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>78</td>
+<td>1104422864</td>
+<td>05/11/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9026334675</td>
+<td>MSHS</td>
+<td>05/11/2026</td>
+<td style='text-align: right;'>1,210,302.58</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-48,763.13</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>79</td>
+<td>1503874801</td>
+<td>14/11/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBIN126318387813</td>
+<td>MSHS</td>
+<td>14/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-167,000</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>80</td>
+<td>1503874694</td>
+<td>14/11/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBIN126318384561</td>
+<td>MSHS</td>
+<td>14/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-1,000,000</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>81</td>
+<td>1104587892</td>
+<td>14/11/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9026512451</td>
+<td>MSHS</td>
+<td>14/11/2026</td>
+<td style='text-align: right;'>1,210,302.58</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-5,460.55</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>82</td>
+<td>1206774457</td>
+<td>17/11/2026</td>
+<td>DT PLUS NTax INV(Y0)</td>
+<td style='white-space: normal;'>HP Pay-Settlement of Sale</td>
+<td>MSHS</td>
+<td>17/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-500</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-5,960.55</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>83</td>
+<td>1206827255</td>
+<td>19/11/2026</td>
+<td>DT PLUS NTax INV(Y0)</td>
+<td style='white-space: normal;'>HP Pay-Settlement of Sale</td>
+<td>MSHS</td>
+<td>19/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-7,000</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-12,960.55</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>84</td>
+<td>1206862935</td>
+<td>20/11/2026</td>
+<td>DT PLUS NTax INV(Y0)</td>
+<td style='white-space: normal;'>HP Pay-Settlement of Sale</td>
+<td>MSHS</td>
+<td>20/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-100</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-13,060.55</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>85</td>
+<td>1207017992</td>
+<td>25/11/2026</td>
+<td>DT PLUS NTax INV(Y0)</td>
+<td style='white-space: normal;'>HP Pay-Settlement of Sale</td>
+<td>MSHS</td>
+<td>25/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-4,000</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-17,060.55</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>86</td>
+<td>1504160864</td>
+<td>30/11/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBIN326334573301</td>
+<td>MSHS</td>
+<td>30/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-204,000</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>87</td>
+<td>1504160555</td>
+<td>30/11/2026</td>
+<td>Customer ECollection(ZE)</td>
+<td style='white-space: normal;'>SBIN326334570319</td>
+<td>MSHS</td>
+<td>30/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-1,000,000</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>88</td>
+<td>1300369890</td>
+<td>30/11/2026</td>
+<td>Non-Tax CN Customer(Y9)</td>
+<td style='white-space: normal;'>SSLF CREDIT-11-2026</td>
+<td>MSHS</td>
+<td>30/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-7,550.64</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>89</td>
+<td>1105014897</td>
+<td>30/11/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9026969787</td>
+<td>MSHS</td>
+<td>30/11/2026</td>
+<td style='text-align: right;'>7,550.6</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>90</td>
+<td>1105002751</td>
+<td>30/11/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9026957605</td>
+<td>MSHS</td>
+<td>30/11/2026</td>
+<td style='text-align: right;'>386.66</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>91</td>
+<td>1104943803</td>
+<td>30/11/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9026897897</td>
+<td>MSHS</td>
+<td>30/11/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-34,468.38</td>
+</tr>
+<tr bgcolor=#e6e6e6><td>92</td>
+<td>1104896494</td>
+<td>30/11/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9026847025</td>
+<td>MSHS</td>
+<td>30/11/2026</td>
+<td style='text-align: right;'>1,210,302.58</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-44,839.73</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>93</td>
+<td>1207288335</td>
+<td>03/12/2026</td>
+<td>DT PLUS NTax INV(Y0)</td>
+<td style='white-space: normal;'>HP Pay-Dealer Contribution sept to dec 2026</td>
+<td>MSHS</td>
+<td>03/12/2026</td>
+<td style='text-align: right;'>40</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-44,799.73</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>94</td>
+<td>1207380702</td>
+<td>04/12/2026</td>
+<td>DT PLUS NTax INV(Y0)</td>
+<td style='white-space: normal;'>HP Pay-Dealer Contribution sept to dec 2026</td>
+<td>MSHS</td>
+<td>04/12/2026</td>
+<td style='text-align: right;'>40</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>95</td>
+<td>1207344816</td>
+<td>04/12/2026</td>
+<td>DT PLUS NTax INV(Y0)</td>
+<td style='white-space: normal;'>HP Pay-Dealer Contribution sept to dec 2026</td>
+<td>MSHS</td>
+<td>04/12/2026</td>
+<td style='text-align: right;'>40</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6><td>96</td>
+<td>1207314417</td>
+<td>04/12/2026</td>
+<td>DT PLUS NTax INV(Y0)</td>
+<td style='white-space: normal;'>HP Pay-Dealer Contribution sept to dec 2026</td>
+<td>MSHS</td>
+<td>04/12/2026</td>
+<td style='text-align: right;'>40</td>
+<td style='text-align: right;'> - </td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td style='text-align: right;'><b>-44,679.73</b></td>
+</tr>
+<tr bgcolor=#e6e6e6><td>97</td>
+<td>1105069212</td>
+<td>05/12/2026</td>
+<td>Billing Document(RV)</td>
+<td style='white-space: normal;'>9027026733</td>
+<td>MSHS</td>
+<td>05/12/2026</td>
+<td style='text-align: right;'> - </td>
+<td style='text-align: right;'>-2,090.13</td>
+</tr>
+<tr bgcolor=#e6e6e6>
+<td colspan='8' style='text-align: right;'><b>Day Closing Balance</b></td>
+<td colspan='1' style='text-align: right;'><b>-46,769.86</b></td>
+</tr>
+</table></center>
+<br><center><input type = button value = Back OnClick='history.back()'></center>
+<BR>
+
+</form>
+</body>
+</html>
