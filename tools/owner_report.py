@@ -72,7 +72,7 @@ td{{padding:5px 6px;border:1px solid #e1e6ee;text-align:right}}td.l,th.l{{text-a
 H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pansa · {TD} ({DAY}) · Shri Ashwini Kumar Singh ji ke liye · Taiyar: Dharmendra Kumar Singh (Manager)</div></div>
 <div class=kp><div class=k><div class=a>Aaj ki bikri</div><div class=b>{R(today[3])}</div></div><div class=k><div class=a>Petrol / Diesel (L)</div><div class=b>{today[1]:,.2f} / {today[2]:,.2f}</div></div>
 <div class=k><div class=a>Short / (Excess)</div><div class=b class=red>₹{ind(today[3]-col['total'])}</div></div><div class=k><div class=a>Dec bikri (1–{T.day} Dec)</div><div class=b>{R(next((v for k,v in dv.items() if str(k).startswith('Dec bikri')),0))}</div></div></div>
-<h2>1. 9–13 Dec ka paisa kahan gaya (5 din, totalizer se)</h2><table><tr><th class=l>Mode</th><th>Rs.</th><th class=l>Vivran</th></tr>
+<h2>1. 9-Dec ka paisa kahan gaya (10–14 Dec pump band / dry)</h2><table><tr><th class=l>Mode</th><th>Rs.</th><th class=l>Vivran</th></tr>
 <tr><td class=l>Cash</td><td>{ind(col['cash'])}</td><td class=l></td></tr>
 <tr><td class=l>Online (UPI)</td><td>{ind(col['upi'])}</td><td class=l>SBI CC me (7,259 + 447 + 1,743). Suchun ka purana 1,200 alag se UPI me</td></tr>
 <tr><td class=l>Udhar</td><td>{ind(col['udhar'])}</td><td class=l>Suchun Singh, 11-Dec, 2 bike petrol</td></tr><tr><td class=l>Golu Singh petrol</td><td>{ind(col['party'])}</td><td class=l>12-Dec, Golu ke 55,000 me se kata (ab lautana 53,500)</td></tr>
