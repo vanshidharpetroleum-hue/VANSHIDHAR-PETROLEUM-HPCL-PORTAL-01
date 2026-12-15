@@ -32,7 +32,7 @@ ms_sale, hsd_sale = max(ms_stock - 1150, 0), max(hsd_stock - 1200, 0)
 ms_days = ms_sale / avg_ms if avg_ms else 0; hsd_days = hsd_sale / avg_hsd if avg_hsd else 0
 
 # today collection from Daily Sales sheet already summarised in DSR: read Daily Summery row via Register? keep simple from args
-col = dict(cash=25850, upi=208409, owner=0, party=500, staff=0, pump=0, udhar=63065, total=297824)
+col = dict(cash=25850, upi=153409, owner=0, party=55500, staff=0, pump=0, udhar=63065, total=297824)
 
 # balances
 op = wb['Party Credit Accounts']; bal = {}
@@ -74,8 +74,8 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <div class=k><div class=a>Short / (Excess)</div><div class=b class=red>₹{ind(today[3]-col['total'])}</div></div><div class=k><div class=a>Dec bikri (1–{T.day} Dec)</div><div class=b>{R(next((v for k,v in dv.items() if str(k).startswith('Dec bikri')),0))}</div></div></div>
 <h2>1. 15-Dec ka paisa kahan gaya</h2><table><tr><th class=l>Mode</th><th>Rs.</th><th class=l>Vivran</th></tr>
 <tr><td class=l>Cash</td><td>{ind(col['cash'])}</td><td class=l></td></tr>
-<tr><td class=l>Online (UPI)</td><td>{ind(col['upi'])}</td><td class=l>SBI CC me: HP Pay 51,700 + Google Pay 1,01,709 + Puran GPay 55,000</td></tr>
-<tr><td class=l>Udhar</td><td>{ind(col['udhar'])}</td><td class=l>Dooars 51,065 (advance se) + Rajindra 10,500 + Babu 2,000 + Ravish 1,500</td></tr><tr><td class=l>Moon Singh</td><td>{ind(col['party'])}</td><td class=l>Party khate se kata</td></tr>
+<tr><td class=l>Online (UPI)</td><td>{ind(col['upi'])}</td><td class=l>SBI CC me: HP Pay 51,700 + Google Pay 1,01,709</td></tr>
+<tr><td class=l>Udhar</td><td>{ind(col['udhar'])}</td><td class=l>Dooars 51,065 (advance se) + Rajindra 10,500 + Babu 2,000 + Ravish 1,500</td></tr><tr><td class=l>Party</td><td>{ind(col['party'])}</td><td class=l>Golu Singh ko 55,000 cash lautaya + Moon Singh 500</td></tr>
 <tr><td class=l><b>Kul</b></td><td><b>{ind(col['total'])}</b></td><td class=l>Bikri {ind(today[3])} → ₹{ind(today[3]-col['total'])} short</td></tr></table>
 <h2>2. Stock aur tanker</h2><table><tr><th class=l>Tel</th><th>Stock (L)</th><th>Minimum (L)</th><th>Bechne layak (L)</th><th>7-din ausat bikri (L/din)</th><th>Kitne din</th></tr>
 <tr><td class=l>Petrol (MS)</td><td>{ind(ms_stock)}</td><td>1,150</td><td>{ind(ms_sale)}</td><td>{avg_ms:,.0f}</td><td class={'red' if ms_days < 4 else 'grn'}>{ms_days:.1f}</td></tr>
