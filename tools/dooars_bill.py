@@ -3,7 +3,8 @@ exec(open('/home/claude/scripts/balance_lists.py').read().split('# ---------- Ot
 rows=[("15-12-2026","10:14:46","Smart Connect 1512262018 (Trx 6121504456)","1","HSD (Diesel)",250,102.13),
 ("15-12-2026","10:23:57","Smart Connect 1512262020 (Trx 6121504463)","1","HSD (Diesel)",250,102.13),
 ("16-12-2026","09:38:13","Invoice 289820 (Txn 6121608471)","2","HSD (Diesel)",250,102.13),
-("16-12-2026","09:44:08","Invoice 289821 (Txn 6121608472)","2","HSD (Diesel)",250,102.13)]
+("16-12-2026","09:44:08","Invoice 289821 (Txn 6121608472)","2","HSD (Diesel)",250,102.13),
+("16-12-2026","16:10:15","Bill 301179 (Trns 6121604731)","1","HSD (Diesel)",500,102.13)]
 t="<table><tr><th>#</th><th class=l>Date</th><th class=l>Time</th><th class=l>Receipt / Invoice No.</th><th>Nozzle</th><th class=l>Product</th><th>Qty (L)</th><th>Rate (₹/L)</th><th>Amount (₹)</th></tr>"
 q=a=0
 for i,(d,tm,no,nz,pr,l,r) in enumerate(rows,1):
@@ -25,7 +26,7 @@ b=f"""<div style='border-bottom:4px solid #c8102e;padding-bottom:8px;display:fle
 <div style='display:flex;justify-content:space-between;margin:10px 0;font-size:12px'><div><b>To,</b><br>M/s Dooars Construction Company<br><br><b>Subject:</b> Diesel (HSD) supply bill – 15 & 16 December 2026</div><div style='text-align:right'><b>Bill No.:</b> VP/DCC/2026-27/1215<br><b>Bill Date:</b> 16-12-2026</div></div>
 <p style='font-size:12px'>Dear Sir,<br>Please find below the details of High Speed Diesel (HSD) supplied to your company on 15-12-2026 and 16-12-2026 from our HPCL retail outlet. Kindly arrange the payment / adjust against your advance.</p>
 <h2>1. Supply details</h2>{t}
-<div class=box>Amount in words: <b>Rupees One Lakh Two Thousand One Hundred Thirty Only</b> (1,000 L HSD × ₹102.13)</div>
+<div class=box>Amount in words: <b>Rupees One Lakh Fifty Three Thousand One Hundred Ninety Five Only</b> (1,500 L HSD × ₹102.13)</div>
 
 <p style='font-size:12px;margin-top:12px'>Kindly verify and acknowledge. For any discrepancy, please contact us within 7 days.</p>
 <div class=ft style="margin-top:30px"><span>Receiver's signature: ____________</span><span>For VANSHIDHAR PETROLEUM<br><br><br>Dharmendra Kumar Singh (Manager)</span></div><div style="position:fixed;bottom:0;left:0;right:0;border-top:3px solid #0b3a7e;text-align:center;font-size:10px;color:#555;padding-top:4px">Petrol · Diesel · Lubricants &nbsp;|&nbsp; Pansa, Haidarnagar, Palamu &nbsp;|&nbsp; 6200656931</div>"""
