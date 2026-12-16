@@ -5,12 +5,12 @@ ALIAS={'SONU BADIHA':'SONU SINGH BADIHA'}
 NEWREC={'VIVEK VERMA','RAVISH SINGH','GOLU SINGH','SURAJ MEHTA','JAIKUSH SINGH','NIRANJAN PRAJAPATI','GULAM SAREVER','CHOTU SINGH PANSA (DUSRA)'}
 def jul31_rows():
     """Register ke hisaab se (8-Dec se user ne Register basis maana): (naam, baaki 1-Aug+liya-malik se, pump ne diya, ab lautana, aakhri, record?)"""
-    r=openpyxl.load_workbook(REG,data_only=True); d={}; nm={}
+    r=openpyxl.load_workbook(REG,data_only=True); d={}; nm={}; LF={}
     for x in r['Party Credit Accounts'].iter_rows(min_row=3,values_only=True):
         if not (x[1] and isinstance(x[0],datetime.datetime)): continue
         k=str(x[1]).strip().upper()
-        if 'DOOARS' in k: continue
-        e=d.setdefault(k,[0,0,0,None]); nm.setdefault(k,str(x[1]).strip())
+        if 'DOOARS' in k or 'MITHI' in k: continue
+        e=d.setdefault(k,[0,0,0,None]); nm.setdefault(k,str(x[1]).strip()); LF[k]=x[5] if isinstance(x[5],(int,float)) else LF.get(k)
         e[0]+=x[3] or 0
         if (x[4] or 0)>0:
             if str(x[6]).strip()=='Record' and k not in REC: e[1]+=x[4]   # malik ne apne paise se diya
@@ -19,7 +19,9 @@ def jul31_rows():
     for k,(cr,own,paid,last) in d.items():
         base=cr-own
         if abs(base)<1 and paid<1: continue
-        out.append((nm[k],base,paid,base-paid,last,k in REC,k in NEWREC,cr,own))
+        bal=LF.get(k) if LF.get(k) is not None else base-paid
+        paid=base-bal
+        out.append((nm[k],base,paid,bal,last,k in REC,k in NEWREC,cr,own))
     return out
 def main_rows():
     return [z for z in jul31_rows() if not z[6]]
