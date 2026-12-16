@@ -23,7 +23,7 @@ b=f"""<div style='border-bottom:4px solid #c8102e;padding-bottom:8px;display:fle
 <div style='font-size:11px;color:#333'>Pansa, Haidarnagar, Distt. Palamu, Jharkhand · Mob: 6200656931 · Email: vanshidharpetroleum@gmail.com</div></div>
 <div style='text-align:right;font-size:11px;color:#333'>Prop.: Ashwini Kumar Singh</div></div>
 <div style='border-bottom:1px solid #0b3a7e;margin-top:2px'></div>
-<div style='display:flex;justify-content:space-between;margin:10px 0;font-size:12px'><div><b>To,</b><br>M/s Dooars Construction Company<br><br><b>Subject:</b> Diesel (HSD) supply bill – 15 & 16 December 2026</div><div style='text-align:right'><b>Bill No.:</b> VP/DCC/2026-27/1215<br><b>Bill Date:</b> 16-12-2026</div></div>
+<div style='display:flex;justify-content:space-between;margin:10px 0;font-size:12px'><div><b>To,</b><br>M/s Dooars Construction Company<br><br><b>Subject:</b> Diesel (HSD) supply bill – 15 & 16 December 2026</div><div style='text-align:right'><b>Ref. No.:</b> 2061<br><b>Bill Date:</b> 16-12-2026</div></div>
 <p style='font-size:12px'>Dear Sir,<br>Please find below the details of High Speed Diesel (HSD) supplied to your company on 15-12-2026 and 16-12-2026 from our HPCL retail outlet. Kindly arrange the payment / adjust against your advance.</p>
 <h2>1. Supply details</h2>{t}
 <div class=box>Amount in words: <b>Rupees One Lakh Fifty Three Thousand One Hundred Ninety Five Only</b> (1,500 L HSD × ₹102.13)</div>
