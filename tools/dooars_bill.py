@@ -1,0 +1,26 @@
+import sys; sys.argv=['x','/tmp/rc36/rg16.xlsx','/tmp/ch']
+exec(open('/home/claude/scripts/balance_lists.py').read().split('# ---------- Other Party')[0])
+rows=[("15-12-2026","10:14:46","Smart Connect 1512262018 (Trx 6121504456)","1","HSD (Diesel)",250,102.13),
+("15-12-2026","10:23:57","Smart Connect 1512262020 (Trx 6121504463)","1","HSD (Diesel)",250,102.13),
+("16-12-2026","09:38:13","Invoice 289820 (Txn 6121608471)","2","HSD (Diesel)",250,102.13),
+("16-12-2026","09:44:08","Invoice 289821 (Txn 6121608472)","2","HSD (Diesel)",250,102.13)]
+t="<table><tr><th>#</th><th class=l>Date</th><th class=l>Time</th><th class=l>Receipt / Invoice No.</th><th>Nozzle</th><th class=l>Product</th><th>Qty (L)</th><th>Rate (₹/L)</th><th>Amount (₹)</th></tr>"
+q=a=0
+for i,(d,tm,no,nz,pr,l,r) in enumerate(rows,1):
+    q+=l;a+=l*r;t+=f"<tr><td>{i}</td><td class=l>{d}</td><td class=l>{tm}</td><td class=l>{no}</td><td>{nz}</td><td class=l>{pr}</td><td>{l:.2f}</td><td>{r:.2f}</td><td>{l*r:,.2f}</td></tr>"
+t+=f"<tr class=tot><td></td><td class=l colspan=5>TOTAL</td><td>{q:.2f}</td><td></td><td>₹{ind(a)}.00</td></tr></table>"
+acc="<table><tr><th class=l>Date</th><th class=l>Particulars</th><th>Debit (₹)</th><th>Credit (₹)</th><th>Balance (₹)</th></tr>"
+acc+="<tr><td class=l>14-12-2026</td><td class=l>Opening balance (amount due from Dooars)</td><td></td><td></td><td>98,660.00 Dr</td></tr>"
+acc+="<tr><td class=l>15-12-2026</td><td class=l>Payment received - NEFT UTR HDFCH01475705182 (SBI CC)</td><td></td><td>4,00,000.00</td><td>3,01,340.00 Cr</td></tr>"
+acc+="<tr><td class=l>15-12-2026</td><td class=l>HSD 500 L (receipts 1512262018, 1512262020)</td><td>51,065.00</td><td></td><td>2,50,275.00 Cr</td></tr>"
+acc+="<tr><td class=l>16-12-2026</td><td class=l>HSD 500 L (invoices 289820, 289821)</td><td>51,065.00</td><td></td><td>1,99,210.00 Cr</td></tr>"
+acc+="<tr class=tot><td class=l colspan=4>Advance balance available with Vanshidhar Petroleum</td><td>₹1,99,210.00 Cr</td></tr></table>"
+b=f"""<div class=hd><h1>VANSHIDHAR PETROLEUM</h1><div>HPCL Dealer · Pansa, Haidarnagar, Palamu (Jharkhand) · Mob: 6200656931</div></div>
+<div style='display:flex;justify-content:space-between;margin:10px 0;font-size:12px'><div><b>To,</b><br>M/s Dooars Construction Company<br><br><b>Subject:</b> Diesel (HSD) supply bill – 15 & 16 December 2026</div><div style='text-align:right'><b>Bill No.:</b> VP/DCC/2026-27/1215<br><b>Bill Date:</b> 16-12-2026</div></div>
+<p style='font-size:12px'>Dear Sir,<br>Please find below the details of High Speed Diesel (HSD) supplied to your company on 15-12-2026 and 16-12-2026 from our HPCL retail outlet. The amount has been adjusted against your advance payment.</p>
+<h2>1. Supply details</h2>{t}
+<div class=box>Amount in words: <b>Rupees One Lakh Two Thousand One Hundred Thirty Only</b> (1,000 L HSD × ₹102.13)</div>
+<h2 style='margin-top:14px'>2. Account statement</h2>{acc}
+<p style='font-size:12px;margin-top:12px'>Kindly verify and acknowledge. For any discrepancy, please contact us within 7 days.</p>
+<div class=ft><span>Receiver's signature: ____________</span><span>For VANSHIDHAR PETROLEUM<br><br><br>Dharmendra Kumar Singh (Manager)</span></div>"""
+render(f"<html><head><meta charset=utf-8><style>{CSS}</style></head><body>{b}</body></html>","/tmp/ch/Dooars_Construction_Bill_15-16Dec2026.pdf")
