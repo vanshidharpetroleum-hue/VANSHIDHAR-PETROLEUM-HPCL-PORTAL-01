@@ -1,7 +1,7 @@
 import openpyxl, datetime, sys
 from playwright.sync_api import sync_playwright
 
-SRC = sys.argv[1]; OUT = sys.argv[2]; ASOF = "16-12-2026"
+SRC = sys.argv[1]; OUT = sys.argv[2]; ASOF = "17-12-2026"
 wb = openpyxl.load_workbook(SRC, data_only=True)
 
 def ind(x):
@@ -65,5 +65,5 @@ body = f"""<div class=hd><h1>Credit Sales (Udhar) Balance List</h1><div>वं�
 <div class=box><b>Kul udhar lena:</b> ₹{ind(tc + td)} (chalu ₹{ind(tc)} + Dooars ₹{ind(td)}). Purana Mar-2021 ka ₹{ind(to)} alag hai; sab milakar ₹{ind(tc + td + to)}.</div>
 <div class=note>Dooars Construction ka diesel advance/NEFT se settle hota hai, isliye alag dikhaya hai. Jinka baaki 0 hai, woh list me nahi hain.</div>
 <div class=ft><span>तैयार: धर्मेन्द्र कुमार सिंह (मैनेजर) · {ASOF}</span><span>हस्ताक्षर: ____________</span></div>"""
-render(f"<html><head><meta charset=utf-8><style>{CSS}</style></head><body>{body}</body></html>", OUT + "/Credit_Sales_Balance_List_16Dec2026.pdf")
+render(f"<html><head><meta charset=utf-8><style>{CSS}</style></head><body>{body}</body></html>", OUT + "/Credit_Sales_Balance_List_17Dec2026.pdf")
 print("CS", len(cur), tc, td, to)
