@@ -139,10 +139,10 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 
 <h2>2. आज की हालत ({UPTO} शाम, किताब के हिसाब से)</h2>
 <table><tr><th class=l>चीज़</th><th>रक़म / मात्रा</th><th class=l>मतलब</th></tr>
-<tr><td class=l>टंकी में पेट्रोल (MS)</td><td>{MSL:,.2f} L</td><td class=l>न्यूनतम 1,150 L छोड़कर बेचने लायक़ सिर्फ़ ~{ind(MSL-1150)} L — <b class=red>टैंकर तुरंत चाहिए</b></td></tr>
-<tr><td class=l>टंकी में डीज़ल (HSD)</td><td>{HSL:,.2f} L</td><td class=l>न्यूनतम 1,200 L से भी कम — डीज़ल बिक नहीं रहा, <b class=red>टैंकर चाहिए</b></td></tr>
+<tr><td class=l>टंकी में पेट्रोल (MS)</td><td>{MSL:,.2f} L</td><td class=l>किताब के हिसाब से (17-Dec को आया टैंकर MS 4,000 L अभी नहीं जुड़ा; टैंकर के बाद असली 7,610 L)</td></tr>
+<tr><td class=l>टंकी में डीज़ल (HSD)</td><td>{HSL:,.2f} L</td><td class=l>किताब के हिसाब से (17-Dec को आया टैंकर HSD 8,000 L अभी नहीं जुड़ा; टैंकर के बाद असली 8,926 L, 242 L कम)</td></tr>
 <tr><td class=l>स्टॉक की क़ीमत (लागत पर)</td><td>₹{ind(NST)}</td><td class=l>टंकी में पड़ा तेल</td></tr>
-<tr><td class=l>SBI CC खाते में बचा पैसा</td><td>₹{ind(SBI)}</td><td class=l>₹30 लाख की लिमिट में से। बैंक के हिसाब से ₹5,33,312 (फ़र्क़ ~₹20,907 — नवंबर का CC ब्याज अभी रजिस्टर में नहीं जुड़ा)</td></tr>
+<tr><td class=l>SBI CC खाते में बचा पैसा</td><td>₹{ind(SBI)}</td><td class=l>₹30 लाख की लिमिट में से। 16-Dec को बैंक स्टेटमेंट से मिलान हुआ (तब ₹454 बचा था) + 16-Dec का UPI ₹76,792 (कल बैंक में आएगा)।</td></tr>
 <tr><td class=l>HPCL के पास जमा</td><td>₹{ind(HPCL)}</td><td class=l>अगला टैंकर लेने के लिए HPCL में बचा पैसा</td></tr>
 <tr><td class=l>उधार लेना है (ग्राहक)</td><td>₹{ind(CUR+DOO)}</td><td class=l>चालू उधार ₹{ind(CUR)} + Dooars ₹{ind(DOO)}; पुराना (2021) ₹{ind(OLDU)} अलग</td></tr>
 <tr><td class=l>दूसरी पार्टी को लौटाना है</td><td>₹{ind(PAY)}</td><td class=l>{len(pay)} पार्टी से पैसा लिया हुआ है</td></tr>
@@ -191,11 +191,11 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <tr class=tot><td></td><td class=l>सब मिलाकर लेना</td><td></td><td></td><td></td><td>{ind(CUR+DOO+OLDU)}</td></tr></table>
 
 <h2>8. ज़रूरी बातें और सुझाव</h2>
-<div class="box bad"><b>1. टैंकर:</b> पेट्रोल एक दिन का और डीज़ल न्यूनतम से नीचे है – दोनों का टैंकर तुरंत मँगाना ज़रूरी, नहीं तो बिक्री रुकेगी।</div>
+<div class="box bad"><b>1. टैंकर:</b> 13-Dec और 16-Dec को दो टैंकर आए (हर एक ₹12,10,303)। HPCL को अभी ~₹6.07 लाख देना है – रोज़ की बिक्री का पैसा HPCL भेजें।</div>
 <div class="box warn"><b>2. ब्याज सबसे बड़ा नुक़सान:</b> शुरू से अब तक {L(TI)} सिर्फ़ ब्याज में गया। HPCL का उधार और CC का इस्तेमाल कम करने से सीधा फ़ायदा होगा।</div>
 <div class="box warn"><b>3. उधार वसूली:</b> ग्राहकों से {L(CUR+DOO+OLDU)} लेना है, जिसमें ₹1.70 लाख 2021 से पड़ा है।</div>
-<div class="box warn"><b>4. मिलान बाक़ी:</b> नवंबर का CC ब्याज (~₹20,907), डीज़ल खरीद में ₹23.25 लाख का पुराना फ़र्क़, ब्याज में ₹16.74 लाख का फ़र्क़ – इनका बैंक/HPCL स्टेटमेंट से मिलान करना है।</div>
-<div class=ft><span>स्रोत: HPCL Reports (जुलाई 2020–जुलाई 2026) + Register (अगस्त 2026 से) · बनाया: 07-12-2026</span><span>मैनेजर: __________ &nbsp; मालिक: __________</span></div>"""
+<div class="box warn"><b>4. मिलान बाक़ी:</b> डीज़ल खरीद में ₹23.25 लाख का पुराना फ़र्क़, ब्याज में ₹16.74 लाख का फ़र्क़ – इनका बैंक/HPCL स्टेटमेंट से मिलान करना है।</div>
+<div class=ft><span>स्रोत: HPCL Reports (जुलाई 2020–जुलाई 2026) + Register (अगस्त 2026 से) · बनाया: 17-12-2026</span><span>मैनेजर: __________ &nbsp; मालिक: __________</span></div>"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
     pg.set_content(f"<html><head><meta charset=utf-8><style>{CSS}</style></head><body>{H}</body></html>", wait_until="networkidle")
