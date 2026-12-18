@@ -51,6 +51,12 @@ for r in range(1, ob.max_row + 1):
 import importlib.util as _iu; _sp=_iu.spec_from_file_location('j31','/home/claude/scripts/jul31_paid.py'); _m=_iu.module_from_spec(_sp); _sp.loader.exec_module(_m); _m.OLD='/tmp/rc15/Vanshidhar_Petroleum_HPCL_Reports_Jul2020_Jul2026.xlsx'; _m.REG=REG
 ALLPD = sum(z[2] for z in _m.main_rows())
 EXP43 = 3018000 + dv['Kul bikri (Sales)'] - dv['Tel kharid (Purchase)'] - dv['Pump kharcha'] - dv['Staff payment'] - dv['Debit interest'] - 31865 - dv['Malik ne liya (Owner debit)'] - ALLPD - dv['Udhar lena (Credit Sales)']
+OWN = own[2]; STK = ms_stock*106.92 + hsd_stock*102.13
+OPD = 3182191
+KH = dv['Tel kharid (Purchase)']+dv['Pump kharcha']+dv['Staff payment']+dv['Debit interest']+31865+dv['Malik ne liya (Owner debit)']+ALLPD
+HAI = 21200 + 48743 + dv['SBI CC balance'] + STK
+LENA = dv['Udhar lena (Credit Sales)'] + 170000 - OWN
+DENA = -dv['HPCL ke paas jama'] + (3000000-dv['SBI CC balance']) + OPD
 ACT43 = dv['SBI CC balance'] + dv['HPCL ke paas jama'] + 21200 + 48743
 TD = T.strftime('%d-%m-%Y'); DAY = ['Somvar', 'Mangalvar', 'Budhvar', 'Guruvar', 'Shukravar', 'Shanivar', 'Ravivar'][T.weekday()]
 need = []
@@ -89,7 +95,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>Udhar lena (Credit Sales)</td><td>{R(dv['Udhar lena (Credit Sales)'])}</td></tr>
 <tr><td class=l>Other party ko diya (31-Jul wali party, Aug se)</td><td>{R(ALLPD)}</td></tr>
 <tr><td class=l>Cash haath me (EDFS khata 48,743 alag)</td><td>₹21,200 (hisaab ₹27,953, fark ₹6,753 - jaanch baaki)</td></tr>
-<tr><td class=l>Other party ko lautana</td><td class=red>{R(pay)}</td></tr>
+<tr><td class=l>Other party ko lautana</td><td class=red>{R(OPD)}</td></tr>
 <tr><td class=l>Other party se lena</td><td class=grn>{R(rec)}</td></tr>
 <tr><td class=l>Malik ka net liya (Aug se)</td><td>{R(-own[2]) if own else '-'}</td></tr></table></div></div>
 <h2 class=pb>5. Aug-2026 se ab tak ka hisaab (Register)</h2><table><tr><th class=l>Mahina</th><th>Bikri</th><th>Tel kharid</th><th>Gross munafa</th><th>Kharcha + Staff</th><th>Operating</th></tr>{mrows}</table>
@@ -98,21 +104,38 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>HPCL byaj (debit interest)</td><td>{R(dv['Debit interest'])}</td><td class=l><b>Operating munafa / (ghata)</b></td><td class={'red' if dv['Operating munafa / (ghata)'] < 0 else 'grn'}><b>{R(dv['Operating munafa / (ghata)'])}</b></td></tr>
 <tr><td class=l>Malik ne liya (owner debit)</td><td>{R(dv['Malik ne liya (Owner debit)'])}</td><td class=l>Other party ko diya</td><td>{R(ALLPD)}</td></tr></table>
 <div class=box>Dec ka gross munafa abhi kam dikh raha hai kyunki 1-Dec ka poora tanker (₹12,10,303) kharid me hai aur uska tel abhi stock me hai. Aug se HPCL byaj ₹{ind(dv['Debit interest'])} laga hai — HPCL ka udhar jaldi chukane se byaj bachega.</div>
-<h2>6. ₹43,18,000 ka hisaab (24-Aug se ab tak)</h2>
-<table><tr><td class=l>EDFS se HPCL (4-Aug ₹9,18,000 + 24-Aug ₹4,00,000) + SBI CC loan ₹30,00,000</td><td>₹43,18,000</td></tr>
-<tr><td class=l>➖ EDFS khata band (24-Aug)</td><td>₹13,00,000</td></tr>
-<tr class=tot><td class=l>Bacha (shuru ka paisa)</td><td>₹30,18,000</td></tr>
-<tr><td class=l>➕ Bikri</td><td>{R(dv['Kul bikri (Sales)'])}</td></tr>
-<tr><td class=l>➖ HPCL tel kharid</td><td>{R(dv['Tel kharid (Purchase)'])}</td></tr>
-<tr><td class=l>➖ Pump kharcha + Staff + Byaj</td><td>{R(dv['Pump kharcha']+dv['Staff payment']+dv['Debit interest'])}</td></tr>
-<tr><td class=l>➖ Bank charge (CGTMSE + processing)</td><td>₹31,865</td></tr>
-<tr><td class=l>➖ Malik ne liya</td><td>{R(dv['Malik ne liya (Owner debit)'])}</td></tr>
-<tr><td class=l>➖ Other party ko diya</td><td>{R(ALLPD)}</td></tr>
-<tr><td class=l>➖ Udhar me fansa</td><td>{R(dv['Udhar lena (Credit Sales)'])}</td></tr>
-<tr class=tot><td class=l>= Bachna chahiye</td><td>{R(EXP43)}</td></tr>
-<tr><td class=l>Asal me hai (SBI CC + HPCL jama + cash ₹21,200 (hisaab ₹27,953, fark ₹6,753 - jaanch baaki))</td><td>{R(ACT43)}</td></tr>
-<tr class=tot><td class=l>Farak (milan baaki)</td><td class=red>{R(EXP43-ACT43)}</td></tr></table>
-<div class=box>₹30.18 lakh me se malik aur other party ko {R(dv['Malik ne liya (Owner debit)']+ALLPD)} gaya. Farak me November ka CC byaj (~₹20,907) aur bank statement se milane wali entry ho sakti hai.</div>
+<h2 class=pb>6. Pura hisaab ek nazar me (24-Aug-2026 se {TD} tak)</h2>
+<div class=two><div><h3>A. Kitna tha + kitna aaya</h3><table>
+<tr><td class=l>Shuru ka paisa (24-Aug, EDFS band hone ke baad)</td><td>₹30,18,000</td></tr>
+<tr><td class=l>➕ Tel bikri (Aug se aaj tak)</td><td>{R(dv['Kul bikri (Sales)'])}</td></tr>
+<tr class=tot><td class=l>Kul</td><td>{R(3018000+dv['Kul bikri (Sales)'])}</td></tr></table>
+<h3>B. Kitna kharch / gaya</h3><table>
+<tr><td class=l>HPCL se tel kharid</td><td>{R(dv['Tel kharid (Purchase)'])}</td></tr>
+<tr><td class=l>Pump kharcha</td><td>{R(dv['Pump kharcha'])}</td></tr>
+<tr><td class=l>Staff payment</td><td>{R(dv['Staff payment'])}</td></tr>
+<tr><td class=l>HPCL / CC byaj</td><td>{R(dv['Debit interest'])}</td></tr>
+<tr><td class=l>Bank charge (CGTMSE + processing)</td><td>₹31,865</td></tr>
+<tr><td class=l>Malik ne liya (Aug se)</td><td>{R(dv['Malik ne liya (Owner debit)'])}</td></tr>
+<tr><td class=l>Other party ko lautaya (Aug se)</td><td>{R(ALLPD)}</td></tr>
+<tr class=tot><td class=l>Kul kharch</td><td>{R(KH)}</td></tr></table></div>
+<div><h3>C. Abhi kitna hai</h3><table>
+<tr><td class=l>Cash haath me</td><td>₹21,200</td></tr>
+<tr><td class=l>EDFS khata 06174</td><td>₹48,743</td></tr>
+<tr><td class=l>SBI CC me bacha (₹30 lakh limit me se)</td><td>{R(dv['SBI CC balance'])}</td></tr>
+<tr><td class=l>Tank me tel (kul {ind(ms_stock+hsd_stock)} L)</td><td>{R(STK)}</td></tr>
+<tr class=tot><td class=l>Kul hai</td><td>{R(HAI)}</td></tr></table>
+<h3>D. Kitna lena hai</h3><table>
+<tr><td class=l>Chalu udhar (Credit Sales, Dooars advance ghata kar)</td><td>{R(dv['Udhar lena (Credit Sales)'])}</td></tr>
+<tr><td class=l>Purana udhar Mar-2021 (Tutu + Roushan)</td><td>₹1,70,000</td></tr>
+<tr><td class=l>Malik par baaki (Aug se, owner book)</td><td>{R(-OWN)}</td></tr>
+<tr class=tot><td class=l>Kul lena</td><td>{R(LENA)}</td></tr></table>
+<h3>E. Kitna dena hai</h3><table>
+<tr><td class=l>HPCL ko (HP Pay settlement ghata kar)</td><td>{R(-dv['HPCL ke paas jama'])}</td></tr>
+<tr><td class=l>SBI CC loan (₹30 lakh me se use hua)</td><td>{R(3000000-dv['SBI CC balance'])}</td></tr>
+<tr><td class=l>Other party ko lautana</td><td>{R(OPD)}</td></tr>
+<tr class=tot><td class=l>Kul dena</td><td>{R(DENA)}</td></tr></table></div></div>
+<table><tr class=tot><td class=l>Hai + Lena − Dena (pump ki asli sthiti)</td><td class={'red' if HAI+LENA-DENA<0 else 'grn'}>{R(HAI+LENA-DENA)}</td></tr></table>
+<div class=box>Tel ka stock kitaab se hai (aaj subah ATG − aaj ki bikri). Other party ka ₹{ind(OPD)} purana (2020 se) paisa hai jo pump ko lautana hai — isi wajah se kul sthiti minus me hai. Cash me ₹6,753 ka fark jaanch baaki.</div>
 <div class=ft><span>Srot: Register (Aug-2026 se), Daily Sales Report · {TD}</span><span>Manager: ____________ &nbsp; Owner: ____________</span></div>"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
