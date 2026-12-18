@@ -51,7 +51,7 @@ for r in range(1, ob.max_row + 1):
 import importlib.util as _iu; _sp=_iu.spec_from_file_location('j31','/home/claude/scripts/jul31_paid.py'); _m=_iu.module_from_spec(_sp); _sp.loader.exec_module(_m); _m.OLD='/tmp/rc15/Vanshidhar_Petroleum_HPCL_Reports_Jul2020_Jul2026.xlsx'; _m.REG=REG
 ALLPD = sum(z[2] for z in _m.main_rows())
 EXP43 = 3018000 + dv['Kul bikri (Sales)'] - dv['Tel kharid (Purchase)'] - dv['Pump kharcha'] - dv['Staff payment'] - dv['Debit interest'] - 31865 - dv['Malik ne liya (Owner debit)'] - ALLPD - dv['Udhar lena (Credit Sales)']
-ACT43 = dv['SBI CC balance'] + dv['HPCL ke paas jama'] + 74953 + 48743
+ACT43 = dv['SBI CC balance'] + dv['HPCL ke paas jama'] + 16000 + 48743
 TD = T.strftime('%d-%m-%Y'); DAY = ['Somvar', 'Mangalvar', 'Budhvar', 'Guruvar', 'Shukravar', 'Shanivar', 'Ravivar'][T.weekday()]
 need = []
 if ms_days < 4: need.append(f"Petrol bechne layak sirf {ind(ms_sale)} L hai (lagbhag {ms_days:.1f} din). <b>Petrol tanker jaldi order karein</b> (kam se kam 12,000 L).")
@@ -87,7 +87,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>HPCL ke paas jama</td><td>{R(dv['HPCL ke paas jama'])}</td></tr>
 <tr><td class=l>Udhar lena (Credit Sales)</td><td>{R(dv['Udhar lena (Credit Sales)'])}</td></tr>
 <tr><td class=l>Other party ko diya (31-Jul wali party, Aug se)</td><td>{R(ALLPD)}</td></tr>
-<tr><td class=l>Cash haath me (EDFS khata 48,743 alag)</td><td>₹74,953</td></tr>
+<tr><td class=l>Cash haath me (EDFS khata 48,743 alag)</td><td>₹16,000 (hisaab ₹74,953, fark ₹58,953 - jaanch baaki)</td></tr>
 <tr><td class=l>Other party ko lautana</td><td class=red>{R(pay)}</td></tr>
 <tr><td class=l>Other party se lena</td><td class=grn>{R(rec)}</td></tr>
 <tr><td class=l>Malik ka net liya (Aug se)</td><td>{R(-own[2]) if own else '-'}</td></tr></table></div></div>
@@ -109,7 +109,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>➖ Other party ko diya</td><td>{R(ALLPD)}</td></tr>
 <tr><td class=l>➖ Udhar me fansa</td><td>{R(dv['Udhar lena (Credit Sales)'])}</td></tr>
 <tr class=tot><td class=l>= Bachna chahiye</td><td>{R(EXP43)}</td></tr>
-<tr><td class=l>Asal me hai (SBI CC + HPCL jama + cash ₹74,953)</td><td>{R(ACT43)}</td></tr>
+<tr><td class=l>Asal me hai (SBI CC + HPCL jama + cash ₹16,000 (hisaab ₹74,953, fark ₹58,953 - jaanch baaki))</td><td>{R(ACT43)}</td></tr>
 <tr class=tot><td class=l>Farak (milan baaki)</td><td class=red>{R(EXP43-ACT43)}</td></tr></table>
 <div class=box>₹30.18 lakh me se malik aur other party ko {R(dv['Malik ne liya (Owner debit)']+ALLPD)} gaya. Farak me November ka CC byaj (~₹20,907) aur bank statement se milane wali entry ho sakti hai.</div>
 <div class=ft><span>Srot: Register (Aug-2026 se), Daily Sales Report · {TD}</span><span>Manager: ____________ &nbsp; Owner: ____________</span></div>"""
