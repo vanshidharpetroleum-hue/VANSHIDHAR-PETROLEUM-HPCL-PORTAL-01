@@ -74,7 +74,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <div class=k><div class=a>Short / (Excess)</div><div class=b class=red>₹{ind(today[3]-col['total'])}</div></div><div class=k><div class=a>Dec bikri (1–{T.day} Dec)</div><div class=b>{R(next((v for k,v in dv.items() if str(k).startswith('Dec bikri')),0))}</div></div></div>
 <h2>1. 18-Dec ka paisa kahan gaya</h2><table><tr><th class=l>Mode</th><th>Rs.</th><th class=l>Vivran</th></tr>
 <tr><td class=l>Cash</td><td>{ind(col['cash'])}</td><td class=l></td></tr>
-<tr><td class=l>Online (UPI)</td><td>{ind(col['upi'])}</td><td class=l>HP Pay 35,188 + BharatPe 3,000 (Krishna Murari Singh) + Google Pay 1,35,716</td></tr>
+<tr><td class=l>Online (UPI)</td><td>{ind(col['upi'])}</td><td class=l>HP Pay 30,188 + BharatPe 3,000 (Krishna Murari Singh) + Google Pay 1,40,716</td></tr>
 <tr><td class=l>Udhar</td><td>{ind(col['udhar'])}</td><td class=l>Arvind Singh 33,623 + Rajan Singh 5,899 + Sourabh Vishwakarma 900</td></tr><tr><td class=l>Party</td><td>{ind(col['party'])}</td><td class=l>Moon Singh diesel 6,000 + tractor 500 (pump ka dena ghata)</td></tr><tr><td class=l>Malik (AKS)</td><td>{ind(col['owner'])}</td><td class=l>Scorpio N diesel 3,102 + cash 1,200 + Parsuram Mehta tanker driver 9,000 + Scorpio spray 650 + AKS wife recharge 350</td></tr><tr><td class=l>Staff advance</td><td>{ind(col['staff'])}</td><td class=l>-</td></tr>
 <tr><td class=l><b>Kul</b></td><td><b>{ind(col['total'])}</b></td><td class=l>Bikri {ind(today[3])} → ₹{ind(col['total']-today[3])} excess</td></tr></table>
 <h2>2. Stock aur tanker</h2><table><tr><th class=l>Tel</th><th>Stock (L)</th><th>Minimum (L)</th><th>Bechne layak (L)</th><th>7-din ausat bikri (L/din)</th><th>Kitne din</th></tr>
