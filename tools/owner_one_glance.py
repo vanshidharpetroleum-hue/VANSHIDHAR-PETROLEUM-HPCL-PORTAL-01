@@ -102,35 +102,43 @@ jrow=''.join(f"<tr><td class=l>{z[0]}{' (रिकॉर्ड)' if z[5] else ''
 J1,J2,J3=sum(z[1] for z in J),sum(z[2] for z in J),sum(z[3] for z in J)
 import subprocess
 yl=''.join(f"<tr><td class=l>{y[0]}{' (अप्रैल–जुलाई)' if y[0]=='2026-27' else (' (जुलाई से)' if y[0]=='2020-21' else '')}</td><td>{L(y[3])}</td><td class={cl(y[5])}>{L(y[5])}</td><td>{L(y[6]+y[7])}</td><td>{L(y[8])}</td><td class={cl(y[9])}><b>{L(y[9])}</b></td></tr>" for y in oyrs)
-yl+=f"<tr><td class=l>2026-27 (अगस्त–17 दिसंबर)</td><td>{L(NS)}</td><td class={cl(NG)}>{L(NG)}</td><td>{L(NE+NSF)}</td><td>{L(NI)}</td><td class={cl(NOP)}><b>{L(NOP)}</b></td></tr>"
+yl+=f"<tr><td class=l>2026-27 (अगस्त–18 दिसंबर)</td><td>{L(NS)}</td><td class={cl(NG)}>{L(NG)}</td><td>{L(NE+NSF)}</td><td>{L(NI)}</td><td class={cl(NOP)}><b>{L(NOP)}</b></td></tr>"
 yl+=f"<tr class=tot><td class=l>कुल (जुलाई 2020 से)</td><td>{L(TS)}</td><td>{L(TG)}</td><td>{L(TE+TSF)}</td><td>{L(TI)}</td><td class={cl(TN)}>{L(TN)}</td></tr>"
-OPAY=3188691; CASH=66513; EDFS=48743
+OPAY=3182191; CASH=21200; EDFS=48743
+MSB,HSB=max(MSL-1150,0),max(HSL-1200,0); STKB=MSB*106.92+HSB*102.13; CCU=3000000-SBI
+OWNL=OWN_NET if OWN_NET>0 else -OWN_NET
+HAI=CASH+EDFS+SBI+STKB; LENA=OWNL+CUR+OLDU; DENA=OPAY+(-HPCL if HPCL<0 else 0)+CCU+(-DOO if DOO<0 else 0)
 card=lambda t,v,c='': f"<div class=cd><div class=ct>{t}</div><div class='cv {c}'>{v}</div></div>"
-H=f"""<div class=hd><h1>वंशीधर पेट्रोलियम, HPCL पंसा – एक नज़र में पूरा हिसाब</h1><div>जुलाई 2020 से 17 दिसंबर 2026 तक · मालिक: श्री अश्विनी कुमार सिंह · तैयार: धर्मेन्द्र कुमार सिंह (मैनेजर)</div></div>
+H=f"""<div class=hd><h1>वंशीधर पेट्रोलियम, HPCL पंसा – एक नज़र में पूरा हिसाब</h1><div>जुलाई 2020 से 18 दिसंबर 2026 तक · मालिक: श्री अश्विनी कुमार सिंह · तैयार: धर्मेन्द्र कुमार सिंह (मैनेजर)</div></div>
 <div class=g4>{card('कुल बिक्री (6.5 साल)',L(TS))}{card('बिका तेल','%s L'%ind((OT[1] or 0)+(OT[2] or 0)+nms+nhsd))}{card('कुल मुनाफ़ा (Gross)',L(TG),'grn')}{card('खर्च + स्टाफ़ + ब्याज',L(TE+TSF+TI),'red')}</div>
 <div class=g4>{card('शुद्ध नतीजा (6.5 साल)',L(TN),cl(TN))}{card('अगस्त 2026 से मुनाफ़ा',L(NOP),cl(NOP))}{card('दूसरी पार्टियों को लौटाना',L(OPAY),'red')}{card('HPCL को देना',L(-HPCL) if HPCL<0 else L(HPCL),'red' if HPCL<0 else 'grn')}</div>
 <div class=box><b>सीधी बात:</b> 6.5 साल में पंप ने {L(TS)} का तेल बेचा और {L(TG)} कमाया। पर खर्च ({L(TE)}), स्टाफ़ ({L(TSF)}) और बैंक ब्याज ({L(TI)}) इससे ज़्यादा रहे, इसलिए कुल <b class=red>{L(TN)}</b> का घाटा है। अगस्त 2026 से नया हिसाब <b class=grn>{L(NOP)}</b> मुनाफ़े में है।</div>
+<h2>पूरा हिसाब: कितना है, कितना लेना, कितना देना (18-12-2026)</h2><table><tr><th class=l>भाग</th><th class=l>क्या-क्या</th><th>रकम</th></tr>
+<tr><td class=l><b>कितना है</b></td><td class=l>कैश {L(CASH)} + EDFS {L(EDFS)} + SBI CC में बचा {L(SBI)} + बेचने लायक तेल {ind(MSB+HSB)} L ({L(STKB)}, टैंक का न्यूनतम छोड़कर)</td><td class=grn><b>{L(HAI)}</b></td></tr>
+<tr><td class=l><b>कितना लेना है</b></td><td class=l>मालिक पर बाकी {L(OWNL)} + चालू उधार {L(CUR)} + पुराना उधार 2021 {L(OLDU)}</td><td class=grn><b>{L(LENA)}</b></td></tr>
+<tr><td class=l><b>कितना देना है</b></td><td class=l>दूसरी पार्टियाँ {L(OPAY)} + HPCL {L(-HPCL) if HPCL<0 else '₹0'} + SBI CC लोन (इस्तेमाल हुआ) {L(CCU)} + डुआर्स एडवांस {L(-DOO)}</td><td class=red><b>{L(DENA)}</b></td></tr>
+<tr class=tot><td class=l colspan=2>पंप की असली स्थिति (है + लेना − देना)</td><td class={cl(HAI+LENA-DENA)}><b>{L(HAI+LENA-DENA)}</b></td></tr></table>
 <h2>1. साल-दर-साल</h2><table><tr><th class=l>साल</th><th>बिक्री</th><th>मुनाफ़ा (Gross)</th><th>खर्च + स्टाफ़</th><th>ब्याज</th><th>शुद्ध</th></tr>{yl}</table>
 <div style='display:flex;gap:10px'><div style='flex:1'>
 <h2>2. पंप को किसका कितना देना है</h2><table><tr><th class=l>किसको</th><th>रकम</th></tr>
 <tr><td class=l>दूसरी पार्टियाँ (उपेन्द्र, चंदन, छोटू, गुड्डू आदि 13)</td><td class=red>{L(OPAY)}</td></tr>
-<tr><td class=l>HPCL (16-Dec टैंकर का बाकी)</td><td class=red>{L(-HPCL) if HPCL<0 else '0'}</td></tr>
-<tr><td class=l>SBI CC लोन (₹30 लाख लिमिट)</td><td class=red>≈ ₹30 लाख</td></tr>
+<tr><td class=l>HPCL (HP Pay घटाकर)</td><td class=red>{L(-HPCL) if HPCL<0 else '0'}</td></tr>
+<tr><td class=l>SBI CC लोन (₹30 लाख में से इस्तेमाल)</td><td class=red>{L(CCU)}</td></tr>
 <tr><td class=l>डुआर्स का एडवांस (तेल देना)</td><td class=red>{L(-DOO)}</td></tr></table></div><div style='flex:1'>
 <h2>3. पंप को किससे कितना लेना है</h2><table><tr><th class=l>किससे</th><th>रकम</th></tr>
 <tr><td class=l>मालिक पर बाकी (2020 से कुल)</td><td class=grn>{L(OWN_NET) if OWN_NET>0 else L(-OWN_NET)}</td></tr>
 <tr><td class=l>उधार – चालू ग्राहक</td><td class=grn>{L(CUR)}</td></tr>
 <tr><td class=l>पुराना उधार (2021)</td><td class=grn>{L(OLDU)}</td></tr>
 <tr><td class=l>दूसरी पार्टियाँ</td><td class=grn>₹0</td></tr></table></div></div>
-<h2>4. आज पंप के पास क्या है (17-12-2026)</h2><table><tr><th class=l>चीज़</th><th>रकम / लीटर</th><th class=l>नोट</th></tr>
-<tr><td class=l>पेट्रोल स्टॉक</td><td>{MSL:,.0f} L</td><td class=l>16-Dec का टैंकर जुड़ा</td></tr>
-<tr><td class=l>डीज़ल स्टॉक</td><td>{HSL:,.0f} L</td><td class=l>टैंकर उतरने में 242 L कम निकला</td></tr>
-<tr><td class=l>स्टॉक की कीमत (बेचने के रेट पर)</td><td>{L(MSL*106.92+HSL*102.13)}</td><td class=l>टैंक का न्यूनतम छोड़कर ~₹14.85 लाख</td></tr>
-<tr><td class=l>SBI CC में बचा (रजिस्टर)</td><td>{L(SBI)}</td><td class=l>16-Dec को बैंक से मिलान</td></tr>
-<tr><td class=l>हाथ में कैश</td><td>{L(CASH)}</td><td class=l>₹1 लाख मालिक ने सुकन्या समृद्धि में डलवाया</td></tr>
+<h2>4. आज पंप के पास क्या है (18-12-2026)</h2><table><tr><th class=l>चीज़</th><th>रकम / लीटर</th><th class=l>नोट</th></tr>
+<tr><td class=l>पेट्रोल स्टॉक</td><td>{MSL:,.0f} L</td><td class=l>आज शाम, किताब से</td></tr>
+<tr><td class=l>डीज़ल स्टॉक</td><td>{HSL:,.0f} L</td><td class=l>आज शाम, किताब से</td></tr>
+<tr><td class=l>स्टॉक की कीमत (बेचने के रेट पर)</td><td>{L(MSL*106.92+HSL*102.13)}</td><td class=l>टैंक का न्यूनतम छोड़कर {L(STKB)}</td></tr>
+<tr><td class=l>SBI CC में बचा (रजिस्टर)</td><td>{L(SBI)}</td><td class=l>आज का UPI और कैश जमा मिलाकर</td></tr>
+<tr><td class=l>हाथ में कैश</td><td>{L(CASH)}</td><td class=l>18-Dec को ₹59,760 पुराना कैश SBI में डाला</td></tr>
 <tr><td class=l>पुराना EDFS खाता</td><td>{L(EDFS)}</td><td class=l>CC में ट्रांसफ़र करना है</td></tr></table>
-<div class="box warn"><b>ज़रूरी:</b> (1) HPCL का बाकी रोज़ की बिक्री से भेजें। (2) डीज़ल में टैंकर के समय 242 L कमी की जाँच करें। (3) डुआर्स का एडवांस खत्म होने वाला है – नया पेमेंट लें। (4) मिठी कंस्ट्रक्शन को गया ₹5 लाख मालिक का पैसा है, सिर्फ़ रिकॉर्ड में।</div>
-<div class=ft><span>स्रोत: HPCL Reports (2020–जुलाई 2026) + रजिस्टर (अगस्त 2026 से) · 17-12-2026</span><span>मैनेजर: ________ &nbsp; मालिक: ________</span></div>"""
+<div class="box warn"><b>ज़रूरी:</b> (1) HPCL का बाकी रोज़ की बिक्री से भेजें। (2) डीज़ल में टैंकर के समय 242 L कमी की जाँच करें। (3) डुआर्स का एडवांस खत्म होने वाला है – नया पेमेंट लें। (4) डीज़ल सिर्फ़ ~4 दिन का बचा है – टैंकर मँगवाएँ। (5) कैश में ₹6,753 का फ़र्क जाँचें।</div>
+<div class=ft><span>स्रोत: HPCL Reports (2020–जुलाई 2026) + रजिस्टर (अगस्त 2026 से) · 18-12-2026</span><span>मैनेजर: ________ &nbsp; मालिक: ________</span></div>"""
 EXTRA=".g4{display:flex;gap:6px;margin:6px 0}.cd{flex:1;border:1px solid #ccd;border-radius:6px;padding:6px}.ct{font-size:10px;color:#555}.cv{font-size:16px;font-weight:700}"
 html=f"<html><head><meta charset=utf-8><style>{CSS}{EXTRA} body{{font-size:10.5px}} td,th{{padding:2px 5px !important}} h2{{margin:7px 0 3px !important;font-size:13px}}</style></head><body>{H}</body></html>"
 from playwright.sync_api import sync_playwright
