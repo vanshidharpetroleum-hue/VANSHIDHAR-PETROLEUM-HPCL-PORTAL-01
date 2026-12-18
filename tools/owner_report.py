@@ -51,7 +51,7 @@ for r in range(1, ob.max_row + 1):
 import importlib.util as _iu; _sp=_iu.spec_from_file_location('j31','/home/claude/scripts/jul31_paid.py'); _m=_iu.module_from_spec(_sp); _sp.loader.exec_module(_m); _m.OLD='/tmp/rc15/Vanshidhar_Petroleum_HPCL_Reports_Jul2020_Jul2026.xlsx'; _m.REG=REG
 ALLPD = sum(z[2] for z in _m.main_rows())
 EXP43 = 3018000 + dv['Kul bikri (Sales)'] - dv['Tel kharid (Purchase)'] - dv['Pump kharcha'] - dv['Staff payment'] - dv['Debit interest'] - 31865 - dv['Malik ne liya (Owner debit)'] - ALLPD - dv['Udhar lena (Credit Sales)']
-OWN = own[2]; STK = ms_stock*106.92 + hsd_stock*102.13
+OWN = own[2]; STK = ms_sale*106.92 + hsd_sale*102.13
 OPD = 3182191
 KH = dv['Tel kharid (Purchase)']+dv['Pump kharcha']+dv['Staff payment']+dv['Debit interest']+31865+dv['Malik ne liya (Owner debit)']+ALLPD
 HAI = 21200 + 48743 + dv['SBI CC balance'] + STK
@@ -122,7 +122,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>Cash haath me</td><td>₹21,200</td></tr>
 <tr><td class=l>EDFS khata 06174</td><td>₹48,743</td></tr>
 <tr><td class=l>SBI CC me bacha (₹30 lakh limit me se)</td><td>{R(dv['SBI CC balance'])}</td></tr>
-<tr><td class=l>Tank me tel (kul {ind(ms_stock+hsd_stock)} L)</td><td>{R(STK)}</td></tr>
+<tr><td class=l>Bechne layak tel ({ind(ms_sale+hsd_sale)} L, tank ka minimum 2,350 L ghata kar)</td><td>{R(STK)}</td></tr>
 <tr class=tot><td class=l>Kul hai</td><td>{R(HAI)}</td></tr></table>
 <h3>D. Kitna lena hai</h3><table>
 <tr><td class=l>Chalu udhar (Credit Sales, Dooars advance ghata kar)</td><td>{R(dv['Udhar lena (Credit Sales)'])}</td></tr>
@@ -135,7 +135,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>Other party ko lautana</td><td>{R(OPD)}</td></tr>
 <tr class=tot><td class=l>Kul dena</td><td>{R(DENA)}</td></tr></table></div></div>
 <table><tr class=tot><td class=l>Hai + Lena − Dena (pump ki asli sthiti)</td><td class={'red' if HAI+LENA-DENA<0 else 'grn'}>{R(HAI+LENA-DENA)}</td></tr></table>
-<div class=box>Tel ka stock kitaab se hai (aaj subah ATG − aaj ki bikri). Other party ka ₹{ind(OPD)} purana (2020 se) paisa hai jo pump ko lautana hai — isi wajah se kul sthiti minus me hai. Cash me ₹6,753 ka fark jaanch baaki.</div>
+<div class=box>Tel ka stock kitaab se hai (aaj subah ATG − aaj ki bikri); tank ka neeche ruka tel (MS 1,150 + HSD 1,200 L) nahi gina. Other party ka ₹{ind(OPD)} purana (2020 se) paisa hai jo pump ko lautana hai — isi wajah se kul sthiti minus me hai. Cash me ₹6,753 ka fark jaanch baaki.</div>
 <div class=ft><span>Srot: Register (Aug-2026 se), Daily Sales Report · {TD}</span><span>Manager: ____________ &nbsp; Owner: ____________</span></div>"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
