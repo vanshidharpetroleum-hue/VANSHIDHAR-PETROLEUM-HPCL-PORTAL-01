@@ -54,10 +54,10 @@ EXP43 = 3018000 + dv['Kul bikri (Sales)'] - dv['Tel kharid (Purchase)'] - dv['Pu
 OWN = own[2]; STK = ms_sale*106.92 + hsd_sale*102.13
 OPD = 3182191
 KH = dv['Tel kharid (Purchase)']+dv['Pump kharcha']+dv['Staff payment']+dv['Debit interest']+31865+dv['Malik ne liya (Owner debit)']+ALLPD
-HAI = 101265 + 48743 + dv['SBI CC balance'] + STK
+HAI = 88400 + 48743 + dv['SBI CC balance'] + STK
 LENA = dv['Udhar lena (Credit Sales)'] + 170000 - OWN
 DENA = -dv['HPCL ke paas jama'] + (3000000-dv['SBI CC balance']) + OPD
-ACT43 = dv['SBI CC balance'] + dv['HPCL ke paas jama'] + 101265 + 48743
+ACT43 = dv['SBI CC balance'] + dv['HPCL ke paas jama'] + 88400 + 48743
 TD = T.strftime('%d-%m-%Y'); DAY = ['Somvar', 'Mangalvar', 'Budhvar', 'Guruvar', 'Shukravar', 'Shanivar', 'Ravivar'][T.weekday()]
 need = []
 if ms_days < 4: need.append(f"Petrol bechne layak sirf {ind(ms_sale)} L hai (lagbhag {ms_days:.1f} din). <b>Petrol tanker jaldi order karein</b> (kam se kam 12,000 L).")
@@ -94,7 +94,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>HPCL ke paas jama</td><td>{R(dv['HPCL ke paas jama'])}</td></tr>
 <tr><td class=l>Udhar lena (Credit Sales)</td><td>{R(dv['Udhar lena (Credit Sales)'])}</td></tr>
 <tr><td class=l>Other party ko diya (31-Jul wali party, Aug se)</td><td>{R(ALLPD)}</td></tr>
-<tr><td class=l>Cash haath me (EDFS khata 48,743 alag)</td><td>₹1,01,265 (18-Dec ke 21,200 + aaj 79,665 + Rahul 400)</td></tr>
+<tr><td class=l>Cash haath me (EDFS khata 48,743 alag)</td><td>₹88,400 gina hua (hisaab ₹1,01,265, fark ₹12,865 - jaanch baaki)</td></tr>
 <tr><td class=l>Other party ko lautana</td><td class=red>{R(OPD)}</td></tr>
 <tr><td class=l>Other party se lena</td><td class=grn>{R(rec)}</td></tr>
 <tr><td class=l>Malik ka net liya (Aug se)</td><td>{R(-own[2]) if own else '-'}</td></tr></table></div></div>
@@ -119,7 +119,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>Other party ko lautaya (Aug se)</td><td>{R(ALLPD)}</td></tr>
 <tr class=tot><td class=l>Kul kharch</td><td>{R(KH)}</td></tr></table></div>
 <div><h3>C. Abhi kitna hai</h3><table>
-<tr><td class=l>Cash haath me</td><td>₹1,01,265</td></tr>
+<tr><td class=l>Cash haath me</td><td>₹88,400</td></tr>
 <tr><td class=l>EDFS khata 06174</td><td>₹48,743</td></tr>
 <tr><td class=l>SBI CC me bacha (₹30 lakh limit me se)</td><td>{R(dv['SBI CC balance'])}</td></tr>
 <tr><td class=l>Bechne layak tel ({ind(ms_sale+hsd_sale)} L, tank ka minimum 2,350 L ghata kar)</td><td>{R(STK)}</td></tr>
