@@ -94,7 +94,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>HPCL ke paas jama</td><td>{R(dv['HPCL ke paas jama'])}</td></tr>
 <tr><td class=l>Udhar lena (Credit Sales)</td><td>{R(dv['Udhar lena (Credit Sales)'])}</td></tr>
 <tr><td class=l>Other party ko diya (31-Jul wali party, Aug se)</td><td>{R(ALLPD)}</td></tr>
-<tr><td class=l>Cash haath me (EDFS khata 48,743 alag)</td><td>₹88,400 gina hua (hisaab ₹1,01,265, fark ₹12,865 - jaanch baaki)</td></tr>
+<tr><td class=l>Cash haath me (EDFS khata 48,743 alag)</td><td>₹88,400 (gina hua)</td></tr>
 <tr><td class=l>Other party ko lautana</td><td class=red>{R(OPD)}</td></tr>
 <tr><td class=l>Other party se lena</td><td class=grn>{R(rec)}</td></tr>
 <tr><td class=l>Malik ka net liya (Aug se)</td><td>{R(-own[2]) if own else '-'}</td></tr></table></div></div>
@@ -135,7 +135,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>Other party ko lautana</td><td>{R(OPD)}</td></tr>
 <tr class=tot><td class=l>Kul dena</td><td>{R(DENA)}</td></tr></table></div></div>
 <table><tr class=tot><td class=l>Hai + Lena − Dena (pump ki asli sthiti)</td><td class={'red' if HAI+LENA-DENA<0 else 'grn'}>{R(HAI+LENA-DENA)}</td></tr></table>
-<div class=box>Tel ka stock kitaab se hai (aaj subah ATG − aaj ki bikri); tank ka neeche ruka tel (MS 1,150 + HSD 1,200 L) nahi gina. Other party ka ₹{ind(OPD)} purana (2020 se) paisa hai jo pump ko lautana hai — isi wajah se kul sthiti minus me hai. 18-Dec ka ₹6,753 cash fark jaanch baaki.</div>
+<div class=box>Tel ka stock kitaab se hai (aaj subah ATG − aaj ki bikri); tank ka neeche ruka tel (MS 1,150 + HSD 1,200 L) nahi gina. Other party ka ₹{ind(OPD)} purana (2020 se) paisa hai jo pump ko lautana hai — isi wajah se kul sthiti minus me hai.</div>
 <div class=ft><span>Srot: Register (Aug-2026 se), Daily Sales Report · {TD}</span><span>Manager: ____________ &nbsp; Owner: ____________</span></div>"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()

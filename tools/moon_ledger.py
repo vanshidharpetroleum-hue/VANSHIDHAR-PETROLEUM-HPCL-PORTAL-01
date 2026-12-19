@@ -22,7 +22,7 @@ body=f"""{LH}<h2 style='text-align:center'>मून सिंह (संध्�
 <tr class=tot><td></td><td class=l>कुल</td><td>{f(td)}</td><td>{f(tc)}</td><td>{f(bal)}</td><td>{f(reg)}</td></tr></table>
 <h3>सारांश</h3><table><tr><td class=l>कुल मिला (शुरू से)</td><td>₹5,00,000.00</td></tr><tr><td class=l>जुलाई 2026 तक लौटाया</td><td>₹2,74,436.00</td></tr><tr><td class=l>1-Aug-2026 का बाकी</td><td>₹{f(td)}</td></tr><tr><td class=l>1-Aug से कुल लिया (तेल + कैश)</td><td>₹{f(tc)}</td></tr>
 <tr class=tot><td class=l>पंप पर मून सिंह का बाकी (जोड़-घटाव से)</td><td>₹{f(bal)}</td></tr><tr><td class=l>रजिस्टर में बाकी</td><td>₹{f(reg)}</td></tr></table>
-<div class="box warn">28-09-2026 को ट्रैक्टर डीज़ल ₹500 लिखा है पर रजिस्टर के बाकी में घटा नहीं, इसलिए ₹{f(reg-bal)} का फ़र्क है। पुरानी फ़ाइल की पार्टी-सूची में मून सिंह का 31-Jul बाकी ₹2,53,861 लिखा है, जबकि लैंडलॉर्ड खाते से ₹2,25,564 आता है – ₹28,297 का फ़र्क; रजिस्टर ₹2,25,564 से चल रहा है।</div>
+{'' if abs(bal-reg)<1 else '''<div class="box warn">28-09-2026 को ट्रैक्टर डीज़ल ₹500 लिखा है पर रजिस्टर के बाकी में घटा नहीं, इसलिए ₹'''+f(reg-bal)+''' का फ़र्क है। पुरानी फ़ाइल की पार्टी-सूची में मून सिंह का 31-Jul बाकी ₹2,53,861 लिखा है, जबकि लैंडलॉर्ड खाते से ₹2,25,564 आता है – ₹28,297 का फ़र्क; रजिस्टर ₹2,25,564 से चल रहा है।</div>'''}
 <div style='display:flex;justify-content:space-between;margin-top:30px'><div>पार्टी के हस्ताक्षर: ____________</div><div>For VANSHIDHAR PETROLEUM<br><br>Dharmendra Kumar Singh (Manager)</div></div>"""
 render(f"<html><head><meta charset=utf-8><style>{CSS} body{{font-size:10.5px}} td,th{{padding:3px 5px !important}}</style></head><body>{body}</body></html>","/tmp/ch/Moon_Singh_Khata_Shuru_se_19Dec2026.pdf")
 print(bal,reg)

@@ -35,7 +35,7 @@ body=f"""{LH}<h2 style='text-align:center'>सोनू सिंह रान�
 <tr><td class=l>कुल लौटाया</td><td>₹{f(158710+tc)}</td></tr>
 <tr class=tot><td class=l>पंप पर सोनू का बाकी (जोड़-घटाव से)</td><td>₹{f(bal)}</td></tr>
 <tr><td class=l>रजिस्टर में दिख रहा बाकी</td><td class=red>₹{f(reg)}</td></tr></table>
-<div class="box warn">31-08-2026: 5,41,290 − 50,500 = ₹4,90,790 होना चाहिए, पर रजिस्टर में ₹3,58,818 लिखा है – ₹{f(bal-reg)} का फ़र्क। अगर अगस्त में सोनू को ₹1,31,972 और दिए गए थे तो उसकी एंट्री चाहिए, वरना असली बाकी ₹{f(bal)} है। ₹7 लाख कब और किस खाते में आया, यह पुरानी फ़ाइल में दर्ज नहीं है।</div>
+{'' if abs(bal-reg)<1 else '''<div class="box warn">31-08-2026: 5,41,290 − 50,500 = ₹4,90,790 होना चाहिए, पर रजिस्टर में ₹3,58,818 लिखा है – ₹'''+f(bal-reg)+''' का फ़र्क। अगर अगस्त में सोनू को ₹1,31,972 और दिए गए थे तो उसकी एंट्री चाहिए, वरना असली बाकी ₹'''+f(bal)+''' है। ₹7 लाख कब और किस खाते में आया, यह पुरानी फ़ाइल में दर्ज नहीं है।</div>'''}
 <div style='display:flex;justify-content:space-between;margin-top:30px'><div>पार्टी के हस्ताक्षर: ____________</div><div>For VANSHIDHAR PETROLEUM<br><br>Dharmendra Kumar Singh (Manager)</div></div>"""
 render(f"<html><head><meta charset=utf-8><style>{CSS} body{{font-size:10.5px}} td,th{{padding:3px 5px !important}}</style></head><body>{body}</body></html>","/tmp/ch/Sonu_Singh_Ranideva_7Lakh_Hisaab_19Dec2026.pdf")
 print(bal,reg,tc,b2)
