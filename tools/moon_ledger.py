@@ -5,7 +5,7 @@ import openpyxl
 src=open('/home/claude/scripts/dooars_bill.py').read()
 LH=src[src.index("<div style='border-bottom:4px"):src.index("<div style='display:flex;justify-content:space-between")]
 ws=openpyxl.load_workbook('/tmp/rc36/rg16.xlsx',data_only=True)['Party Credit Accounts']
-rows=[[c.value for c in r][:7] for r in ws.iter_rows(min_row=2) if r[1].value and 'moon' in str(r[1].value).lower() and 'sudhar' not in str(r[2])]
+rows=[[c.value for c in r][:7] for r in ws.iter_rows(min_row=2) if r[1].value and 'moon' in str(r[1].value).lower() and 'sudhar' not in str(r[2].value)]
 f=lambda v:'{:,.2f}'.format(v) if v else '–'
 bal=0;tr='';td=0;tc=0
 for d,n,c,dr,cr,F,s in rows:
