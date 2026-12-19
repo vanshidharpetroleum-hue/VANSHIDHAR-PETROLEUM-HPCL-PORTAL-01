@@ -5,11 +5,14 @@ import openpyxl
 src=open('/home/claude/scripts/dooars_bill.py').read()
 LH=src[src.index("<div style='border-bottom:4px"):src.index("<div style='display:flex;justify-content:space-between")]
 ws=openpyxl.load_workbook('/tmp/rc36/rg16.xlsx',data_only=True)['Party Credit Accounts']
-rows=[[c.value for c in r][:7] for r in ws.iter_rows(min_row=2) if r[1].value and 'moon' in str(r[1].value).lower() and 'sudhar' not in str(r[2].value)]
+rows=[[c.value for c in r][:7] for r in ws.iter_rows(min_row=2) if r[1].value and 'moon' in str(r[1].value).lower()]
 f=lambda v:'{:,.2f}'.format(v) if v else '–'
 bal=0;tr='';td=0;tc=0
 for d,n,c,dr,cr,F,s in rows:
-    dr=dr or 0;cr=cr or 0;bal+=dr-cr;td+=dr;tc+=cr
+    dr=dr or 0;cr=cr or 0
+    if 'sudhar' in str(c):
+        tr+=f"<tr><td>{d:%d-%m-%Y}</td><td class=l>{c} (sirf register sudhar, upar 28-09 me gina)</td><td>–</td><td>–</td><td><b>{f(bal)}</b></td><td>{f(F)}</td></tr>";continue
+    bal+=dr-cr;td+=dr;tc+=cr
     tr+=f"<tr><td>{d:%d-%m-%Y}</td><td class=l>{c}</td><td>{f(dr)}</td><td>{f(cr)}</td><td><b>{f(bal)}</b></td><td>{f(F)}</td></tr>"
 reg=rows[-1][5]
 body=f"""{LH}<h2 style='text-align:center'>मून सिंह (संध्या देवी) का खाता – शुरू से 19-12-2026 तक</h2>
