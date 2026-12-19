@@ -5,7 +5,7 @@ import openpyxl
 src=open('/home/claude/scripts/dooars_bill.py').read()
 LH=src[src.index("<div style='border-bottom:4px"):src.index("<div style='display:flex;justify-content:space-between")]
 ws=openpyxl.load_workbook('/tmp/rc36/rg16.xlsx',data_only=True)['Party Credit Accounts']
-rows=[[c.value for c in r][:7] for r in ws.iter_rows(min_row=2) if r[1].value and 'sonu' in str(r[1].value).lower()]
+rows=[[c.value for c in r][:7] for r in ws.iter_rows(min_row=2) if r[1].value and str(r[1].value).strip()=='Sonu Singh Ranideva']
 f=lambda v:'{:,.2f}'.format(v) if v else '–'
 main=[r for r in rows if r[6]!='Record' or 'Ashwini' in (r[2] or '')]
 sub=[r for r in rows if r[6]=='Record' and 'Ashwini' not in (r[2] or '')]
@@ -36,7 +36,6 @@ body=f"""{LH}<h2 style='text-align:center'>सोनू सिंह रान�
 <tr class=tot><td class=l>पंप पर सोनू का बाकी (जोड़-घटाव से)</td><td>₹{f(bal)}</td></tr>
 <tr><td class=l>रजिस्टर में दिख रहा बाकी</td><td class=red>₹{f(reg)}</td></tr></table>
 <div class="box warn">31-08-2026: 5,41,290 − 50,500 = ₹4,90,790 होना चाहिए, पर रजिस्टर में ₹3,58,818 लिखा है – ₹{f(bal-reg)} का फ़र्क। अगर अगस्त में सोनू को ₹1,31,972 और दिए गए थे तो उसकी एंट्री चाहिए, वरना असली बाकी ₹{f(bal)} है। ₹7 लाख कब और किस खाते में आया, यह पुरानी फ़ाइल में दर्ज नहीं है।</div>
-<h3>4. अलग छोटा खाता (सोनू बड़िहा / रिकॉर्ड)</h3><table><tr><th>तारीख</th><th class=l>विवरण</th><th>जमा ₹</th><th>लिया ₹</th><th>बाकी ₹</th></tr>{sb}</table>
 <div style='display:flex;justify-content:space-between;margin-top:30px'><div>पार्टी के हस्ताक्षर: ____________</div><div>For VANSHIDHAR PETROLEUM<br><br>Dharmendra Kumar Singh (Manager)</div></div>"""
 render(f"<html><head><meta charset=utf-8><style>{CSS} body{{font-size:10.5px}} td,th{{padding:3px 5px !important}}</style></head><body>{body}</body></html>","/tmp/ch/Sonu_Singh_Ranideva_7Lakh_Hisaab_19Dec2026.pdf")
 print(bal,reg,tc,b2)
