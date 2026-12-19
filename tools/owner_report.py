@@ -32,7 +32,7 @@ ms_sale, hsd_sale = max(ms_stock - 1150, 0), max(hsd_stock - 1200, 0)
 ms_days = ms_sale / avg_ms if avg_ms else 0; hsd_days = hsd_sale / avg_hsd if avg_hsd else 0
 
 # today collection from Daily Sales sheet already summarised in DSR: read Daily Summery row via Register? keep simple from args
-col = dict(cash=21200, upi=173904, owner=14302, party=6500, staff=0, pump=0, udhar=40422, total=256328)
+col = dict(cash=79665, upi=99790, owner=0, party=34591, staff=0, pump=0, udhar=164638, total=378684)
 
 # balances
 op = wb['Party Credit Accounts']; bal = {}
@@ -54,10 +54,10 @@ EXP43 = 3018000 + dv['Kul bikri (Sales)'] - dv['Tel kharid (Purchase)'] - dv['Pu
 OWN = own[2]; STK = ms_sale*106.92 + hsd_sale*102.13
 OPD = 3182191
 KH = dv['Tel kharid (Purchase)']+dv['Pump kharcha']+dv['Staff payment']+dv['Debit interest']+31865+dv['Malik ne liya (Owner debit)']+ALLPD
-HAI = 21200 + 48743 + dv['SBI CC balance'] + STK
+HAI = 101265 + 48743 + dv['SBI CC balance'] + STK
 LENA = dv['Udhar lena (Credit Sales)'] + 170000 - OWN
 DENA = -dv['HPCL ke paas jama'] + (3000000-dv['SBI CC balance']) + OPD
-ACT43 = dv['SBI CC balance'] + dv['HPCL ke paas jama'] + 21200 + 48743
+ACT43 = dv['SBI CC balance'] + dv['HPCL ke paas jama'] + 101265 + 48743
 TD = T.strftime('%d-%m-%Y'); DAY = ['Somvar', 'Mangalvar', 'Budhvar', 'Guruvar', 'Shukravar', 'Shanivar', 'Ravivar'][T.weekday()]
 need = []
 if ms_days < 4: need.append(f"Petrol bechne layak sirf {ind(ms_sale)} L hai (lagbhag {ms_days:.1f} din). <b>Petrol tanker jaldi order karein</b> (kam se kam 12,000 L).")
@@ -78,11 +78,11 @@ td{{padding:5px 6px;border:1px solid #e1e6ee;text-align:right}}td.l,th.l{{text-a
 H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pansa · {TD} ({DAY}) · Shri Ashwini Kumar Singh ji ke liye · Taiyar: Dharmendra Kumar Singh (Manager)</div></div>
 <div class=kp><div class=k><div class=a>Aaj ki bikri</div><div class=b>{R(today[3])}</div></div><div class=k><div class=a>Petrol / Diesel (L)</div><div class=b>{today[1]:,.2f} / {today[2]:,.2f}</div></div>
 <div class=k><div class=a>Short / (Excess)</div><div class=b class=red>₹{ind(today[3]-col['total'])}</div></div><div class=k><div class=a>Dec bikri (1–{T.day} Dec)</div><div class=b>{R(next((v for k,v in dv.items() if str(k).startswith('Dec bikri')),0))}</div></div></div>
-<h2>1. 18-Dec ka paisa kahan gaya</h2><table><tr><th class=l>Mode</th><th>Rs.</th><th class=l>Vivran</th></tr>
-<tr><td class=l>Cash</td><td>{ind(col['cash'])}</td><td class=l>Haath me 21,200</td></tr>
-<tr><td class=l>Online (UPI)</td><td>{ind(col['upi'])}</td><td class=l>HP Pay 30,188 + BharatPe 3,000 (Krishna Murari Singh) + Google Pay 1,40,716</td></tr>
-<tr><td class=l>Udhar</td><td>{ind(col['udhar'])}</td><td class=l>Arvind Singh 33,623 + Rajan Singh 5,899 + Sourabh Vishwakarma 900</td></tr><tr><td class=l>Party</td><td>{ind(col['party'])}</td><td class=l>Moon Singh diesel 6,000 + tractor 500 (pump ka dena ghata)</td></tr><tr><td class=l>Malik (AKS)</td><td>{ind(col['owner'])}</td><td class=l>Scorpio N diesel 3,102 + cash 1,200 + Parsuram Mehta tanker driver 9,000 + Scorpio spray 650 + AKS wife recharge 350</td></tr><tr><td class=l>Staff advance</td><td>{ind(col['staff'])}</td><td class=l>-</td></tr>
-<tr><td class=l><b>Kul</b></td><td><b>{ind(col['total'])}</b></td><td class=l>Bikri {ind(today[3])} → ₹{ind(col['total']-today[3])} excess</td></tr></table>
+<h2>1. 19-Dec ka paisa kahan gaya</h2><table><tr><th class=l>Mode</th><th>Rs.</th><th class=l>Vivran</th></tr>
+<tr><td class=l>Cash</td><td>{ind(col['cash'])}</td><td class=l>Bikri ka cash (Rahul Kumar ka purana baaki 400 alag)</td></tr>
+<tr><td class=l>Online (UPI)</td><td>{ind(col['upi'])}</td><td class=l>HP Pay 36,000 + Google Pay 62,890 + 900 Sourabh ka purana udhar</td></tr>
+<tr><td class=l>Udhar</td><td>{ind(col['udhar'])}</td><td class=l>Dooars 1,53,195 + Suchun 6,643 + Uma Sankar 2,000 + Papu 1,500 + Ranveer 500 + Ravi Singh 500 + Ravikant 300</td></tr><tr><td class=l>Party</td><td>{ind(col['party'])}</td><td class=l>Sonu Ranideva 22,723 + Moon Singh 10,868 + Chandan Kumar 1,000 (pump ka dena ghata)</td></tr><tr><td class=l>Malik (AKS)</td><td>{ind(col['owner'])}</td><td class=l>-</td></tr><tr><td class=l>Staff advance</td><td>{ind(col['staff'])}</td><td class=l>-</td></tr>
+<tr><td class=l><b>Kul</b></td><td><b>{ind(col['total'])}</b></td><td class=l>Bikri {ind(today[3])} → ₹{ind(today[3]-col['total'])} short</td></tr></table>
 <h2>2. Stock aur tanker (aaj shaam, kitaab se)</h2><table><tr><th class=l>Tel</th><th>Stock (L)</th><th>Stock Rs.</th><th>Minimum (L)</th><th>Bechne layak (L)</th><th>Bechne layak Rs.</th><th>Ausat bikri (L/din)</th><th>Kitne din</th></tr>
 <tr><td class=l>Petrol (MS) @106.92</td><td>{ind(ms_stock)}</td><td>{ind(ms_stock*106.92)}</td><td>1,150</td><td>{ind(ms_sale)}</td><td><b>{ind(ms_sale*106.92)}</b></td><td>{avg_ms:,.0f}</td><td class={'red' if ms_days < 4 else 'grn'}>{ms_days:.1f}</td></tr>
 <tr><td class=l>Diesel (HSD) @102.13</td><td>{ind(hsd_stock)}</td><td>{ind(hsd_stock*102.13)}</td><td>1,200</td><td>{ind(hsd_sale)}</td><td><b>{ind(hsd_sale*102.13)}</b></td><td>{avg_hsd:,.0f}</td><td class={'red' if hsd_days < 4 else 'grn'}>{hsd_days:.1f}</td></tr>
@@ -94,7 +94,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>HPCL ke paas jama</td><td>{R(dv['HPCL ke paas jama'])}</td></tr>
 <tr><td class=l>Udhar lena (Credit Sales)</td><td>{R(dv['Udhar lena (Credit Sales)'])}</td></tr>
 <tr><td class=l>Other party ko diya (31-Jul wali party, Aug se)</td><td>{R(ALLPD)}</td></tr>
-<tr><td class=l>Cash haath me (EDFS khata 48,743 alag)</td><td>₹21,200 (hisaab ₹27,953, fark ₹6,753 - jaanch baaki)</td></tr>
+<tr><td class=l>Cash haath me (EDFS khata 48,743 alag)</td><td>₹1,01,265 (18-Dec ke 21,200 + aaj 79,665 + Rahul 400)</td></tr>
 <tr><td class=l>Other party ko lautana</td><td class=red>{R(OPD)}</td></tr>
 <tr><td class=l>Other party se lena</td><td class=grn>{R(rec)}</td></tr>
 <tr><td class=l>Malik ka net liya (Aug se)</td><td>{R(-own[2]) if own else '-'}</td></tr></table></div></div>
@@ -119,7 +119,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>Other party ko lautaya (Aug se)</td><td>{R(ALLPD)}</td></tr>
 <tr class=tot><td class=l>Kul kharch</td><td>{R(KH)}</td></tr></table></div>
 <div><h3>C. Abhi kitna hai</h3><table>
-<tr><td class=l>Cash haath me</td><td>₹21,200</td></tr>
+<tr><td class=l>Cash haath me</td><td>₹1,01,265</td></tr>
 <tr><td class=l>EDFS khata 06174</td><td>₹48,743</td></tr>
 <tr><td class=l>SBI CC me bacha (₹30 lakh limit me se)</td><td>{R(dv['SBI CC balance'])}</td></tr>
 <tr><td class=l>Bechne layak tel ({ind(ms_sale+hsd_sale)} L, tank ka minimum 2,350 L ghata kar)</td><td>{R(STK)}</td></tr>
@@ -135,7 +135,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>Other party ko lautana</td><td>{R(OPD)}</td></tr>
 <tr class=tot><td class=l>Kul dena</td><td>{R(DENA)}</td></tr></table></div></div>
 <table><tr class=tot><td class=l>Hai + Lena − Dena (pump ki asli sthiti)</td><td class={'red' if HAI+LENA-DENA<0 else 'grn'}>{R(HAI+LENA-DENA)}</td></tr></table>
-<div class=box>Tel ka stock kitaab se hai (aaj subah ATG − aaj ki bikri); tank ka neeche ruka tel (MS 1,150 + HSD 1,200 L) nahi gina. Other party ka ₹{ind(OPD)} purana (2020 se) paisa hai jo pump ko lautana hai — isi wajah se kul sthiti minus me hai. Cash me ₹6,753 ka fark jaanch baaki.</div>
+<div class=box>Tel ka stock kitaab se hai (aaj subah ATG − aaj ki bikri); tank ka neeche ruka tel (MS 1,150 + HSD 1,200 L) nahi gina. Other party ka ₹{ind(OPD)} purana (2020 se) paisa hai jo pump ko lautana hai — isi wajah se kul sthiti minus me hai. 18-Dec ka ₹6,753 cash fark jaanch baaki.</div>
 <div class=ft><span>Srot: Register (Aug-2026 se), Daily Sales Report · {TD}</span><span>Manager: ____________ &nbsp; Owner: ____________</span></div>"""
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
