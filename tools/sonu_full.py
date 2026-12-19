@@ -5,7 +5,7 @@ import openpyxl
 src=open('/home/claude/scripts/dooars_bill.py').read()
 LH=src[src.index("<div style='border-bottom:4px"):src.index("<div style='display:flex;justify-content:space-between")]
 ws=openpyxl.load_workbook('/tmp/rc36/rg16.xlsx',data_only=True)['Party Credit Accounts']
-rows=[[c.value for c in r][:7] for r in ws.iter_rows(min_row=2) if r[1].value=='Sonu Singh Ranideva']
+rows=[[c.value for c in r][:7] for r in ws.iter_rows(min_row=2) if r[1].value and 'sonu' in str(r[1].value).lower()]
 f=lambda v:'{:,.2f}'.format(v) if v else '–'
 main=[r for r in rows if r[6]!='Record' or 'Ashwini' in (r[2] or '')]
 sub=[r for r in rows if r[6]=='Record' and 'Ashwini' not in (r[2] or '')]
