@@ -33,7 +33,7 @@ ms_days = ms_sale / avg_ms if avg_ms else 0; hsd_days = hsd_sale / avg_hsd if av
 
 # today collection from Daily Sales sheet already summarised in DSR: read Daily Summery row via Register? keep simple from args
 col = dict(cash=51930, upi=48966, owner=0, party=5000, staff=0, pump=0, udhar=12590, total=118486)
-CASH = 48780
+CASH = 51930
 
 # balances
 op = wb['Party Credit Accounts']; bal = {}
@@ -95,7 +95,7 @@ H = f"""<div class=hd><h1>Vanshidhar Petroleum – Owner Report</h1><div>HPCL Pa
 <tr><td class=l>HPCL ke paas jama</td><td>{R(dv['HPCL ke paas jama'])}</td></tr>
 <tr><td class=l>Udhar lena (Credit Sales)</td><td>{R(dv['Udhar lena (Credit Sales)'])}</td></tr>
 <tr><td class=l>Other party ko diya (31-Jul wali party, Aug se)</td><td>{R(ALLPD)}</td></tr>
-<tr><td class=l>Cash haath me (EDFS khata 48,743 alag)</td><td>₹48,780 hisaab se (1,28,000 + aaj 51,930 − Ratanchand ko purana cash 1,31,150) – gin kar batayein</td></tr>
+<tr><td class=l>Cash haath me (EDFS khata 48,743 alag)</td><td>₹51,930 (sirf aaj ka cash; purana cash 1,31,150 Ratanchand ke through SBI CC me gaya) – gin kar batayein</td></tr>
 <tr><td class=l>Other party ko lautana</td><td class=red>{R(OPD)}</td></tr>
 <tr><td class=l>Other party se lena</td><td class=grn>{R(rec)}</td></tr>
 <tr><td class=l>Malik ka net liya (Aug se)</td><td>{R(-own[2]) if own else '-'}</td></tr></table></div></div>
