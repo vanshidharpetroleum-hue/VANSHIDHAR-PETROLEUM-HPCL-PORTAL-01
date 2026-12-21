@@ -16,7 +16,7 @@ for d,n,c,dr,cr,F,s in rows:
     bal+=dr-cr;td+=dr;tc+=cr
     tr+=f"<tr><td>{d:%d-%m-%Y}</td><td class=l>{c}</td><td>{f(dr)}</td><td>{f(cr)}</td><td><b>{f(bal)}</b></td><td>{f(F)}</td></tr>"
 reg=rows[-1][5]
-body=f"""{LH}<h2 style='text-align:center'>मून सिंह (संध्या देवी) का खाता – शुरू से 20-12-2026 तक</h2>
+body=f"""{LH}<h2 style='text-align:center'>मून सिंह (संध्या देवी) का खाता – शुरू से 21-12-2026 तक</h2>
 <div class=box>पंप को मून सिंह का पैसा लौटाना था। उन्होंने तेल (डीज़ल/पेट्रोल) और कैश लेकर यह बाकी घटाया।</div>
 <h3>1. जुलाई 2026 तक (पुरानी फ़ाइल से)</h3><table><tr><th class=l>विवरण</th><th>रकम ₹</th></tr>
 <tr><td class=l>संध्या देवी / मून सिंह से पंप को मिला (लैंडलॉर्ड खाता)</td><td>5,00,000.00</td></tr>
@@ -28,5 +28,5 @@ body=f"""{LH}<h2 style='text-align:center'>मून सिंह (संध्�
 <tr class=tot><td class=l>पंप पर मून सिंह का बाकी (जोड़-घटाव से)</td><td>₹{f(bal)}</td></tr><tr><td class=l>रजिस्टर में बाकी</td><td>₹{f(reg)}</td></tr></table>
 {'' if abs(bal-reg)<1 else '''<div class="box warn">28-09-2026 को ट्रैक्टर डीज़ल ₹500 लिखा है पर रजिस्टर के बाकी में घटा नहीं, इसलिए ₹'''+f(reg-bal)+''' का फ़र्क है। पुरानी फ़ाइल की पार्टी-सूची में मून सिंह का 31-Jul बाकी ₹2,53,861 लिखा है, जबकि लैंडलॉर्ड खाते से ₹2,25,564 आता है – ₹28,297 का फ़र्क; रजिस्टर ₹2,25,564 से चल रहा है।</div>'''}
 <div style='display:flex;justify-content:space-between;margin-top:30px'><div>पार्टी के हस्ताक्षर: ____________</div><div>For VANSHIDHAR PETROLEUM<br><br>Dharmendra Kumar Singh (Manager)</div></div>"""
-render(f"<html><head><meta charset=utf-8><style>{CSS} body{{font-size:10.5px}} td,th{{padding:3px 5px !important}}</style></head><body>{body}</body></html>","/tmp/ch/Moon_Singh_Khata_Shuru_se_20Dec2026.pdf")
+render(f"<html><head><meta charset=utf-8><style>{CSS} body{{font-size:10.5px}} td,th{{padding:3px 5px !important}}</style></head><body>{body}</body></html>","/tmp/ch/Moon_Singh_Khata_Shuru_se_21Dec2026.pdf")
 print(bal,reg)

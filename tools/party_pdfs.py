@@ -29,12 +29,12 @@ def make(kind,info):
         h1,h2,h3,lab='उधार ₹','जमा / वापस ₹','बाकी ₹',f'{info["name"]} से पंप को लेना है'
     else:
         h1,h2,h3,lab='पंप ने लिया / जमा ₹','लौटाया / तेल दिया ₹','बाकी ₹',f'पंप को {info["name"]} को देना है'
-    body=f"""{LH}<h2 style='text-align:center'>{info['name']} – खाता ({'उधार' if kind=='U' else 'पार्टी'}) – 20-12-2026 तक</h2>
+    body=f"""{LH}<h2 style='text-align:center'>{info['name']} – खाता ({'उधार' if kind=='U' else 'पार्टी'}) – 21-12-2026 तक</h2>
 <table><tr><th>तारीख</th><th class=l>विवरण</th><th>{h1}</th><th>{h2}</th><th>{h3}</th></tr>{t}</table>
 <table style='margin-top:10px'><tr class=tot><td class=l>{lab}</td><td>₹{f(abs(last))}</td></tr></table>
 <div style='display:flex;justify-content:space-between;margin-top:30px'><div>पार्टी के हस्ताक्षर: ____________</div><div>For VANSHIDHAR PETROLEUM<br><br>Dharmendra Kumar Singh (Manager)</div></div>"""
     fn=re.sub(r'[^A-Za-z0-9 ]','',info['name']).strip().replace(' ','_')
-    path=f"{out}/{'Udhar' if kind=='U' else 'Party'}_{fn}_20Dec2026.pdf"
+    path=f"{out}/{'Udhar' if kind=='U' else 'Party'}_{fn}_21Dec2026.pdf"
     render(f"<html><head><meta charset=utf-8><style>{CSS} body{{font-size:11px}} td,th{{padding:3px 5px !important}}</style></head><body>{body}</body></html>",path)
     summary.append((kind,info['name'],last))
 for k,i in CS.items(): make('U',i)
