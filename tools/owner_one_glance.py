@@ -30,6 +30,7 @@ for rr in range(5, 15):
 months = [[d.cell(rr, c).value for c in range(1, 9)] for rr in range(18, 23)]
 NS, NP, NST, NG = dv['Kul bikri (Sales)'], dv['Tel kharid (Purchase)'], dv['Ant ka stock (value)'], dv['Gross munafa']
 NE, NSF, NI, NOP = dv['Pump kharcha'], dv['Staff payment'], dv['Debit interest'], dv['Operating munafa / (ghata)']
+TRANS=1210302.58; NST+=TRANS; NG+=TRANS; NOP+=TRANS  # 21-Dec tanker raaste me (kharid keemat par stock me)
 NOD, NPD = dv['Malik ne liya (Owner debit)'], dv['Other party ko diya']
 # litres Aug-Dec
 dr = r['Daily Report']; nms = nhsd = 0
@@ -112,7 +113,7 @@ card=lambda t,v,c='': f"<div class=cd><div class=ct>{t}</div><div class='cv {c}'
 H=f"""<div class=hd><h1>वंशीधर पेट्रोलियम, HPCL पंसा – एक नज़र में पूरा हिसाब</h1><div>जुलाई 2020 से {UPTO} तक · मालिक: श्री अश्विनी कुमार सिंह · तैयार: धर्मेन्द्र कुमार सिंह (मैनेजर)</div></div>
 <div class=g4>{card('कुल बिक्री (6.5 साल)',L(TS))}{card('बिका तेल','%s L'%ind((OT[1] or 0)+(OT[2] or 0)+nms+nhsd))}{card('कुल मुनाफ़ा (Gross)',L(TG),'grn')}{card('खर्च + स्टाफ़ + ब्याज',L(TE+TSF+TI),'red')}</div>
 <div class=g4>{card('शुद्ध नतीजा (6.5 साल)',L(TN),cl(TN))}{card('अगस्त 2026 से मुनाफ़ा',L(NOP),cl(NOP))}{card('दूसरी पार्टियों को लौटाना',L(OPAY),'red')}{card('HPCL को देना',L(-HPCL) if HPCL<0 else L(HPCL),'red' if HPCL<0 else 'grn')}</div>
-<div class=box><b>सीधी बात:</b> 6.5 साल में पंप ने {L(TS)} का तेल बेचा और {L(TG)} कमाया। पर खर्च ({L(TE)}), स्टाफ़ ({L(TSF)}) और बैंक ब्याज ({L(TI)}) इससे ज़्यादा रहे, इसलिए कुल <b class=red>{L(TN)}</b> का घाटा है। अगस्त 2026 से नया हिसाब <b class=grn>{L(NOP)}</b> मुनाफ़े में है।</div>
+<div class=box><b>सीधी बात:</b> 6.5 साल में पंप ने {L(TS)} का तेल बेचा और {L(TG)} कमाया। पर खर्च ({L(TE)}), स्टाफ़ ({L(TSF)}) और बैंक ब्याज ({L(TI)}) इससे ज़्यादा रहे, इसलिए कुल <b class=red>{L(TN)}</b> का घाटा है। अगस्त 2026 से नया हिसाब <b class={cl(NOP)}>{L(NOP)}</b> {"मुनाफ़े" if NOP>=0 else "घाटे"} में है (21-Dec का रास्ते वाला टैंकर स्टॉक में गिनकर)।</div>
 <h2>पूरा हिसाब: कितना है, कितना लेना, कितना देना ({UPTO})</h2><table><tr><th class=l>भाग</th><th class=l>क्या-क्या</th><th>रकम</th></tr>
 <tr><td class=l><b>कितना है</b></td><td class=l>कैश {L(CASH)} + EDFS {L(EDFS)} + SBI CC में बचा {L(SBI)} + बेचने लायक तेल {ind(MSB+HSB)} L ({L(STKB)}) + रास्ते में टैंकर {L(TRANS)}</td><td class=grn><b>{L(HAI)}</b></td></tr>
 <tr><td class=l><b>कितना लेना है</b></td><td class=l>मालिक पर बाकी {L(OWNL)} + चालू उधार {L(CUR)} + डुआर्स {L(DOO)} + पुराना उधार 2021 {L(OLDU)}</td><td class=grn><b>{L(LENA)}</b></td></tr>
