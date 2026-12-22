@@ -37,7 +37,7 @@ OWN=T('मालिक की रिपोर्ट',SUB+' · श्री अ�
 <tr><td class=l>EDFS खाता 06174</td><td>₹48,743</td><td class=l></td></tr>
 <tr><td class=l>टैंक में पेट्रोल</td><td>10,017 L</td><td class=l>करीब ₹10.71 लाख (बिक्री रेट)</td></tr>
 <tr><td class=l>टैंक में डीज़ल</td><td>8,643 L</td><td class=l>करीब ₹8.83 लाख – 3 दिन का</td></tr></table>
-<div class=two><div><h2>3. पंप को किससे लेना है</h2><table><tr><th class=l>किससे</th><th>₹</th></tr>{tt}<tr class=t><td class=l>चालू उधार कुल</td><td>1,41,606</td></tr><tr><td class=l>पुराना उधार 2021</td><td>1,70,000</td></tr><tr><td class=l>डुआर्स – ब्रिज लेबर</td><td>3,44,247</td></tr></table></div>
+<div class=two><div><h2>3. पंप को किससे लेना है</h2><table><tr><th class=l>किससे</th><th>₹</th></tr>{tt}<tr class=t><td class=l>चालू उधार कुल</td><td>1,41,606</td></tr><tr><td class=l>पुराना उधार 2021</td><td>1,70,000</td></tr><tr><td class=l>डुआर्स – ब्रिज लेबर</td><td>76,637</td></tr></table></div>
 <div><h2>4. पंप को किसे देना है</h2><table><tr><th class=l>किसे</th><th>₹</th></tr><tr><td class=l>HPCL</td><td class=red>9,65,526</td></tr><tr><td class=l>डुआर्स – डीज़ल एडवांस</td><td>2,41,755</td></tr><tr><td class=l>रतनचंद मेहता</td><td>8,660</td></tr><tr><td class=l>SBI CC लोन (इस्तेमाल)</td><td>25,77,923</td></tr></table>
 <h2>5. पिछले 7 दिन</h2><table><tr><th class=l>तारीख</th><th>पेट्रोल L</th><th>डीज़ल L</th><th>बिक्री ₹</th></tr>{t7}</table></div></div>
 <h2 class=pb>6. अगस्त 2026 से आज तक</h2><table>
@@ -47,7 +47,7 @@ OWN=T('मालिक की रिपोर्ट',SUB+' · श्री अ�
 <h2>7. अब क्या करना है</h2><table>
 <tr><td class=l style=width:4%>1</td><td class=l>डीज़ल मशीन और ITPS चालू रखें – डीज़ल की बिक्री रुकनी नहीं चाहिए।</td></tr>
 <tr><td class=l>2</td><td class=l>SBI CC के ₹4.22 लाख अगले डीज़ल टैंकर (2–3 दिन में) के साथ HPCL को भेजें, तब तक ब्याज बचेगा।</td></tr>
-<tr><td class=l>3</td><td class=l>डुआर्स से ब्रिज लेबर का ₹3,44,247 मँगवाएँ।</td></tr>
+<tr><td class=l>3</td><td class=l>डुआर्स से ब्रिज लेबर का ₹76,637 मँगवाएँ।</td></tr>
 <tr><td class=l>4</td><td class=l>पप्पू सिंह का ₹1,500 किस खाते में आया, यह बताएँ। डीज़ल टैंक में पानी की जाँच करवाएँ।</td></tr>
 <tr><td class=l>5</td><td class=l>कल सुबह की हाथ की डिप भेजें, उसी से आज की असली क्लोज़िंग पक्की होगी।</td></tr></table>
 <div class=ft><span>स्रोत: रजिस्टर, DSR, SBI CC स्टेटमेंट, HPCL स्टेटमेंट · तैयार: धर्मेन्द्र कुमार सिंह</span><span>मालिक हस्ताक्षर: ______________</span></div>"""
