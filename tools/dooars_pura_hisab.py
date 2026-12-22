@@ -1,6 +1,6 @@
 exec(open('/home/claude/hr/hr.py').read().split('# ---------- DSR')[0])
 H=top('डुआर्स कंस्ट्रक्शन – पूरा हिसाब','रोड वर्क्स (डीज़ल) + ब्रिज वर्क्स (लेबर) · '+SUB,'22-12-2026')+"""
-<div class=kp><div class='k r'><div class=a>ब्रिज लेबर – डुआर्स से लेना</div><div class=b>₹76,637</div></div><div class='k y'><div class=a>डीज़ल – डुआर्स का एडवांस</div><div class=b>₹2,41,755</div></div><div class='k g'><div class=a>कुल: डुआर्स का पैसा पंप पर</div><div class=b>₹1,65,118</div></div></div>
+<div class=kp><div class='k r'><div class=a>ब्रिज लेबर – डुआर्स से लेना</div><div class=b>₹76,637</div></div><div class='k y'><div class=a>डीज़ल – डुआर्स का एडवांस</div><div class=b>₹2,41,755</div></div></div>
 <h2>1. रोड वर्क्स – डीज़ल खाता (दिसंबर 2026)</h2><table><tr><th class=l>तारीख</th><th class=l>विवरण</th><th>डीज़ल ₹</th><th>पेमेंट ₹</th><th>बाकी ₹</th></tr>
 <tr><td class=l>30-11</td><td class=l>NEFT ₹4,00,000 के बाद</td><td></td><td></td><td class=grn>एडवांस 2,07,730</td></tr>
 <tr><td class=l>02-12</td><td class=l>1,500 L</td><td>1,53,195</td><td></td><td>एडवांस 54,535</td></tr>
@@ -20,10 +20,9 @@ H=top('डुआर्स कंस्ट्रक्शन – पूरा ह
 <tr><td class=l>24-04 से 10-05</td><td class=l>राहुल सिंह (एडवांस)</td><td>36,000</td></tr><tr><td class=l>12-05-2026</td><td class=l>डुआर्स RTGS</td><td>1,98,000</td></tr><tr><td class=l>02-07-2026</td><td class=l>डुआर्स RTGS</td><td>1,48,500</td></tr><tr><td class=l>19-07-2026</td><td class=l>डुआर्स RTGS</td><td>1,98,000</td></tr><tr><td class=l>11-08-2026</td><td class=l>डुआर्स RTGS</td><td>1,98,000</td></tr><tr><td class=l>29-10-2026</td><td class=l>डुआर्स NEFT</td><td>1,48,500</td></tr>
 <tr class=t><td class=l colspan=2>कुल मिला</td><td>9,27,000</td></tr></table></div></div>
 <table style=margin-top:6px><tr><td class=l>कुल लेबर</td><td>₹10,03,637</td></tr><tr><td class=l>− मिला</td><td>₹9,27,000</td></tr><tr class=t><td class=l>ब्रिज लेबर – डुआर्स से लेना</td><td class=red>₹76,637</td></tr></table>
-<h2>3. दोनों काम मिलाकर</h2><table><tr><th class=l>खाता</th><th>डुआर्स से लेना ₹</th><th>डुआर्स का जमा ₹</th></tr>
-<tr><td class=l>ब्रिज वर्क्स (लेबर)</td><td>76,637</td><td></td></tr><tr><td class=l>रोड वर्क्स (डीज़ल एडवांस)</td><td></td><td>2,41,755</td></tr>
-<tr class=t><td class=l>कुल (नेट)</td><td></td><td class=grn>1,65,118 – डुआर्स का पंप पर</td></tr></table>
-<div class='box g'><b>सीधी बात:</b> अभी डुआर्स से कोई पैसा लेना नहीं है। डुआर्स का ₹1,65,118 पंप के पास एडवांस है, जो आगे के डीज़ल में कटेगा। अगर अगस्त–अक्टूबर में ब्रिज पर लेबर लगी हो, तो उसकी शीट जोड़नी होगी।</div>
+<h2>3. दोनों खाते अलग-अलग</h2><table><tr><th class=l>खाता</th><th>स्थिति</th></tr>
+<tr><td class=l>ब्रिज वर्क्स (लेबर)</td><td class=red>डुआर्स से लेना ₹76,637</td></tr><tr><td class=l>रोड वर्क्स (डीज़ल)</td><td class=grn>डुआर्स का एडवांस ₹2,41,755 – सिर्फ़ डीज़ल में कटेगा</td></tr></table>
+<div class=box><b>नोट:</b> दोनों खाते अलग रखे गए हैं – ब्रिज लेबर का बाकी डीज़ल के एडवांस में नहीं घटाया गया। ब्रिज लेबर के ₹76,637 डुआर्स से अलग मँगवाने हैं।</div>
 <div class=ft><span>स्रोत: रजिस्टर (Credit Sales), SBI CC स्टेटमेंट, ब्रिज वर्क्स समरी 31-Oct-2026 · तैयार: धर्मेन्द्र कुमार सिंह</span><span>हस्ताक्षर: ______________</span></div>"""
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
