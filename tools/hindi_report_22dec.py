@@ -2,7 +2,7 @@ exec(open('/home/claude/hr/hr.py').read().split('# ---------- DSR')[0])
 noz=[('MS-1','पेट्रोल',291047.99,291184.11,0,136.12,106.92,14554),('MS-2','पेट्रोल',245323.30,245323.30,0,0,106.92,0),('MS-3','पेट्रोल',1045609.27,1045609.27,0,0,106.92,0),('HSD-1','डीज़ल',483395.13,483540.20,0,145.07,102.13,14816),('HSD-2','डीज़ल',288812098,288812098,0,0,102.13,0),('HSD-3','डीज़ल',1556530.36,1556530.36,0,0,102.13,0)]
 nz=''.join(f"<tr><td class=l>{a}</td><td class=l>{b}</td><td>{ind(c,2)}</td><td>{ind(d,2)}</td><td>{e}</td><td><b>{ind(f,2)}</b></td><td>{g}</td><td>{ind(h)}</td></tr>" for a,b,c,d,e,f,g,h in noz)
 DSR=top('रोज़ की बिक्री रिपोर्ट (DSR)',SUB+' · मैनेजर: धर्मेन्द्र कुमार सिंह','22-12-2026<br>मंगलवार')+f"""
-<div class=kp><div class='k g'><div class=a>आज की कुल बिक्री</div><div class=b>₹29,370</div></div><div class=k><div class=a>पेट्रोल बिका</div><div class=b>136.12 L</div></div><div class=k><div class=a>डीज़ल बिका</div><div class=b>145.07 L</div></div><div class='k r'><div class=a>पैसे का मिलान</div><div class=b>₹1,207 कम</div></div></div>
+<div class=kp><div class='k g'><div class=a>आज की कुल बिक्री</div><div class=b>₹29,370</div></div><div class=k><div class=a>पेट्रोल बिका</div><div class=b>136.12 L</div></div><div class=k><div class=a>डीज़ल बिका</div><div class=b>145.07 L</div></div><div class='k g'><div class=a>पैसे का मिलान</div><div class=b>सिर्फ़ ₹7 कम</div></div></div>
 <h2>1. मीटर रीडिंग</h2><table><tr><th class=l style=width:9%>नोज़ल</th><th class=l style=width:9%>तेल</th><th>सुबह मीटर</th><th>शाम मीटर</th><th style=width:8%>टेस्टिंग L</th><th>बिक्री (L)</th><th style=width:8%>रेट ₹</th><th>रकम ₹</th></tr>{nz}
 <tr class=t><td class=l colspan=5>कुल पेट्रोल (₹106.92) + डीज़ल (₹102.13)</td><td>281.19</td><td></td><td>29,370</td></tr></table>
 <h2>2. टैंक का स्टॉक और टैंकर</h2><table><tr><th class=l>तेल</th><th>ओपनिंग (L)</th><th>टैंकर (इनवॉइस)</th><th>टैंकर (डिप से उतरा)</th><th>आज बिका (L)</th><th>शाम किताब से (L)</th></tr>
@@ -11,10 +11,10 @@ DSR=top('रोज़ की बिक्री रिपोर्ट (DSR)',SUB
 <div class=box><b>टैंकर 9027354470:</b> उतरने से पहले MS 77.5 cm / HSD 14.5 cm, बाद में MS 114.8 cm / HSD 77.0 cm। दोनों में इनवॉइस से थोड़ा ज़्यादा उतरा। डेंसिटी भी ठीक है (MS +0.4, HSD −0.7)। ओपनिंग = टैंकर से पहले की डिप + सुबह की बिक्री (MS 70 L, HSD 4.90 L)।</div>
 <div class=two><div><h2>3. पैसा कहाँ से आया</h2><table><tr><th class=l>तरीका</th><th>रकम ₹</th></tr>
 <tr><td class=l>नकद (कैश)</td><td>10,094</td></tr><tr><td class=l>HP Pay (बिक्री)</td><td>6,091</td></tr><tr><td class=l>Google Pay</td><td>7,274</td></tr><tr><td class=l>उधार – राजन सिंह बिहरा</td><td>5,904</td></tr>
-<tr class=t><td class=l>बिक्री का कुल पैसा</td><td>28,163</td></tr><tr><td class=l>कुल बिक्री</td><td>29,370</td></tr><tr><td class=l>फ़र्क</td><td class=red>₹1,207 कम</td></tr></table></div>
+<tr class=t><td class=l>बिक्री का कुल पैसा</td><td>29,363</td></tr><tr><td class=l>कुल बिक्री</td><td>29,370</td></tr><tr><td class=l>फ़र्क</td><td class=grn>₹7 कम (ठीक)</td></tr></table></div>
 <div><h2>4. बिक्री से अलग पैसा</h2><table><tr><th class=l>विवरण</th><th>₹</th></tr>
-<tr><td class=l>विनोद चौधरी – पुराना उधार वापस (HP Pay)</td><td>1,200</td></tr><tr><td class=l>मिंटू खान – धर्मेन्द्र के PhonePe पर (स्टाफ़ पेमेंट)</td><td>5,000</td></tr><tr><td class=l>रतनचंद मेहता को लौटाया (पुराने कैश से)</td><td>51,190</td></tr></table></div></div>
-<div class='box r'><b>₹1,207 कम:</b> DSR में ₹7 कम लिखा है, पर HP Pay में विनोद चौधरी का पुराना ₹1,200 भी है, जो आज की बिक्री नहीं है। इसलिए असल में ₹1,207 कम है। कोई उधार लिखना छूटा हो तो बताइए।</div>
+<tr><td class=l>विनोद चौधरी – पुराना उधार वापस (HP Pay, बिक्री से अलग)</td><td>1,200</td></tr><tr><td class=l>मिंटू खान – धर्मेन्द्र के PhonePe पर (स्टाफ़ पेमेंट)</td><td>5,000</td></tr><tr><td class=l>रतनचंद मेहता को लौटाया (पुराने कैश से)</td><td>51,190</td></tr></table></div></div>
+<div class='box g'><b>मिलान ठीक:</b> बिक्री का पैसा सिर्फ़ ₹7 कम है। विनोद चौधरी का ₹1,200 (HP Pay) बिक्री से अलग है, कुल HP Pay ₹7,291 आया।</div>
 <h2>5. कैश का हिसाब</h2><table><tr><td class=l>कल रात गल्ले में</td><td>51,930</td></tr><tr><td class=l>− रतनचंद मेहता को दिया</td><td>51,190</td></tr><tr><td class=l>+ आज की बिक्री का कैश</td><td>10,094</td></tr><tr><td class=l>हिसाब से होना चाहिए</td><td>10,834</td></tr><tr class=t><td class=l>रात को गिना हुआ कैश</td><td>₹10,000</td></tr><tr><td class=l>फ़र्क</td><td class=red>₹834 कम</td></tr></table>
 <div class=ft><span>मैनेजर हस्ताक्षर: ______________</span><span>मालिक हस्ताक्षर: ______________</span></div>"""
 d7=[('16-12',493.69,2784.02,337117),('17-12',399.45,2541.42,302264),('18-12',515.50,1970.11,256324),('19-12',403.66,3285.33,378690),('20-12',300.19,1928.99,229104),('21-12',221.47,927.26,118381),('22-12',136.12,145.07,29370)]
@@ -48,7 +48,7 @@ OWN=T('मालिक की रिपोर्ट',SUB+' · श्री अ�
 <tr><td class=l style=width:4%>1</td><td class=l>डीज़ल मशीन और ITPS चालू रखें – डीज़ल की बिक्री रुकनी नहीं चाहिए।</td></tr>
 <tr><td class=l>2</td><td class=l>SBI CC के ₹4.22 लाख अगले डीज़ल टैंकर (2–3 दिन में) के साथ HPCL को भेजें, तब तक ब्याज बचेगा।</td></tr>
 <tr><td class=l>3</td><td class=l>डुआर्स से ब्रिज लेबर का ₹3,44,247 मँगवाएँ।</td></tr>
-<tr><td class=l>4</td><td class=l>₹1,207 बिक्री में कम और गल्ले में ₹834 कम – दोनों जाँचें। पप्पू सिंह का ₹1,500 भी। डीज़ल टैंक में पानी की जाँच करवाएँ।</td></tr>
+<tr><td class=l>4</td><td class=l>गल्ले में ₹834 कम है – जाँचें। पप्पू सिंह का ₹1,500 भी। डीज़ल टैंक में पानी की जाँच करवाएँ।</td></tr>
 <tr><td class=l>5</td><td class=l>कल सुबह की हाथ की डिप भेजें, उसी से आज की असली क्लोज़िंग पक्की होगी।</td></tr></table>
 <div class=ft><span>स्रोत: रजिस्टर, DSR, SBI CC स्टेटमेंट, HPCL स्टेटमेंट · तैयार: धर्मेन्द्र कुमार सिंह</span><span>मालिक हस्ताक्षर: ______________</span></div>"""
 from playwright.sync_api import sync_playwright
