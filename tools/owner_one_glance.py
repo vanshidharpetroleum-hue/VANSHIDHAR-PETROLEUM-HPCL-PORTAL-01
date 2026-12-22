@@ -30,7 +30,7 @@ for rr in range(5, 15):
 months = [[d.cell(rr, c).value for c in range(1, 9)] for rr in range(18, 23)]
 NS, NP, NST, NG = dv['Kul bikri (Sales)'], dv['Tel kharid (Purchase)'], dv['Ant ka stock (value)'], dv['Gross munafa']
 NE, NSF, NI, NOP = dv['Pump kharcha'], dv['Staff payment'], dv['Debit interest'], dv['Operating munafa / (ghata)']
-TRANS=1210302.58; NST+=TRANS; NG+=TRANS; NOP+=TRANS  # 21-Dec tanker raaste me (kharid keemat par stock me)
+TRANS=0  # 22-Dec tanker stock me aa gaya
 NOD, NPD = dv['Malik ne liya (Owner debit)'], dv['Other party ko diya']
 # litres Aug-Dec
 dr = r['Daily Report']; nms = nhsd = 0
@@ -105,19 +105,19 @@ import subprocess
 yl=''.join(f"<tr><td class=l>{y[0]}{' (अप्रैल–जुलाई)' if y[0]=='2026-27' else (' (जुलाई से)' if y[0]=='2020-21' else '')}</td><td>{L(y[3])}</td><td class={cl(y[5])}>{L(y[5])}</td><td>{L(y[6]+y[7])}</td><td>{L(y[8])}</td><td class={cl(y[9])}><b>{L(y[9])}</b></td></tr>" for y in oyrs)
 yl+=f"<tr><td class=l>2026-27 (अगस्त–{UPTO[:2]} दिसंबर)</td><td>{L(NS)}</td><td class={cl(NG)}>{L(NG)}</td><td>{L(NE+NSF)}</td><td>{L(NI)}</td><td class={cl(NOP)}><b>{L(NOP)}</b></td></tr>"
 yl+=f"<tr class=tot><td class=l>कुल (जुलाई 2020 से)</td><td>{L(TS)}</td><td>{L(TG)}</td><td>{L(TE+TSF)}</td><td>{L(TI)}</td><td class={cl(TN)}>{L(TN)}</td></tr>"
-OPAY=3182191-5000+58850; CASH=51930; EDFS=48743; TRANS=1210302.58
+OPAY=3182191-5000+8660; CASH=10834; EDFS=48743; BRIDGE=76637
 MSB,HSB=max(MSL-1150,0),max(HSL-1200,0); STKB=MSB*106.92+HSB*102.13; CCU=3000000-SBI
 OWNL=OWN_NET if OWN_NET>0 else -OWN_NET
-HAI=CASH+EDFS+SBI+STKB+TRANS; LENA=OWNL+CUR+OLDU+(DOO if DOO>0 else 0); DENA=OPAY+(-HPCL if HPCL<0 else 0)+CCU+(-DOO if DOO<0 else 0)
+HAI=CASH+EDFS+SBI+STKB+TRANS; LENA=OWNL+CUR+OLDU+BRIDGE+(DOO if DOO>0 else 0); DENA=OPAY+(-HPCL if HPCL<0 else 0)+CCU+(-DOO if DOO<0 else 0)
 card=lambda t,v,c='': f"<div class=cd><div class=ct>{t}</div><div class='cv {c}'>{v}</div></div>"
 H=f"""<div class=hd><h1>वंशीधर पेट्रोलियम, HPCL पंसा – एक नज़र में पूरा हिसाब</h1><div>जुलाई 2020 से {UPTO} तक · मालिक: श्री अश्विनी कुमार सिंह · तैयार: धर्मेन्द्र कुमार सिंह (मैनेजर)</div></div>
 <div class=g4>{card('कुल बिक्री (6.5 साल)',L(TS))}{card('बिका तेल','%s L'%ind((OT[1] or 0)+(OT[2] or 0)+nms+nhsd))}{card('कुल मुनाफ़ा (Gross)',L(TG),'grn')}{card('खर्च + स्टाफ़ + ब्याज',L(TE+TSF+TI),'red')}</div>
 <div class=g4>{card('शुद्ध नतीजा (6.5 साल)',L(TN),cl(TN))}{card('अगस्त 2026 से मुनाफ़ा',L(NOP),cl(NOP))}{card('दूसरी पार्टियों को लौटाना',L(OPAY),'red')}{card('HPCL को देना',L(-HPCL) if HPCL<0 else L(HPCL),'red' if HPCL<0 else 'grn')}</div>
-<div class=box><b>सीधी बात:</b> 6.5 साल में पंप ने {L(TS)} का तेल बेचा और {L(TG)} कमाया। पर खर्च ({L(TE)}), स्टाफ़ ({L(TSF)}) और बैंक ब्याज ({L(TI)}) इससे ज़्यादा रहे, इसलिए कुल <b class=red>{L(TN)}</b> का घाटा है। अगस्त 2026 से नया हिसाब <b class={cl(NOP)}>{L(NOP)}</b> {"मुनाफ़े" if NOP>=0 else "घाटे"} में है (21-Dec का रास्ते वाला टैंकर स्टॉक में गिनकर)।</div>
+<div class=box><b>सीधी बात:</b> 6.5 साल में पंप ने {L(TS)} का तेल बेचा और {L(TG)} कमाया। पर खर्च ({L(TE)}), स्टाफ़ ({L(TSF)}) और बैंक ब्याज ({L(TI)}) इससे ज़्यादा रहे, इसलिए कुल <b class=red>{L(TN)}</b> का घाटा है। अगस्त 2026 से नया हिसाब <b class={cl(NOP)}>{L(NOP)}</b> {"मुनाफ़े" if NOP>=0 else "घाटे"} में है।</div>
 <h2>पूरा हिसाब: कितना है, कितना लेना, कितना देना ({UPTO})</h2><table><tr><th class=l>भाग</th><th class=l>क्या-क्या</th><th>रकम</th></tr>
-<tr><td class=l><b>कितना है</b></td><td class=l>कैश {L(CASH)} + EDFS {L(EDFS)} + SBI CC में बचा {L(SBI)} + बेचने लायक तेल {ind(MSB+HSB)} L ({L(STKB)}) + रास्ते में टैंकर {L(TRANS)}</td><td class=grn><b>{L(HAI)}</b></td></tr>
-<tr><td class=l><b>कितना लेना है</b></td><td class=l>मालिक पर बाकी {L(OWNL)} + चालू उधार {L(CUR)} + डुआर्स {L(DOO)} + पुराना उधार 2021 {L(OLDU)}</td><td class=grn><b>{L(LENA)}</b></td></tr>
-<tr><td class=l><b>कितना देना है</b></td><td class=l>दूसरी पार्टियाँ {L(OPAY)} + HPCL {L(-HPCL) if HPCL<0 else '₹0'} + SBI CC लोन (इस्तेमाल हुआ) {L(CCU)}</td><td class=red><b>{L(DENA)}</b></td></tr>
+<tr><td class=l><b>कितना है</b></td><td class=l>कैश {L(CASH)} + EDFS {L(EDFS)} + SBI CC में बचा {L(SBI)} + बेचने लायक तेल {ind(MSB+HSB)} L ({L(STKB)})</td><td class=grn><b>{L(HAI)}</b></td></tr>
+<tr><td class=l><b>कितना लेना है</b></td><td class=l>मालिक पर बाकी {L(OWNL)} + चालू उधार {L(CUR)} + डुआर्स ब्रिज लेबर {L(BRIDGE)} + पुराना उधार 2021 {L(OLDU)}</td><td class=grn><b>{L(LENA)}</b></td></tr>
+<tr><td class=l><b>कितना देना है</b></td><td class=l>दूसरी पार्टियाँ {L(OPAY)} + HPCL {L(-HPCL) if HPCL<0 else '₹0'} + SBI CC लोन (इस्तेमाल हुआ) {L(CCU)} + डुआर्स डीज़ल एडवांस {L(-DOO) if DOO<0 else '₹0'}</td><td class=red><b>{L(DENA)}</b></td></tr>
 <tr class=tot><td class=l colspan=2>पंप की असली स्थिति (है + लेना − देना)</td><td class={cl(HAI+LENA-DENA)}><b>{L(HAI+LENA-DENA)}</b></td></tr></table>
 <h2>1. साल-दर-साल</h2><table><tr><th class=l>साल</th><th>बिक्री</th><th>मुनाफ़ा (Gross)</th><th>खर्च + स्टाफ़</th><th>ब्याज</th><th>शुद्ध</th></tr>{yl}</table>
 <div style='display:flex;gap:10px'><div style='flex:1'>
@@ -125,10 +125,10 @@ H=f"""<div class=hd><h1>वंशीधर पेट्रोलियम, HPCL 
 <tr><td class=l>दूसरी पार्टियाँ (उपेन्द्र, चंदन, छोटू, गुड्डू आदि 13)</td><td class=red>{L(OPAY)}</td></tr>
 <tr><td class=l>HPCL (HP Pay घटाकर)</td><td class=red>{L(-HPCL) if HPCL<0 else '0'}</td></tr>
 <tr><td class=l>SBI CC लोन (₹30 लाख में से इस्तेमाल)</td><td class=red>{L(CCU)}</td></tr>
-<tr><td class=l>रतनचंद मेहता (दूसरी पार्टियों में शामिल)</td><td class=red>₹58,850</td></tr></table></div><div style='flex:1'>
+<tr><td class=l>डुआर्स – डीज़ल एडवांस</td><td class=red>{L(-DOO) if DOO<0 else '₹0'}</td></tr><tr><td class=l>रतनचंद मेहता (दूसरी पार्टियों में शामिल)</td><td class=red>₹8,660</td></tr></table></div><div style='flex:1'>
 <h2>3. पंप को किससे कितना लेना है</h2><table><tr><th class=l>किससे</th><th>रकम</th></tr>
 <tr><td class=l>मालिक पर बाकी (2020 से कुल)</td><td class=grn>{L(OWN_NET) if OWN_NET>0 else L(-OWN_NET)}</td></tr>
-<tr><td class=l>उधार – चालू ग्राहक</td><td class=grn>{L(CUR)}</td></tr><tr><td class=l>डुआर्स कंस्ट्रक्शन</td><td class=grn>{L(DOO)}</td></tr>
+<tr><td class=l>उधार – चालू ग्राहक</td><td class=grn>{L(CUR)}</td></tr><tr><td class=l>डुआर्स – ब्रिज लेबर</td><td class=grn>{L(BRIDGE)}</td></tr>
 <tr><td class=l>पुराना उधार (2021)</td><td class=grn>{L(OLDU)}</td></tr>
 <tr><td class=l>दूसरी पार्टियाँ</td><td class=grn>₹0</td></tr></table></div></div>
 <h2>4. आज पंप के पास क्या है ({UPTO})</h2><table><tr><th class=l>चीज़</th><th>रकम / लीटर</th><th class=l>नोट</th></tr>
@@ -136,9 +136,9 @@ H=f"""<div class=hd><h1>वंशीधर पेट्रोलियम, HPCL 
 <tr><td class=l>डीज़ल स्टॉक</td><td>{HSL:,.0f} L</td><td class=l>आज शाम, किताब से</td></tr>
 <tr><td class=l>स्टॉक की कीमत (बेचने के रेट पर)</td><td>{L(MSL*106.92+HSL*102.13)}</td><td class=l>टैंक का न्यूनतम छोड़कर {L(STKB)}</td></tr>
 <tr><td class=l>SBI CC में बचा (रजिस्टर)</td><td>{L(SBI)}</td><td class=l>आज का UPI और कैश जमा मिलाकर</td></tr>
-<tr><td class=l>हाथ में कैश</td><td>{L(CASH)}</td><td class=l>सिर्फ़ आज का कैश; पुराना ₹1,31,150 रतनचंद मेहता के ज़रिए SBI CC में गया</td></tr>
+<tr><td class=l>हाथ में कैश</td><td>{L(CASH)}</td><td class=l>22-Dec रात गिना हुआ</td></tr>
 <tr><td class=l>पुराना EDFS खाता</td><td>{L(EDFS)}</td><td class=l>CC में ट्रांसफ़र करना है</td></tr></table>
-<div class="box warn"><b>ज़रूरी:</b> (1) 21-Dec का टैंकर (MS 4,000 + HSD 8,000 L, ₹12.10 लाख) रास्ते में है – "कितना है" में खरीद कीमत पर जोड़ा है। (2) HPCL को ₹9.73 लाख देना है – रोज़ की बिक्री से भेजें। (3) डुआर्स से ₹1.58 लाख लेना है। (4) रतनचंद मेहता को ₹58,850 लौटाना है।</div>
+<div class="box warn"><b>ज़रूरी:</b> (1) 22-Dec का टैंकर उतर गया – स्टॉक पेट्रोल 10,017 L, डीज़ल 8,643 L। (2) HPCL को ₹9.66 लाख देना है – SBI CC के ₹4.22 लाख अगले टैंकर के साथ भेजें। (3) डुआर्स से ब्रिज लेबर ₹76,637 मँगवाएँ; डीज़ल का ₹2.42 लाख एडवांस अलग है। (4) रतनचंद मेहता को ₹8,660 लौटाना है।</div>
 <div class=ft><span>स्रोत: HPCL Reports (2020–जुलाई 2026) + रजिस्टर (अगस्त 2026 से) · {UPTO}</span><span>मैनेजर: ________ &nbsp; मालिक: ________</span></div>"""
 EXTRA=".g4{display:flex;gap:6px;margin:6px 0}.cd{flex:1;border:1px solid #ccd;border-radius:6px;padding:6px}.ct{font-size:10px;color:#555}.cv{font-size:16px;font-weight:700}"
 html=f"<html><head><meta charset=utf-8><style>{CSS}{EXTRA} body{{font-size:10.5px}} td,th{{padding:2px 5px !important}} h2{{margin:7px 0 3px !important;font-size:13px}}</style></head><body>{H}</body></html>"
