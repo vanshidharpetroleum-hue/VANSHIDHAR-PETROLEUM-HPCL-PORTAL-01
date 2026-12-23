@@ -30,13 +30,13 @@ b=f"""<div style='border-bottom:4px solid #c8102e;padding-bottom:8px;display:fle
 <div style='font-size:11px;color:#333'>Pansa, Haidarnagar, Distt. Palamu, Jharkhand · Mob: 6200656931 · Email: vanshidharpetroleum@gmail.com</div></div>
 <div style='text-align:right;font-size:11px;color:#333'>Prop.: Ashwini Kumar Singh</div></div>
 <div style='border-bottom:1px solid #0b3a7e;margin-top:2px'></div>
-<div style='display:flex;justify-content:space-between;margin:10px 0;font-size:12px'><div><b>To,</b><br>M/s Dooars Construction Company<br><br><b>Subject:</b> Diesel (HSD) supply bill – 23 December 2026 (by tanker)</div><div style='text-align:right'><b>Ref. No.:</b> 2066<br><b>Bill Date:</b> 23-12-2026</div></div>
+<div style='text-align:center;margin:6px 0 2px'><span style='font-size:15px;font-weight:800;color:#0b3a7e;border:2px solid #0b3a7e;padding:2px 18px;letter-spacing:2px'>INVOICE / BILL</span></div><div style='display:flex;justify-content:space-between;margin:4px 0;font-size:11px'><div><b>To,</b><br>M/s Dooars Construction Company<br><br><b>Subject:</b> Diesel (HSD) supply bill – 23 December 2026 (by tanker)</div><div style='text-align:right'><b>Invoice No.:</b> VP/2026-27/2066<br><b>Invoice Date:</b> 23-12-2026<br><b>Supply:</b> HSD in buyer's tanker</div></div>
 <p style='font-size:12px'>Dear Sir,<br>Please find below the details of High Speed Diesel (HSD) supplied to your company on 23-12-2026 (taken in your diesel tanker) from our HPCL retail outlet. Kindly arrange the payment / adjust against your advance.</p>
 <h2 style="margin-top:4px">1. Supply details</h2>{t}
 <div class=box>Amount in words: <b>Rupees One Lakh Two Thousand One Hundred Thirty Only</b> (1,000 L HSD × ₹102.13)</div>
-<h2>2. Account statement – December 2026 (Debit / Credit / Balance)</h2>{acc}
+<h2 style='margin-top:4px'>2. Account statement – December 2026 (Debit / Credit / Balance)</h2>{acc}
 <div class=box><b>Summary:</b> December me kul diesel (Debit) ₹8,68,105 · kul payment (Credit) ₹8,00,000 · Dooars ka advance ab ₹1,39,625 Cr (pump ke paas jama).</div>
 
 <p style='font-size:10px;margin-top:4px'>Kindly verify and acknowledge. For any discrepancy, please contact us within 7 days.</p>
 <div class=ft style="margin-top:8px"><span>Receiver's signature: ____________</span><span>For VANSHIDHAR PETROLEUM<br>Dharmendra Kumar Singh (Manager)</span></div><div style="position:fixed;bottom:0;left:0;right:0;border-top:3px solid #0b3a7e;text-align:center;font-size:10px;color:#555;padding-top:4px">Petrol · Diesel · Lubricants &nbsp;|&nbsp; Pansa, Haidarnagar, Palamu &nbsp;|&nbsp; 6200656931</div>"""
-render(f"<html><head><meta charset=utf-8><style>{CSS} body{{font-size:9.5px}} p{{margin:4px 0}} td,th{{padding:1px 4px !important}} .box{{padding:4px 8px !important;margin:4px 0 !important}} h2{{margin:8px 0 4px !important}}</style></head><body>{b}</body></html>","/tmp/ch/Dooars_Construction_Bill_23Dec2026_Ref2066.pdf")
+render(f"<html><head><meta charset=utf-8><style>{CSS} body{{font-size:9.5px}} p{{margin:4px 0}} td,th{{padding:0px 4px !important;line-height:1.15}} .box{{padding:4px 8px !important;margin:4px 0 !important}} h2{{margin:8px 0 4px !important}}</style></head><body>{b}</body></html>","/tmp/ch/Dooars_Construction_Invoice_23Dec2026_No2066.pdf")
