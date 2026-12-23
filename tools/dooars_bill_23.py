@@ -3,7 +3,9 @@ exec(open('/home/claude/scripts/balance_lists.py').read().split('# ---------- Ot
 rows=[("23-12-2026","10:12:21","Bill 302660","1","HSD (Diesel)",250,102.13),
 ("23-12-2026","10:30:24","Bill 302667","1","HSD (Diesel)",250,102.13),
 ("23-12-2026","10:40:33","Bill 302684","1","HSD (Diesel)",250,102.13),
-("23-12-2026","10:49:42","Bill 302688","1","HSD (Diesel)",250,102.13)]
+("23-12-2026","10:49:42","Bill 302688","1","HSD (Diesel)",250,102.13),
+("23-12-2026","14:45:20","Bill 302764","1","HSD (Diesel)",250,102.13),
+("23-12-2026","14:53:23","Bill 302765","1","HSD (Diesel)",250,102.13)]
 t="<table><tr><th>#</th><th class=l>Date</th><th class=l>Time</th><th class=l>Receipt / Invoice No.</th><th>Nozzle</th><th class=l>Product</th><th>Qty (L)</th><th>Rate (₹/L)</th><th>Amount (₹)</th></tr>"
 q=a=0
 for i,(d,tm,no,nz,pr,l,r) in enumerate(rows,1):
@@ -33,12 +35,12 @@ b=f"""<div style='border-bottom:4px solid #c8102e;padding-bottom:8px;display:fle
 <div style='text-align:center;margin:6px 0 2px'><span style='font-size:15px;font-weight:800;color:#0b3a7e;border:2px solid #0b3a7e;padding:2px 18px;letter-spacing:2px'>INVOICE / BILL</span></div><div style='display:flex;justify-content:space-between;margin:4px 0;font-size:11px'><div><b>To,</b><br>M/s Dooars Construction Company<br><br><b>Subject:</b> Diesel (HSD) supply bill – 23 December 2026 (by tanker)</div><div style='text-align:right'><b>Invoice No.:</b> VP/2026-27/2066<br><b>Invoice Date:</b> 23-12-2026<br><b>Supply:</b> HSD in buyer's tanker</div></div>
 <p style='font-size:12px'>Dear Sir,<br>Please find below the details of High Speed Diesel (HSD) supplied to your company on 23-12-2026 (taken in your diesel tanker) from our HPCL retail outlet. Kindly arrange the payment / adjust against your advance.</p>
 <h2 style="margin-top:4px">1. Supply details</h2>{t}
-<div class=box>Amount in words: <b>Rupees One Lakh Two Thousand One Hundred Thirty Only</b> (1,000 L HSD × ₹102.13)</div>
+<div class=box>Amount in words: <b>Rupees One Lakh Fifty Three Thousand One Hundred Ninety Five Only</b> (1,500 L HSD × ₹102.13)</div>
 <h2 style='margin-top:8px'>2. Summary – Road Works (July 2025 se 23-12-2026 tak)</h2>
 <table><tr><th class=l>Particulars</th><th>Amount (₹)</th></tr>
-<tr><td class=l>Total HSD (Diesel) liya – 1,12,171 L (aaj ke 1,000 L sahit)</td><td>1,08,18,291.11</td></tr>
+<tr><td class=l>Total HSD (Diesel) liya – 1,12,671 L (aaj ke 1,500 L sahit)</td><td>1,08,69,356.11</td></tr>
 <tr><td class=l>Total payment Dooars Construction ne diya (NEFT/RTGS)</td><td>1,09,57,963.00</td></tr>
-<tr class=tot><td class=l>Balance – Advance with Vanshidhar Petroleum</td><td>₹1,39,671.89 Cr</td></tr></table>
+<tr class=tot><td class=l>Balance – Advance with Vanshidhar Petroleum</td><td>₹88,606.89 Cr</td></tr></table>
 <p style='font-size:10px;margin-top:4px'>Kindly verify and acknowledge. For any discrepancy, please contact us within 7 days.</p>
 <div class=ft style="margin-top:8px"><span>Receiver's signature: ____________</span><span>For VANSHIDHAR PETROLEUM<br>Dharmendra Kumar Singh (Manager)</span></div><div style="position:fixed;bottom:0;left:0;right:0;border-top:3px solid #0b3a7e;text-align:center;font-size:10px;color:#555;padding-top:4px">Petrol · Diesel · Lubricants &nbsp;|&nbsp; Pansa, Haidarnagar, Palamu &nbsp;|&nbsp; 6200656931</div>"""
 render(f"<html><head><meta charset=utf-8><style>{CSS} body{{font-size:9.5px}} p{{margin:4px 0}} td,th{{padding:0px 4px !important;line-height:1.15}} .box{{padding:4px 8px !important;margin:4px 0 !important}} h2{{margin:8px 0 4px !important}}</style></head><body>{b}</body></html>","/tmp/ch/Dooars_Construction_Invoice_23Dec2026_No2066.pdf")
