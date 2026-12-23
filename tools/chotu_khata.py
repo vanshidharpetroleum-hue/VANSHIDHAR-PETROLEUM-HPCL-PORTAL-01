@@ -1,0 +1,15 @@
+exec(open('/home/claude/hr/hr.py').read().split('# ---------- DSR')[0])
+rows=[('01-08-2026','शुरुआती बाकी (ब्याज 3% महीना)',375000,0,375000),('08-09-2026','कैश दिया (हाथ से)',0,25000,350000),('14-09-2026','ब्याज 3% (14-09 से 14-10)',10000,0,360000),('03-10-2026','कैश दिया (हाथ से)',0,110000,250000),('14-10-2026','ब्याज 3% (14-10 से 14-11)',7500,0,257500),('11-11-2026','बाइक पेट्रोल (ब्याज में से कटा, 11-Nov DSR)',0,1050,256450),('14-11-2026','ब्याज 3% (14-11 से 14-12)',7500,0,263950),('19-11-2026','₹20,000 दिए (निरंजन प्रजापति वाले पैसे से)',0,20000,243950),('19-11-2026','₹20,000 दिए (उस दिन की बिक्री के कैश से)',0,20000,223950),('21-10-2026','छोटू सिंह ने अश्विनी कुमार सिंह (मालिक) को दिए',100000,0,323950),('23-12-2026','उस ₹1,00,000 में से लौटाए',0,72000,251950)]
+t=''.join(f"<tr><td class=l>{a}</td><td class=l>{b}</td><td>{ind(c) if c else ''}</td><td>{ind(d) if d else ''}</td><td><b>{ind(e)}</b></td></tr>" for a,b,c,d,e in rows)
+H=top('छोटू सिंह – खाता (ब्याज वाला)','दूसरी पार्टी खाता · '+SUB,'23-12-2026')+f"""
+<div class=kp><div class=k><div class=a>1-Aug का बाकी</div><div class=b>₹3,75,000</div></div><div class=k><div class=a>ब्याज जुड़ा</div><div class=b>₹25,000</div></div><div class='k g'><div class=a>छोटू सिंह को दिया</div><div class=b>₹2,48,050</div></div><div class='k r'><div class=a>देना बाकी</div><div class=b>₹2,51,950</div></div></div>
+<h2>1. पूरा खाता (1-Aug-2026 से आज तक)</h2><table><tr><th class=l style=width:14%>तारीख</th><th class=l>विवरण</th><th>जुड़ा (ब्याज/बाकी) ₹</th><th>दिया ₹</th><th>बाकी ₹</th></tr>{t}
+<tr class=t><td class=l colspan=2>कुल</td><td>5,00,000</td><td>2,48,050</td><td>2,51,950</td></tr></table>
+
+<h2>2. सारांश</h2><table><tr><td class=l>1-Aug-2026 का बाकी</td><td>₹3,75,000</td></tr><tr><td class=l>+ ब्याज (सितंबर ₹10,000 + अक्टूबर ₹7,500 + नवंबर ₹7,500)</td><td>₹25,000</td></tr><tr><td class=l>− कैश दिया (₹25,000 + ₹1,10,000 + ₹20,000 + ₹20,000)</td><td>₹1,75,000</td></tr><tr><td class=l>− बाइक पेट्रोल</td><td>₹1,050</td></tr><tr><td class=l>= पंप का खाता</td><td>₹2,23,950</td></tr><tr><td class=l>+ 21-Oct: मालिक (अश्विनी सिंह) को दिए ₹1,00,000 − लौटाए ₹72,000</td><td>₹28,000</td></tr><tr class=t><td class=l>छोटू सिंह को कुल देना बाकी</td><td class=red>₹2,51,950</td></tr></table>
+<div class=box><b>ध्यान दें:</b> 14-12-2026 से 14-01-2027 का ब्याज अभी चढ़ा नहीं है। 3% के हिसाब से यह करीब <b>₹6,719</b> (₹2,23,950 पर) – अगर ₹28,000 पर भी ब्याज लगता है तो ₹7,559। तय रकम बताएँ, तो चढ़ा दूँगा।</div>
+<div class=box style='background:#f3f7fc;border-left-color:#1673c4'><b>दूसरे छोटू सिंह (पंसा):</b> 10-Nov को ₹250 दिए, 11-Nov को ₹250 वापस आए – खाता ₹0, बंद। यह ब्याज वाले छोटू सिंह से अलग हैं।</div>
+<div class=ft><span>स्रोत: रजिस्टर – Party Credit Accounts · तैयार: धर्मेन्द्र कुमार सिंह</span><span>हस्ताक्षर: ______________</span></div>"""
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page();pg.set_content(f"<html><head><meta charset=utf-8><style>{CSS}</style></head><body>{H}</body></html>");pg.pdf(path='/home/claude/hr/Chotu_Singh_Khata_23Dec2026.pdf',format='A4',print_background=True);b.close()
