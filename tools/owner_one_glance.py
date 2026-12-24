@@ -105,7 +105,7 @@ import subprocess
 yl=''.join(f"<tr><td class=l>{y[0]}{' (अप्रैल–जुलाई)' if y[0]=='2026-27' else (' (जुलाई से)' if y[0]=='2020-21' else '')}</td><td>{L(y[3])}</td><td class={cl(y[5])}>{L(y[5])}</td><td>{L(y[6]+y[7])}</td><td>{L(y[8])}</td><td class={cl(y[9])}><b>{L(y[9])}</b></td></tr>" for y in oyrs)
 yl+=f"<tr><td class=l>2026-27 (अगस्त–{UPTO[:2]} दिसंबर)</td><td>{L(NS)}</td><td class={cl(NG)}>{L(NG)}</td><td>{L(NE+NSF)}</td><td>{L(NI)}</td><td class={cl(NOP)}><b>{L(NOP)}</b></td></tr>"
 yl+=f"<tr class=tot><td class=l>कुल (जुलाई 2020 से)</td><td>{L(TS)}</td><td>{L(TG)}</td><td>{L(TE+TSF)}</td><td>{L(TI)}</td><td class={cl(TN)}>{L(TN)}</td></tr>"
-OPAY=3182191-5000+8660; CASH=10834; EDFS=48743; BRIDGE=76637
+OPAY=3182191-5000+8660+28000-500; CASH=39040; EDFS=48743; BRIDGE=76637
 MSB,HSB=max(MSL-1150,0),max(HSL-1200,0); STKB=MSB*106.92+HSB*102.13; CCU=3000000-SBI
 OWNL=OWN_NET if OWN_NET>0 else -OWN_NET
 HAI=CASH+EDFS+SBI+STKB+TRANS; LENA=OWNL+CUR+OLDU+BRIDGE+(DOO if DOO>0 else 0); DENA=OPAY+(-HPCL if HPCL<0 else 0)+CCU+(-DOO if DOO<0 else 0)
@@ -138,7 +138,7 @@ H=f"""<div class=hd><h1>वंशीधर पेट्रोलियम, HPCL 
 <tr><td class=l>SBI CC में बचा (रजिस्टर)</td><td>{L(SBI)}</td><td class=l>आज का UPI और कैश जमा मिलाकर</td></tr>
 <tr><td class=l>हाथ में कैश</td><td>{L(CASH)}</td><td class=l>22-Dec रात गिना हुआ</td></tr>
 <tr><td class=l>पुराना EDFS खाता</td><td>{L(EDFS)}</td><td class=l>CC में ट्रांसफ़र करना है</td></tr></table>
-<div class="box warn"><b>ज़रूरी:</b> (1) 22-Dec का टैंकर उतर गया – स्टॉक पेट्रोल 10,017 L, डीज़ल 8,643 L। (2) HPCL को ₹9.66 लाख देना है – SBI CC के ₹4.22 लाख अगले टैंकर के साथ भेजें। (3) डुआर्स से ब्रिज लेबर ₹76,637 मँगवाएँ; डीज़ल का ₹2.42 लाख एडवांस अलग है। (4) रतनचंद मेहता को ₹8,660 लौटाना है।</div>
+<div class="box warn"><b>ज़रूरी:</b> (1) SBI CC, SBI 06174 और HPCL – तीनों बैंक/HPCL स्टेटमेंट से पूरा मिलान (24-Dec)। (2) HPCL को ₹9.19 लाख + ₹3 लाख एडवांस देकर डीज़ल टैंकर मँगवाएँ – डीज़ल सिर्फ़ ~2 दिन का। (3) डुआर्स से लेना: रोड ₹13,570 + ब्रिज लेबर ₹76,637। (4) छोटू सिंह ₹2,51,950 और रतनचंद मेहता ₹8,660 लौटाना है।</div>
 <div class=ft><span>स्रोत: HPCL Reports (2020–जुलाई 2026) + रजिस्टर (अगस्त 2026 से) · {UPTO}</span><span>मैनेजर: ________ &nbsp; मालिक: ________</span></div>"""
 EXTRA=".g4{display:flex;gap:6px;margin:6px 0}.cd{flex:1;border:1px solid #ccd;border-radius:6px;padding:6px}.ct{font-size:10px;color:#555}.cv{font-size:16px;font-weight:700}"
 html=f"<html><head><meta charset=utf-8><style>{CSS}{EXTRA} body{{font-size:10.5px}} td,th{{padding:2px 5px !important}} h2{{margin:7px 0 3px !important;font-size:13px}}</style></head><body>{H}</body></html>"
