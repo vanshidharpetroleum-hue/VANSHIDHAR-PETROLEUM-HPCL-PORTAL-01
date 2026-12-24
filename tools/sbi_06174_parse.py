@@ -2,11 +2,16 @@ import subprocess,re,glob,datetime,openpyxl
 from openpyxl.styles import Font,PatternFill,Alignment
 D=re.compile(r'^\s*(\d{1,2} [A-Z][a-z]{2} \d{4})\s+(\d{1,2} [A-Z][a-z]{2} \d{4})\s+(.*)$')
 num=re.compile(r'-?[\d,]+\.\d{2}')
-tx=[];meta={}
+tx=[];meta={};seen=set()
 for f in glob.glob('/mnt/user-data/uploads/*Account_Statement_YB17981*.pdf'):
     t=subprocess.run(['pdftotext','-layout',f,'-'],capture_output=True,text=True).stdout
-    ob=float(re.search(r'Opening Balance as on [^:]*:\s*(-?[\d,.]+)',t).group(1).replace(',',''))
+    if '39935706174' not in t: continue
     per=re.search(r'from (\d+ \w+ \d{4}) to (\d+ \w+ \d{4})',t).groups()
+    if per in seen: continue
+    seen.add(per)
+    mo=re.search(r'Opening Balance as on [^:]*:\s*(-?[\d,.]+)',t)
+    if not mo: continue
+    ob=float(mo.group(1).replace(',',''))
     cur=None;prev=ob;rows=[]
     for line in t.splitlines():
         m=D.match(line)
@@ -55,8 +60,8 @@ s.append(['Jaanch: har mahine ki closing = agle mahine ki opening?'])
 for i,(d,v) in enumerate(L[:-1]):
     nx=L[i+1][1][0];df=round(nx-v[1],2)
     if abs(df)>1:s.append([d.strftime('%b-%Y'),'Closing',v[1],'Agla opening',nx,f'Farak {df:,.2f} – bank statement me entry chhooti (mahine ke aakhri din ki) ya statement nahi mila'])
-s.append([]);s.append(['Note: Jan-2025 se Apr-2025 aur Jan-2026 se ab tak ke statement abhi nahi mile.'])
-wb.save('/home/claude/sbi/SBI_06174_Statement_Jan2024_to_Dec2025.xlsx')
+s.append([]);s.append(['Note: Oct-2026 aur Nov-2026 me koi transaction nahi (bank: no transactions).'])
+wb.save('/home/claude/sbi/SBI_06174_Statement_Jan2024_to_24Dec2026.xlsx')
 for k,(o,dbt,cr,cl,n) in sorted(mm.items()):print(k,n,round(dbt),round(cr),cl)
 # check closing vs next opening
 print(sorted((datetime.datetime.strptime(p[0],'%d %b %Y'),v) for p,v in meta.items())[-1])
