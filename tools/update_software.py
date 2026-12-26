@@ -46,7 +46,7 @@ while d0.isoformat() <= UPTO:
     if w is not None: days.append((d0.isoformat(), w))
     d0 += datetime.timedelta(days=1)
 V = lambda w, c: conv(w[c].value)
-N = lambda w, c: (w[c].value or 0)
+N = lambda w, c: (w[c].value if isinstance(w[c].value,(int,float)) else 0)
 
 # DSR roz ka paisa
 t = next(x for x in LG if x['title'].startswith('DSR roz'))
