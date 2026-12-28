@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>वंशीधर पेट्रोलियम – डैशबोर्ड</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Orbitron:wght@600;800&display=swap');
+:root{--hp:#0b3c8c;--hp2:#1456c4;--red:#e3262f;--bg:#0e1420;--card:#172033;--line:#26324a;--tx:#e8eefc;--mut:#8b9abb;--ms:#ff4d5a;--hsd:#2fb36a;--gold:#ffc83d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:'Noto Sans Devanagari',system-ui,sans-serif}
+.canopy{background:linear-gradient(180deg,var(--hp2),var(--hp));border-bottom:6px solid var(--red);padding:14px 18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5;box-shadow:0 6px 20px #0008}
+.logo{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 18px 'Orbitron';color:var(--red);border:3px solid var(--red)}
+.canopy h1{margin:0;font-size:19px;letter-spacing:.3px}.canopy small{color:#cfe0ff}
+.asof{margin-left:auto;background:#0006;padding:6px 10px;border-radius:8px;font-size:12px;text-align:right}
+main{max-width:1180px;margin:auto;padding:16px;display:grid;gap:16px}
+.row{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 10px;font-size:14px;color:var(--mut);font-weight:600}
+.disp{background:#05080f;border:3px solid #33415f;border-radius:12px;padding:12px}
+.lbl{font-size:11px;color:var(--mut);display:flex;justify-content:space-between}
+.led{font:800 30px 'Orbitron',monospace;color:var(--gold);text-shadow:0 0 10px #ffc83d66;letter-spacing:1px;text-align:right;background:#0b0f18;border-radius:6px;padding:4px 8px;margin:4px 0 8px}
+.led.s{font-size:20px;color:#7ef7b0;text-shadow:0 0 8px #7ef7b055}
+.k{font:800 24px 'Orbitron';margin:2px 0}.k.r{color:var(--ms)}.k.g{color:var(--hsd)}.k.b{color:#7fb2ff}
+.sub{font-size:12px;color:var(--mut)}
+.tank{display:flex;gap:18px;justify-content:center}
+.cyl{width:110px;text-align:center}.cylbox{height:170px;border:3px solid #4a5a7a;border-radius:16px 16px 10px 10px;position:relative;overflow:hidden;background:#0b0f18}
+.fill{position:absolute;bottom:0;left:0;right:0;transition:height 1.2s}
+.fill:after{content:'';position:absolute;top:-6px;left:0;right:0;height:12px;border-radius:50%;background:inherit;filter:brightness(1.3)}
+.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.tabs button{background:#0b0f18;border:1px solid var(--line);color:var(--tx);border-radius:20px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}.tabs button.on{background:var(--hp2);border-color:var(--hp2)}
+svg text{fill:var(--mut);font-size:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:6px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
+.bar{height:6px;background:#0b0f18;border-radius:4px;margin-top:3px}.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.tip{position:fixed;pointer-events:none;background:#000d;border:1px solid var(--gold);padding:6px 9px;border-radius:8px;font-size:12px;display:none;z-index:9}
+footer{text-align:center;color:var(--mut);font-size:11px;padding:10px}
+</style></head><body>
+<div class="canopy"><div class="logo">HP</div><div><h1>वंशीधर पेट्रोलियम · HPCL पंसा</h1><small>पलामू, झारखंड · रोज़ का डैशबोर्ड</small></div><div class="asof" id="asof"></div></div>
+<main>
+<div class="row">
+ <div class="card"><h3>⛽ आज की बिक्री (डिस्पेंसर)</h3><div class="disp">
+  <div class="lbl"><span>राशि ₹</span><span id="dd"></span></div><div class="led" id="tRs"></div>
+  <div class="lbl"><span>पेट्रोल (MS) लीटर</span><span>डीज़ल (HSD) लीटर</span></div>
+  <div style="display:flex;gap:8px"><div class="led s" style="flex:1;color:#ff8c95" id="tMs"></div><div class="led s" style="flex:1" id="tHsd"></div></div></div></div>
+ <div class="card"><h3>📅 इस महीने</h3><div class="k b" id="mRs"></div><div class="sub" id="mL"></div><div class="sub" id="mC" style="margin-top:6px"></div><div class="sub" id="mCmp" style="margin-top:6px"></div></div>
+ <div class="card"><h3>🏦 HPCL का बाकी</h3><div class="k r" id="hp"></div><div class="sub">पंप को HPCL को देना है</div><h3 style="margin-top:14px">💳 SBI CC में बचा</h3><div class="k g" id="sbi"></div><div class="sub">₹30 लाख लिमिट में से</div></div>
+</div>
+<div class="row">
+ <div class="card"><h3>🛢️ टैंक स्टॉक (किताबी) – <span id="sd"></span></h3><div class="tank">
+  <div class="cyl"><div class="cylbox"><div class="fill" id="fMs" style="background:var(--ms)"></div></div><b>पेट्रोल</b><div class="k r" style="font-size:16px" id="sMs"></div><div class="sub" id="vMs"></div></div>
+  <div class="cyl"><div class="cylbox"><div class="fill" id="fHsd" style="background:var(--hsd)"></div></div><b>डीज़ल</b><div class="k g" style="font-size:16px" id="sHsd"></div><div class="sub" id="vHsd"></div></div>
+ </div><div class="sub" style="text-align:center;margin-top:6px">टैंक की ऊँचाई 20,000 L पैमाने पर · असली क्लोज़िंग अगली सुबह की डिप से</div></div>
+ <div class="card" style="grid-column:span 2;min-width:0"><h3>📈 रोज़ की बिक्री (₹)</h3><div class="tabs" id="rng"></div><div id="ch"></div></div>
+</div>
+<div class="row">
+ <div class="card" style="grid-column:span 2;min-width:0"><h3>📊 महीनेवार बिक्री और कमीशन</h3><div id="mch"></div></div>
+ <div class="card"><h3>🧾 उधार – किससे लेना है</h3><div class="sub" id="udT"></div><table id="ud"></table><h3 style="margin-top:12px">🔁 एडवांस – किसको देना है</h3><table id="adv"></table></div>
+</div>
+</main><footer>रजिस्टर (अगस्त 2026 से) से अपने आप बनता है · हर दिन नया डेटा जुड़ता जाता है</footer><div class="tip" id="tip"></div>
+<script>
+const D=/*DATA*/null;
+const f=n=>Math.round(n).toLocaleString('en-IN'),$=i=>document.getElementById(i);
+const MN=['जन','फ़र','मार्च','अप्रै','मई','जून','जुल','अग','सित','अक्टू','नव','दिस'];
+const dt=s=>{const[y,m,d]=s.split('-');return `${+d} ${MN[m-1]}`};
+const L=D.days[D.days.length-1];$('asof').innerHTML=`अपडेट<br><b>${dt(L[0])} ${L[0].slice(0,4)}</b>`;
+$('dd').textContent=dt(L[0]);
+function roll(el,v,dec){let t0=null;const st=ts=>{t0=t0||ts;const p=Math.min(1,(ts-t0)/1100);el.textContent=dec?(v*p).toFixed(2):f(v*p);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+roll($('tRs'),L[3]);roll($('tMs'),L[1],1);roll($('tHsd'),L[2],1);
+const mk=L[0].slice(0,7),M=D.mon[mk];$('mRs').textContent='₹'+f(M[2]);$('mL').textContent=`पेट्रोल ${f(M[0])} L · डीज़ल ${f(M[1])} L`;$('mC').textContent=`डीलर कमीशन ≈ ₹${f(M[3])}`;
+const ks=Object.keys(D.mon).sort(),pk=ks[ks.indexOf(mk)-1];if(pk){const dd=+L[0].slice(8),pd=D.days.filter(x=>x[0].startsWith(pk)&&+x[0].slice(8)<=dd).reduce((a,x)=>a+x[3],0);if(pd){const c=(M[2]-pd)/pd*100;$('mCmp').innerHTML=`पिछले महीने इसी तारीख़ तक से <b style="color:${c>=0?'var(--hsd)':'var(--ms)'}">${c>=0?'▲':'▼'} ${Math.abs(c).toFixed(1)}%</b>`}}
+$('hp').textContent='₹'+f(D.hpcl);$('sbi').textContent='₹'+f(D.sbi);
+const S=D.stock;$('sd').textContent=S.date;$('sMs').textContent=f(S.ms)+' L';$('sHsd').textContent=f(S.hsd)+' L';$('vMs').textContent='₹'+f(S.msv);$('vHsd').textContent='₹'+f(S.hsdv);
+setTimeout(()=>{$('fMs').style.height=Math.min(100,S.ms/200)+'%';$('fHsd').style.height=Math.min(100,S.hsd/200)+'%'},100);
+const tip=$('tip');function tipOn(e,h){tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(innerWidth-190,e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px'}document.addEventListener('scroll',()=>tip.style.display='none');
+function bars(el,data,lab,tt,stack){const W=Math.max(320,el.clientWidth||600),H=210,p=40,n=data.length,mx=Math.max(...data.map(d=>d.v))*1.1||1,bw=(W-p-8)/n;
+let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;for(let i=0;i<=4;i++){const y=H-22-(H-34)*i/4;s+=`<line x1="${p}" x2="${W}" y1="${y}" y2="${y}" stroke="#26324a"/><text x="${p-4}" y="${y+3}" text-anchor="end">${mx>=1e5?(mx*i/4/1e5).toFixed(1)+'L':f(mx*i/4/1000)+'k'}</text>`}
+data.forEach((d,i)=>{const x=p+i*bw+bw*.15,w=bw*.7,h=(H-34)*d.v/mx,hs=stack?(H-34)*d.s/mx:0;s+=`<g data-i="${i}"><rect x="${x}" y="${H-22-h}" width="${w}" height="${h}" rx="2" fill="${stack?'#2fb36a':'url(#g)'}"/>`+(stack?`<rect x="${x}" y="${H-22-hs}" width="${w}" height="${hs}" rx="2" fill="#ff4d5a"/>`:'')+`<rect x="${p+i*bw}" y="0" width="${bw}" height="${H}" fill="transparent"/></g>`;if(n<=16||i%Math.ceil(n/12)==0)s+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle">${lab(d)}</text>`});
+s+=`<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffc83d"/><stop offset="1" stop-color="#e3262f"/></linearGradient></defs></svg>`;el.innerHTML=s;
+el.querySelectorAll('g[data-i]').forEach(g=>{g.onmousemove=g.ontouchstart=e=>tipOn(e.touches?e.touches[0]:e,tt(data[+g.dataset.i]));g.onmouseleave=()=>tip.style.display='none'})}
+const R=[['7 दिन',7],['30 दिन',30],['इस महीने',0],['सब',9999]];let cur=30;
+function draw(){const ds=cur===0?D.days.filter(x=>x[0].startsWith(mk)):D.days.slice(-cur);bars($('ch'),ds.map(x=>({d:x[0],v:x[3],ms:x[1],h:x[2]})),d=>dt(d.d).split(' ')[0],d=>`<b>${dt(d.d)}</b><br>₹${f(d.v)}<br>पेट्रोल ${d.ms.toFixed(1)} L · डीज़ल ${d.h.toFixed(1)} L`)}
+$('rng').innerHTML=R.map(r=>`<button data-n="${r[1]}" class="${r[1]==cur?'on':''}">${r[0]}</button>`).join('');$('rng').onclick=e=>{if(!e.target.dataset.n)return;cur=+e.target.dataset.n;[...$('rng').children].forEach(b=>b.classList.toggle('on',b===e.target));draw()};
+function drawM(){const md=ks.map(k=>{const m=D.mon[k],ms=D.days.filter(x=>x[0].startsWith(k)).reduce((a,x)=>a+x[1],0);return{k,v:m[2],s:m[2]*m[0]/(m[0]+m[1]||1),c:m[3],ms:m[0],h:m[1]}});
+bars($('mch'),md,d=>MN[+d.k.slice(5)-1],d=>`<b>${MN[+d.k.slice(5)-1]} ${d.k.slice(0,4)}</b><br>बिक्री ₹${f(d.v)}<br>पेट्रोल ${f(d.ms)} L · डीज़ल ${f(d.h)} L<br>कमीशन ₹${f(d.c)}`,1);
+$('mch').insertAdjacentHTML('beforeend','<div class="sub"><span style="color:var(--ms)">■</span> पेट्रोल हिस्सा &nbsp; <span style="color:var(--hsd)">■</span> डीज़ल हिस्सा (लीटर अनुपात से)</div>')}
+draw();drawM();addEventListener('resize',()=>{draw();drawM()});
+const mxu=D.ud[0]?D.ud[0][1]:1;$('udT').textContent=`कुल ₹${f(D.ud.reduce((a,x)=>a+x[1],0))} · ${D.ud.length} लोग`;
+$('ud').innerHTML=D.ud.slice(0,12).map(x=>`<tr><td>${x[0]}<div class="bar"><i style="width:${x[1]/mxu*100}%"></i></div></td><td>₹${f(x[1])}</td></tr>`).join('');
+$('adv').innerHTML=D.adv.map(x=>`<tr><td>${x[0]}</td><td style="color:var(--hsd)">₹${f(x[1])}</td></tr>`).join('');
+</script></body></html>
