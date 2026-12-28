@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>वंशीधर पेट्रोलियम – डैशबोर्ड</title>
+<meta name="claude:search" content="Petrol pump daily sales dashboard in Hindi with a fuel dispenser style digital counter, tank stock gauges, daily and monthly sales charts and lists of credit balances. Dark forecourt theme with blue canopy header.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Orbitron:wght@600;800&display=swap');
 :root{--hp:#0b3c8c;--hp2:#1456c4;--red:#e3262f;--bg:#0e1420;--card:#172033;--line:#26324a;--tx:#e8eefc;--mut:#8b9abb;--ms:#ff4d5a;--hsd:#2fb36a;--gold:#ffc83d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:'Noto Sans Devanagari',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}@media (prefers-reduced-motion:reduce){*{transition:none!important}}body{margin:0;background:var(--bg);color:var(--tx);font-family:'Noto Sans Devanagari',system-ui,sans-serif}
 .canopy{background:linear-gradient(180deg,var(--hp2),var(--hp));border-bottom:6px solid var(--red);padding:14px 18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5;box-shadow:0 6px 20px #0008}
 .logo{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 18px 'Orbitron';color:var(--red);border:3px solid var(--red)}
 .canopy h1{margin:0;font-size:19px;letter-spacing:.3px}.canopy small{color:#cfe0ff}
@@ -33,23 +34,23 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:10px}
 <div class="canopy"><div class="logo">HP</div><div><h1>वंशीधर पेट्रोलियम · HPCL पंसा</h1><small>पलामू, झारखंड · रोज़ का डैशबोर्ड</small></div><div class="asof" id="asof"></div></div>
 <main>
 <div class="row">
- <div class="card"><h3>⛽ आज की बिक्री (डिस्पेंसर)</h3><div class="disp">
+ <div class="card"><h3>आज की बिक्री (डिस्पेंसर)</h3><div class="disp">
   <div class="lbl"><span>राशि ₹</span><span id="dd"></span></div><div class="led" id="tRs"></div>
   <div class="lbl"><span>पेट्रोल (MS) लीटर</span><span>डीज़ल (HSD) लीटर</span></div>
   <div style="display:flex;gap:8px"><div class="led s" style="flex:1;color:#ff8c95" id="tMs"></div><div class="led s" style="flex:1" id="tHsd"></div></div></div></div>
- <div class="card"><h3>📅 इस महीने</h3><div class="k b" id="mRs"></div><div class="sub" id="mL"></div><div class="sub" id="mC" style="margin-top:6px"></div><div class="sub" id="mCmp" style="margin-top:6px"></div></div>
- <div class="card"><h3>🏦 HPCL का बाकी</h3><div class="k r" id="hp"></div><div class="sub">पंप को HPCL को देना है</div><h3 style="margin-top:14px">💳 SBI CC में बचा</h3><div class="k g" id="sbi"></div><div class="sub">₹30 लाख लिमिट में से</div></div>
+ <div class="card"><h3>इस महीने</h3><div class="k b" id="mRs"></div><div class="sub" id="mL"></div><div class="sub" id="mC" style="margin-top:6px"></div><div class="sub" id="mCmp" style="margin-top:6px"></div></div>
+ <div class="card"><h3>HPCL का बाकी</h3><div class="k r" id="hp"></div><div class="sub">पंप को HPCL को देना है</div><h3 style="margin-top:14px">SBI CC में बचा</h3><div class="k g" id="sbi"></div><div class="sub">₹30 लाख लिमिट में से</div></div>
 </div>
 <div class="row">
- <div class="card"><h3>🛢️ टैंक स्टॉक (किताबी) – <span id="sd"></span></h3><div class="tank">
+ <div class="card"><h3>टैंक स्टॉक (किताबी) – <span id="sd"></span></h3><div class="tank">
   <div class="cyl"><div class="cylbox"><div class="fill" id="fMs" style="background:var(--ms)"></div></div><b>पेट्रोल</b><div class="k r" style="font-size:16px" id="sMs"></div><div class="sub" id="vMs"></div></div>
   <div class="cyl"><div class="cylbox"><div class="fill" id="fHsd" style="background:var(--hsd)"></div></div><b>डीज़ल</b><div class="k g" style="font-size:16px" id="sHsd"></div><div class="sub" id="vHsd"></div></div>
  </div><div class="sub" style="text-align:center;margin-top:6px">टैंक की ऊँचाई 20,000 L पैमाने पर · असली क्लोज़िंग अगली सुबह की डिप से</div></div>
- <div class="card" style="grid-column:span 2;min-width:0"><h3>📈 रोज़ की बिक्री (₹)</h3><div class="tabs" id="rng"></div><div id="ch"></div></div>
+ <div class="card" style="grid-column:span 2;min-width:0"><h3>रोज़ की बिक्री (₹)</h3><div class="tabs" id="rng"></div><div id="ch"></div></div>
 </div>
 <div class="row">
- <div class="card" style="grid-column:span 2;min-width:0"><h3>📊 महीनेवार बिक्री और कमीशन</h3><div id="mch"></div></div>
- <div class="card"><h3>🧾 उधार – किससे लेना है</h3><div class="sub" id="udT"></div><table id="ud"></table><h3 style="margin-top:12px">🔁 एडवांस – किसको देना है</h3><table id="adv"></table></div>
+ <div class="card" style="grid-column:span 2;min-width:0"><h3>महीनेवार बिक्री और कमीशन</h3><div id="mch"></div></div>
+ <div class="card"><h3>उधार – किससे लेना है</h3><div class="sub" id="udT"></div><table id="ud"></table><h3 style="margin-top:12px">एडवांस – किसको देना है</h3><table id="adv"></table></div>
 </div>
 </main><footer>रजिस्टर (अगस्त 2026 से) से अपने आप बनता है · हर दिन नया डेटा जुड़ता जाता है</footer><div class="tip" id="tip"></div>
 <script>
