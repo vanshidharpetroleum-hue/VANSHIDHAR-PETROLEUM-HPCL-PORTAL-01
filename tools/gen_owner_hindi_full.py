@@ -143,7 +143,7 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <tr><td class=l>टंकी में डीज़ल (HSD)</td><td>{HSL:,.2f} L</td><td class=l>किताब के हिसाब से (17-Dec को आया टैंकर HSD 8,000 L अभी नहीं जुड़ा; टैंकर के बाद असली 8,926 L, 242 L कम)</td></tr>
 <tr><td class=l>स्टॉक की क़ीमत (लागत पर)</td><td>₹{ind(NST)}</td><td class=l>टंकी में पड़ा तेल</td></tr>
 <tr><td class=l>SBI CC खाते में बचा पैसा</td><td>₹{ind(SBI)}</td><td class=l>₹30 लाख की लिमिट में से। 16-Dec को बैंक स्टेटमेंट से मिलान हुआ (तब ₹454 बचा था) + 16-Dec का UPI ₹76,792 (कल बैंक में आएगा)।</td></tr>
-<tr><td class=l>HPCL के पास जमा</td><td>₹{ind(HPCL)}</td><td class=l>अगला टैंकर लेने के लिए HPCL में बचा पैसा</td></tr>
+<tr><td class=l>HPCL का बाकी</td><td>₹{ind(abs(HPCL))}</td><td class=l>{'पंप को HPCL को देना है (टैंकर का बाकी पैसा)' if HPCL<0 else 'अगला टैंकर लेने के लिए HPCL में बचा पैसा'}</td></tr>
 <tr><td class=l>उधार लेना है (ग्राहक)</td><td>₹{ind(CUR+DOO)}</td><td class=l>चालू उधार ₹{ind(CUR)} + Dooars ₹{ind(DOO)}; पुराना (2021) ₹{ind(OLDU)} अलग</td></tr>
 <tr><td class=l>दूसरी पार्टी को लौटाना है</td><td>₹{ind(PAY)}</td><td class=l>{len(pay)} पार्टी से पैसा लिया हुआ है</td></tr>
 </table>
@@ -191,7 +191,7 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <tr class=tot><td></td><td class=l>सब मिलाकर लेना</td><td></td><td></td><td></td><td>{ind(CUR+DOO+OLDU)}</td></tr></table>
 
 <h2>8. ज़रूरी बातें और सुझाव</h2>
-<div class="box bad"><b>1. टैंकर:</b> 13-Dec और 16-Dec को दो टैंकर आए (हर एक ₹12,10,303)। HPCL को अभी ~₹6.07 लाख देना है – रोज़ की बिक्री का पैसा HPCL भेजें।</div>
+<div class="box bad"><b>1. टैंकर:</b> 13-Dec और 16-Dec को दो टैंकर आए (हर एक ₹12,10,303)। HPCL का बाकी ~₹{abs(HPCL)/1e5:.2f} लाख देना है – रोज़ की बिक्री का पैसा HPCL भेजें।</div>
 <div class="box warn"><b>2. ब्याज सबसे बड़ा नुक़सान:</b> शुरू से अब तक {L(TI)} सिर्फ़ ब्याज में गया। HPCL का उधार और CC का इस्तेमाल कम करने से सीधा फ़ायदा होगा।</div>
 <div class="box warn"><b>3. उधार वसूली:</b> ग्राहकों से {L(CUR+DOO+OLDU)} लेना है, जिसमें ₹1.70 लाख 2021 से पड़ा है।</div>
 <div class="box warn"><b>4. मिलान बाक़ी:</b> डीज़ल खरीद में ₹23.25 लाख का पुराना फ़र्क़, ब्याज में ₹16.74 लाख का फ़र्क़ – इनका बैंक/HPCL स्टेटमेंट से मिलान करना है।</div>
