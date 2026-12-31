@@ -142,7 +142,7 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <tr><td class=l>टंकी में पेट्रोल (MS)</td><td>{MSL:,.2f} L</td><td class=l>किताब के हिसाब से (17-Dec को आया टैंकर MS 4,000 L अभी नहीं जुड़ा; टैंकर के बाद असली 7,610 L)</td></tr>
 <tr><td class=l>टंकी में डीज़ल (HSD)</td><td>{HSL:,.2f} L</td><td class=l>किताब के हिसाब से (17-Dec को आया टैंकर HSD 8,000 L अभी नहीं जुड़ा; टैंकर के बाद असली 8,926 L, 242 L कम)</td></tr>
 <tr><td class=l>स्टॉक की क़ीमत (लागत पर)</td><td>₹{ind(NST)}</td><td class=l>टंकी में पड़ा तेल</td></tr>
-<tr><td class=l>SBI CC खाते में बचा पैसा</td><td>₹{ind(SBI)}</td><td class=l>₹30 लाख की लिमिट में से। 28-Dec तक बैंक स्टेटमेंट से मिलान + 28-Dec का Google Pay ₹48,774 जोड़ा।</td></tr>
+<tr><td class=l>SBI CC खाते में बचा पैसा</td><td>₹{ind(SBI)}</td><td class=l>₹30 लाख की लिमिट में से। 28-Dec तक बैंक स्टेटमेंट से मिलान; 29–31 Dec का UPI रजिस्टर से जोड़ा।</td></tr>
 <tr><td class=l>HPCL का बाकी</td><td>₹{ind(abs(HPCL))}</td><td class=l>{'पंप को HPCL को देना है (टैंकर का बाकी पैसा)' if HPCL<0 else 'अगला टैंकर लेने के लिए HPCL में बचा पैसा'}</td></tr>
 <tr><td class=l>उधार लेना है (ग्राहक)</td><td>₹{ind(CUR+DOO)}</td><td class=l>चालू उधार ₹{ind(CUR)} + Dooars ₹{ind(DOO)}; पुराना (2021) ₹{ind(OLDU)} अलग</td></tr>
 <tr><td class=l>दूसरी पार्टी को लौटाना है</td><td>₹{ind(PAY)}</td><td class=l>{len(pay)} पार्टी से पैसा लिया हुआ है</td></tr>
@@ -152,7 +152,7 @@ H = f"""<div class=hd><h1>वंशीधर पेट्रोलियम – 
 <table><tr><th class=l>बात</th><th>रक़म</th><th class=l>मतलब</th></tr>
 <tr><td class=l>लोन मिला</td><td>₹30,00,000</td><td class=l>24-08-2026 को SBI हैदरनगर से, खाता 45496939063, ब्याज 9.95% सालाना</td></tr>
 <tr><td class=l>अभी इस्तेमाल हो रहा (बैंक का बकाया)</td><td class=red>₹{ind(3000000-SBI)}</td><td class=l>रजिस्टर/बैंक के हिसाब से</td></tr>
-<tr><td class=l>खाते में बचा (और निकाल सकते हैं)</td><td class=grn>₹{ind(SBI)}</td><td class=l>28-Dec तक (आज का GPay सहित)</td></tr>
+<tr><td class=l>खाते में बचा (और निकाल सकते हैं)</td><td class=grn>₹{ind(SBI)}</td><td class=l>31-Dec तक (UPI सहित)</td></tr>
 <tr><td class=l>पहले दिन का इस्तेमाल</td><td>₹18,31,865</td><td class=l>HPCL को ₹9,00,000 (RTGS) + EDFS खाते में ₹9,00,000 + CGTMSE ₹17,705 + प्रोसेसिंग चार्ज ₹14,160</td></tr>
 <tr><td class=l>लोन पर ब्याज अब तक</td><td>₹{ind(3992+13424+16565+21834)}</td><td class=l>अगस्त ₹3,992 + सितंबर ₹13,424+₹16,565 + अक्टूबर ₹21,834; नवंबर (~₹20,907) अभी जुड़ना बाक़ी</td></tr></table>
 <div class="box warn">यह लोन पंप का है, मालिक का पैसा नहीं। रोज़ की ऑनलाइन (UPI) बिक्री इसी खाते में आती है और HPCL टैंकर का पेमेंट इसी से जाता है। हर महीने ~₹20,000 ब्याज लगता है – CC में जितना ज़्यादा पैसा पड़ा रहेगा, ब्याज उतना कम।</div>
