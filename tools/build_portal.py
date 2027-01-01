@@ -9,13 +9,15 @@ else:
     subprocess.run(['soffice','-env:UserInstallation=file://'+os.path.join(tmp,'p'),'--headless','--convert-to','xlsx','--outdir',tmp,os.path.join(ROOT,REGN)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     path=os.path.join(tmp,REGN)
 wb=openpyxl.load_workbook(path,read_only=True,data_only=True)
+def _d(v):
+    return datetime.datetime(1899,12,30)+datetime.timedelta(days=int(v)) if isinstance(v,(int,float)) and 40000<v<60000 else v
 def cv(v):
     if v is None: return ''
     if isinstance(v,datetime.datetime): return v.strftime('%Y-%m-%d')
     if isinstance(v,float): return round(v,2)
     return v
 def grab(sn):
-    rows=[[cv(c) for c in r] for r in wb[sn].iter_rows(values_only=True)]
+    rows=[[cv(_d(c) if i==0 else c) for i,c in enumerate(r)] for r in wb[sn].iter_rows(values_only=True)]
     rows=[r for r in rows if any(x!='' for x in r)]
     w=max((max([i+1 for i,x in enumerate(r) if x!=''] or [0]) for r in rows),default=0)
     return [ (r+['']*w)[:w] for r in rows]
@@ -35,6 +37,7 @@ else:
 # last data date from Fuel Stock Ledger
 last=None
 for r in wb['Fuel Stock Ledger'].iter_rows(values_only=True):
+    r=(_d(r[0]),)+tuple(r[1:]) if r else r
     if r and isinstance(r[0],datetime.datetime) and isinstance(r[3],(int,float)) and r[3]>0 and (last is None or r[0]>last): last=r[0]
 DATA={'metrics':metrics,'sheets':sheets,'updated':(last or datetime.datetime.now()).strftime('%d-%m-%Y')}
 f=os.path.join(ROOT,'index.html'); s=open(f,encoding='utf-8').read()
