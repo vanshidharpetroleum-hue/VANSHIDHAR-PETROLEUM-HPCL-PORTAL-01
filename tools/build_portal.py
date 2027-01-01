@@ -38,6 +38,6 @@ for r in wb['Fuel Stock Ledger'].iter_rows(values_only=True):
     if r and isinstance(r[0],datetime.datetime) and isinstance(r[3],(int,float)) and r[3]>0 and (last is None or r[0]>last): last=r[0]
 DATA={'metrics':metrics,'sheets':sheets,'updated':(last or datetime.datetime.now()).strftime('%d-%m-%Y')}
 f=os.path.join(ROOT,'index.html'); s=open(f,encoding='utf-8').read()
-s=re.sub(r'const DATA=\{.*?\};\n',lambda m:'const DATA='+json.dumps(DATA,ensure_ascii=False)+';\n',s,count=1,flags=re.S)
+s=re.sub(r'const DATA=\{.*?\};\n',lambda m:'const DATA='+json.dumps(DATA,ensure_ascii=False,default=str)+';\n',s,count=1,flags=re.S)
 s=re.sub(r'<div class="sub">.*?</div></header>','<div class="sub">Management Portal • Data: 24 Aug se '+DATA['updated']+' tak • <a href="dashboard.html" style="color:#ffd34a">📊 Dashboard</a> • <a href="https://github.com/vanshidharpetroleum-hue/VANSHIDHAR-PETROLEUM-HPCL-PORTAL-01/tree/main/Reports" style="color:#ffd34a">📄 Reports</a></div></header>',s,count=1,flags=re.S)
 open(f,'w',encoding='utf-8').write(s); print('portal', DATA['updated'], len(sheets), list(metrics)[:3])
