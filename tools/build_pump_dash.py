@@ -1,6 +1,13 @@
 # usage: build_pump_dash.py recalced_register.xlsx out.html  — har din dobara chalao, data apne aap badhta hai
 import sys,json,datetime,openpyxl
 wb=openpyxl.load_workbook(sys.argv[1],data_only=True)
+def _dt(v):
+  if isinstance(v,(int,float)) and 40000<v<60000: return datetime.datetime(1899,12,30)+datetime.timedelta(days=int(v))
+  return v
+for _ws in wb:
+  for _row in _ws.iter_rows(max_col=1):
+    _c=_row[0]
+    if isinstance(_c.value,(int,float)) and 40000<_c.value<60000: _c.value=_dt(_c.value)
 days=[];mon={}
 for r in wb['Daily Report'].iter_rows(min_row=4,values_only=True):
   if isinstance(r[0],datetime.datetime) and isinstance(r[7],(int,float)):
@@ -9,7 +16,7 @@ for r in wb['Daily Report'].iter_rows(min_row=4,values_only=True):
 fs=[r for r in wb['Fuel Stock Ledger'].iter_rows(min_row=3,values_only=True) if isinstance(r[0],datetime.datetime)][-1]
 bal={}
 for r in wb['Credit Sales'].iter_rows(min_row=3,values_only=True):
-  if r[1] and str(r[1]).strip()!='KUL BAAKI' and isinstance(r[5],(int,float)):bal[str(r[1]).strip()]=r[5]
+  if r[1] and str(r[1]).strip()!='KUL BAAKI' and r[6]!='Radd' and isinstance(r[5],(int,float)):bal[str(r[1]).strip()]=r[5]
 ud=sorted([[k,round(v)] for k,v in bal.items() if v>1],key=lambda x:-x[1])
 adv=sorted([[k,round(-v)] for k,v in bal.items() if v<-1],key=lambda x:-x[1])
 def last(sh,col):
